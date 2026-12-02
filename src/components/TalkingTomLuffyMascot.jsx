@@ -5,7 +5,7 @@ export default function TalkingTomLuffyMascot({ onOpenPrototypeModal }) {
   const [isMuted, setIsMuted] = useState(false);
   const [meatFuel, setMeatFuel] = useState(85);
   const [speech, setSpeech] = useState(
-    '"Shishishi! Click my rubber arms, legs, or neck to watch me stretch, or tap the buttons below!"'
+    '"Heeheehee! Tap my arms, legs, neck, or the buttons below to see why fast sites win!"'
   );
   const [bubbleScale, setBubbleScale] = useState(false);
   const [currentAction, setCurrentAction] = useState(null); // 'nosepick' | 'victory' | 'giantgrin' | 'balloon' | 'hat' | 'rubber-arm-left' | 'rubber-arm-right' | 'rubber-legs' | 'rubber-neck'
@@ -136,47 +136,47 @@ export default function TalkingTomLuffyMascot({ onOpenPrototypeModal }) {
 
   const actionQuips = {
     nosepick: [
-      '"Hmm... 8-second WordPress lag? *Flick!* Gone! Now your site loads lean and fast!"',
-      '"Inspecting your competitor\'s slow website... Shishishi, we can beat them easily!"',
+      '"*Flick!* Slow 8-second site lag is gone. Your pages stay lean and open fast on 4G!"',
+      '"Heeheehee! No bloated plugins slowing down your customers on mobile!"',
     ],
     victory: [
-      '"WOOHOO!! Arms up! Lean page weight & Zero Monthly Retainer!"',
-      '"Shishishi!! Ready to launch your new customer-winning site in just 2 days!"',
+      '"Heeheehee! Zero monthly retainers — pay once and own 100% of your website!"',
+      '"Ready to preview your custom homepage sample in just 24 hours!"',
     ],
     giantgrin: [
-      '"SHISHISHI!! Look at that 100% code ownership & instant WhatsApp leads!"',
-      '"Pure joy! Your customers get a blazing-fast site and you pay Zero today for a sample!"',
+      '"Heeheehee! 1-tap WhatsApp & quote buttons turn mobile visitors into real enquiries!"',
+      '"Fast site, full code ownership, and zero risk before you pay anything!"',
     ],
     balloon: [
-      '"*CHOMP!* MEEAT!! Balloon belly full of high-converting leads & edge-speed fuel!"',
-      '"BURP! Shishishi! Stuffed with clean code—zero heavy plugins allowed!"',
+      '"Heeheehee! Packed with clean code — zero heavy templates or plugin bloat!"',
+      '"Lean ≈0.5 MB build means customers stay on your site instead of pressing Back!"',
     ],
-    hat: ['"Tipping my hat to smart business owners! Ready for your free 24h sample?"'],
+    hat: ['"Heeheehee! Tipping my hat to smart owners — ready for your free 24h sample?"'],
     'rubber-arm-left': [
-      '"GOMU GOMU NO... PISTOL!! Shishishi! Elastic edge code reaching customers across 300+ CDN nodes!"',
-      '"Rubber punch! Knocking out slow WordPress lag and high maintenance fees!"',
+      '"Heeheehee! Global edge delivery reaches your buyers fast from any city!"',
+      '"Stretching out to knock down slow load times and monthly agency fees!"',
     ],
     'rubber-arm-right': [
-      '"GOMU GOMU NO... ROCKET!! Launching your business straight to the top of Google rankings!"',
-      '"Stretching out for another 1-tap WhatsApp lead! Shishishi!"',
+      '"Heeheehee! Built for Google Search so new customers actually find you!"',
+      '"One tap sends buyers straight to your WhatsApp or quote form!"',
     ],
     'rubber-legs': [
-      '"GOMU GOMU NO... STAMP!! Bouncy rubber legs leaping over heavy 8-second database queries!"',
-      '"Springing into action! Lightning-fast mobile speed!"',
+      '"Heeheehee! Mobile-first layout leaps past clunky 8-second competitor sites!"',
+      '"Designed for 360px phone screens first — smooth on any budget phone!"',
     ],
     'rubber-neck': [
-      '"GOMU GOMU NO... BELL!! Rubber neck spotting high-value buyers from miles away!"',
-      '"Whoa! Stretching my neck to check out your competitors\' clunky websites!"',
+      '"Heeheehee! Looking ahead so your business outranks slower competitors!"',
+      '"Spotting high-intent buyers and routing them straight to you!"',
     ],
   };
 
   const techAnswers = {
     sales:
-      '"Plain English: When your site opens fast on mobile and has 1-tap WhatsApp buttons, more visitors actually message you instead of pressing Back!"',
+      '"In short: fast mobile pages + 1-tap WhatsApp & quote buttons stop visitors from leaving and get you more calls!"',
     retainer:
-      '"Plain English: WordPress sites break every month because of plugins, so agencies charge monthly fees. Our clean edge code doesn\'t break—you pay once and own it!"',
+      '"In short: we write clean custom code with no fragile WordPress plugins, so nothing breaks and you pay zero monthly fees!"',
     admin:
-      '"Plain English: Yes! Every Merqurie site includes a phone admin cockpit—open it on your phone, edit any price or text, and publish in 10 seconds!"',
+      '"In short: yes! Open your simple phone dashboard, change any price or text, and save live in 10 seconds!"',
   };
 
   const bounceSpeechBubble = (text) => {
@@ -293,16 +293,16 @@ export default function TalkingTomLuffyMascot({ onOpenPrototypeModal }) {
       <div className="w-full flex items-center justify-between gap-2 px-4 py-2 rounded-2xl glass-card mb-2.5 text-xs">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-bold text-white font-display">Captain</span>
+          <span className="font-bold text-white font-display">Merqurie Guide</span>
           <span className="text-[10px] px-2 py-0.5 rounded bg-treasure-500/20 text-treasure-300 font-bold font-mono">
-            Stretch Me!
+            Tap Parts to Stretch
           </span>
         </div>
 
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-bold text-slate-400 font-mono">SPEED FUEL</span>
-            <div className="w-16 sm:w-20 h-2 bg-white/10 rounded-full overflow-hidden">
+            <span className="text-[10px] font-bold text-slate-400 font-mono">SPEED</span>
+            <div className="w-14 sm:w-18 h-2 bg-white/10 rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-treasure-400 to-emerald-400 transition-all duration-500"
                 style={{ width: `${meatFuel}%` }}
@@ -680,61 +680,61 @@ export default function TalkingTomLuffyMascot({ onOpenPrototypeModal }) {
         </svg>
       </div>
 
-      {/* 4 Interactive Reaction Action Buttons - STRICTLY SINGLE LINE & ZERO EMOJIS */}
+      {/* 4 Interactive Reaction Action Buttons - STRICTLY SINGLE LINE & CRYSTAL CLEAR */}
       <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2 z-20">
         <button
           onClick={() => triggerAction('nosepick')}
           className="pirate-pill px-2 py-2.5 rounded-xl glass-card border-cyanline-400/40 hover:border-cyanline-400 text-[11px] sm:text-xs font-bold text-cyanline-300 flex items-center justify-center gap-1.5 shadow-lg cursor-pointer whitespace-nowrap overflow-hidden"
         >
           <Zap className="w-3.5 h-3.5 text-cyanline-400 shrink-0" />
-          <span className="whitespace-nowrap">Flick Lag</span>
+          <span className="whitespace-nowrap">Drop Lag</span>
         </button>
         <button
           onClick={() => triggerAction('victory')}
           className="pirate-pill px-2 py-2.5 rounded-xl glass-card border-emerald-400/40 hover:border-emerald-400 text-[11px] sm:text-xs font-bold text-emerald-300 flex items-center justify-center gap-1.5 shadow-lg cursor-pointer whitespace-nowrap overflow-hidden"
         >
           <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-          <span className="whitespace-nowrap">Arms Up</span>
+          <span className="whitespace-nowrap">No Retainer</span>
         </button>
         <button
           onClick={() => triggerAction('giantgrin')}
           className="pirate-pill px-2 py-2.5 rounded-xl glass-card border-treasure-400/40 hover:border-treasure-400 text-[11px] sm:text-xs font-bold text-treasure-300 flex items-center justify-center gap-1.5 shadow-lg cursor-pointer whitespace-nowrap overflow-hidden"
         >
           <Smile className="w-3.5 h-3.5 text-treasure-400 shrink-0" />
-          <span className="whitespace-nowrap">Big Grin</span>
+          <span className="whitespace-nowrap">Big Smile</span>
         </button>
         <button
           onClick={() => triggerAction('balloon')}
           className="pirate-pill px-2 py-2.5 rounded-xl bg-gradient-to-r from-treasure-400 to-amber-500 text-ocean-950 text-[11px] sm:text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-lg shadow-amber-500/30 cursor-pointer whitespace-nowrap overflow-hidden"
         >
           <Flame className="w-3.5 h-3.5 text-ocean-950 shrink-0" />
-          <span className="whitespace-nowrap">Full Belly</span>
+          <span className="whitespace-nowrap">Belly Boost</span>
         </button>
       </div>
 
       {/* Plain-English Business Questions */}
       <div className="w-full mt-3 pt-2.5 border-t border-white/10 z-20">
         <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold text-center mb-2 font-mono">
-          Tap a question — Captain explains in plain English:
+          Tap a question for a quick answer:
         </div>
         <div className="flex flex-wrap justify-center gap-1.5">
           <button
             onClick={() => askCaptain('sales')}
             className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-[11px] font-semibold text-emerald-300 transition-all cursor-pointer"
           >
-            How does this get me more customers?
+            How do I get more leads?
           </button>
           <button
             onClick={() => askCaptain('retainer')}
             className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-treasure-500/20 border border-white/10 hover:border-treasure-400/40 text-[11px] font-semibold text-treasure-300 transition-all cursor-pointer"
           >
-            Why Zero Monthly Retainer?
+            Why zero monthly fees?
           </button>
           <button
             onClick={() => askCaptain('admin')}
             className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-cyanline-500/20 border border-white/10 hover:border-cyanline-400/40 text-[11px] font-semibold text-cyanline-300 transition-all cursor-pointer"
           >
-            Can I edit prices from my phone?
+            Edit from my phone?
           </button>
         </div>
       </div>

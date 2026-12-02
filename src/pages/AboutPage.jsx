@@ -159,7 +159,7 @@ export default function AboutPage({ onOpenPrototypeModal }) {
                 During my engineering career at <strong className="text-slate-950">Amazon</strong> and evaluating frontier AI models for clients like <strong className="text-slate-950">Google (Gemini)</strong> via <strong className="text-slate-950">Turing</strong>, I saw how top tech companies build software: fast, simple, and laser-focused on user experience.
               </p>
               <p>
-                When looking at how website agencies treat small and growing businesses in India, I saw an unfair model: agencies build slow WordPress templates that take 8 seconds to load, take 5 days to answer simple emails, and push expensive recurring maintenance retainers that deliver zero real value.
+                When looking at how website agencies treat small and growing businesses worldwide, I saw an unfair model: agencies build slow WordPress templates that take 8 seconds to load, take 5 days to answer simple emails, and push expensive recurring maintenance retainers that deliver zero real value.
               </p>
               <p className="text-slate-900 font-medium bg-rose-50 p-4 rounded-2xl border border-rose-200">
                 Merqurie was created to fix this. We build lean, mobile-first websites that load fast on any phone, connect directly to your WhatsApp, and give you 100% full ownership from day one — with Zero monthly retainer fees forever.

@@ -2,20 +2,14 @@ import React from 'react';
 import { 
   ExternalLink, 
   ArrowRight, 
-  ShieldCheck, 
   Zap, 
   Sparkles, 
   Lock, 
-  Smartphone, 
   MessageSquare, 
-  CheckCircle2, 
   Wifi, 
   Battery 
 } from 'lucide-react';
-import WhatsAppIcon from '../components/WhatsAppIcon';
 import { projects } from '../data/projects';
-
-const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20am%20reviewing%20your%20projects%20and%20would%20like%20to%20discuss%20a%20website%20for%20my%20business.';
 
 export default function WorkPage({ onOpenPrototypeModal }) {
   return (

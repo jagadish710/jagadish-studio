@@ -242,28 +242,28 @@ class FoleySynthesizer {
 }
 
 /* =========================================================================
-   2. TIERS & LABELS (STRICTLY CONCISE TO PREVENT 2-LINE WRAPPING)
+   2. TIERS & LABELS (BUSINESS-CLEAR, SINGLE-LINE & EASY TO UNDERSTAND)
    ========================================================================= */
 const CREW_TIERS = {
   captain: [
-    { label: 'T1 • JET PISTOL', msg: 'GOMU-GOMU: SPEED BUDGET SMASH!' },
-    { label: 'T2 • GATLING', msg: 'GEAR 2ND: 300+ CDN NODES FIRED!' },
-    { label: 'MAX • KING KONG', msg: 'AWAKENING: ZERO LATENCY LOCKED!' }
+    { label: 'LVL 1 • FAST LOAD', msg: 'FAST OPEN: NO 8-SEC MOBILE WAIT!' },
+    { label: 'LVL 2 • GLOBAL CDN', msg: '300+ EDGE NODES: WORLDWIDE SPEED!' },
+    { label: 'MAX • ≈0.5 MB PAGE', msg: 'LEAN ≈0.5 MB: ZERO BLOAT ACHIEVED!' }
   ],
   zoro: [
-    { label: 'T1 • ONI GIRI', msg: 'SANTORYU: 40 PLUGINS SLICED!' },
-    { label: 'T2 • TATSUMAKI', msg: 'DRAGON TWISTER: ZERO VULNERABILITIES!' },
-    { label: 'MAX • ENMA HAKI', msg: 'ENMA HAKI: 99.99% UPTIME LOCKED!' }
+    { label: 'LVL 1 • NO PLUGINS', msg: '40 BLOATED PLUGINS REMOVED!' },
+    { label: 'LVL 2 • HARDENED', msg: 'NO PHP HOLES: HACK-RESISTANT!' },
+    { label: 'MAX • LOCKED SAFE', msg: '99.99% UPTIME & CLEAN CODE!' }
   ],
   nami: [
-    { label: 'T1 • THUNDER', msg: 'THUNDERBOLT TEMPO: #1 GOOGLE SEO!' },
-    { label: 'T2 • MIRAGE', msg: 'WHATSAPP FUNNEL: 3X LEADS SURGING!' },
-    { label: 'MAX • ZEUS TEMPEST', msg: 'ZEUS STRIKE: CONVERSION MAXIMUM!' }
+    { label: 'LVL 1 • GOOGLE SEO', msg: 'GOOGLE SCHEMA: BUILT TO RANK #1!' },
+    { label: 'LVL 2 • 1-TAP LEAD', msg: 'DIRECT WHATSAPP & QUOTE ROUTING!' },
+    { label: 'MAX • MORE LEADS', msg: 'HIGH-CONVERTING BUYER FUNNEL!' }
   ],
   sanji: [
-    { label: 'T1 • DIABLE', msg: 'DIABLE JAMBE: CLUNKY UI KICKED!' },
-    { label: 'T2 • CONCASSÉ', msg: '60FPS MOBILE UX: BUTTER SMOOTH!' },
-    { label: 'MAX • IFRIT JAMBE', msg: 'IFRIT PLASMA: 10s PHONE ADMIN!' }
+    { label: 'LVL 1 • THUMB-FIT', msg: 'MOBILE-FIRST: EASY 1-HAND TAPS!' },
+    { label: 'LVL 2 • SMOOTH UX', msg: 'NO PINCH-ZOOM: CRISP ON ANY PHONE!' },
+    { label: 'MAX • 10s EDITOR', msg: 'EDIT TEXT & PRICES IN 10 SECONDS!' }
   ]
 };
 
@@ -623,44 +623,44 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 font-mono text-xs font-bold uppercase tracking-widest whitespace-nowrap">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-            <span>Four Disciplines • One Unstoppable Business Site</span>
+            <span>Four Core Fixes • Built Into Every Website</span>
           </div>
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
-            Meet Your <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 bg-clip-text text-transparent">Engineering Crew</span>
+            4 Problems We <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 bg-clip-text text-transparent">Eliminate For You</span>
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Every website we build unifies four uncompromising disciplines—speed-budgeted edge delivery, zero-vulnerability code, conversion psychology, and thumb-friendly mobile UI. Tap any specialist below to trigger their attack!
+            Slow pages, broken WordPress plugins, buried contact forms, and hard-to-edit layouts cost you customers every day. Tap any card below to see how each specialist fixes a real business bottleneck:
           </p>
         </div>
 
-        {/* Top Global Status Bar (Combo Pill, Unison Button, Foley Sound Toggle) */}
+        {/* Top Global Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-900/80 border border-white/10 backdrop-blur-xl mb-8 shadow-xl">
           
-          {/* Global Combo Counter */}
+          {/* Global Interaction Counter */}
           <div className="flex items-center gap-2">
             <div className={`px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-xs sm:text-sm font-extrabold flex items-center gap-1.5 whitespace-nowrap transition-transform duration-150 ${comboBump ? 'scale-110 shadow-lg shadow-amber-500/30' : 'scale-100'}`}>
               <Zap className="w-4 h-4 text-amber-400 fill-amber-400 shrink-0" />
-              <span>Crew Combo: {totalCombo}</span>
+              <span>Fixes Tested: {totalCombo}</span>
             </div>
             <span className="text-[11px] text-slate-400 font-mono hidden md:inline whitespace-nowrap">
-              Tap cards to unleash attacks!
+              Tap any card to preview the fix
             </span>
           </div>
 
-          {/* Action Center: Unison Attack & Sound Toggle */}
+          {/* Action Center: Test All & Sound Toggle */}
           <div className="flex items-center gap-2.5">
             <button
               onClick={triggerUnison}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-display font-extrabold text-xs sm:text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <Flame className="w-4 h-4 fill-slate-950 shrink-0" />
-              <span>Trigger All-Out Unison Attack</span>
+              <span>Test All 4 Fixes Together</span>
             </button>
 
             <button
               onClick={toggleSound}
               className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-mono font-bold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
-              title={isMuted ? 'Unmute Foley Audio' : 'Mute Foley Audio'}
+              title={isMuted ? 'Unmute Sound Effects' : 'Mute Sound Effects'}
             >
               {isMuted ? (
                 <>
@@ -670,7 +670,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
               ) : (
                 <>
                   <Volume2 className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span className="hidden sm:inline">Foley ON</span>
+                  <span className="hidden sm:inline">Sound ON</span>
                 </>
               )}
             </button>
@@ -681,16 +681,16 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 
           {/* =========================================================================
-              CARD 1: CAPTAIN MERQ (100% IDENTICAL TO HERO MASCOT + CONNECTED ARM)
+              CARD 1: SPEED ARCHITECT (Captain)
              ========================================================================= */}
           <CrewBattleCard
             heroKey="captain"
-            name="Captain"
-            heroShortName="Captain"
-            role="Sovereign Architecture & Speed"
-            metric="Lean Edge"
-            desc="Ships lean, speed-budgeted pages across global edge nodes with zero bloated plugins."
-            tagText="SPEED BUDGETED"
+            name="1. Speed Engine"
+            actionLabel="Test Speed Fix"
+            role="Result: Keep Mobile Visitors"
+            metric="≈0.5 MB"
+            desc="Cuts bloated page builders down to ≈0.5 MB so mobile visitors open your site quickly on 4G/5G without pressing Back."
+            tagText="SPEED • ≈0.5 MB"
             tagIcon={Zap}
             tagBg="bg-amber-500/20 text-amber-300 border-amber-500/30"
             hits={hitCounts.captain}
@@ -700,7 +700,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
             tierInfo={CREW_TIERS.captain[getTier(hitCounts.captain) - 1]}
             monolithIcon={Clock}
             monolithTitle="8.2s Slow Load Lag"
-            monolithSub="Heavy Bloated DOM"
+            monolithSub="Visitors Leave Early"
             monolithClass="monolith-luffy"
           >
             {/* Captain Merq SVG Rig — 100% Matching Face, Hair & Connected Punch Arm */}
@@ -852,16 +852,16 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
           </CrewBattleCard>
 
           {/* =========================================================================
-              CARD 2: ZORO R. (Santoryu Three-Sword Style & 40 Bloated Plugins Sliced)
+              CARD 2: CLEAN CODE & SECURITY (Zoro)
              ========================================================================= */}
           <CrewBattleCard
             heroKey="zoro"
-            name="Zoro R."
-            heroShortName="Zoro"
-            role="Zero Vulnerabilities & Security"
+            name="2. Clean Security"
+            actionLabel="Test Security Fix"
+            role="Result: Zero Monthly Patching"
             metric="0 Plugins"
-            desc="Slices 40 bloated plugins, memory leaks, and unpatched PHP risks with pure hardened code."
-            tagText="SECURITY • 0 BUGS"
+            desc="Replaces 40 fragile WordPress plugins with clean custom code that does not break, crash, or need monthly retainers."
+            tagText="SECURITY • 0 PLUGINS"
             tagIcon={ShieldCheck}
             tagBg="bg-emerald-500/20 text-emerald-300 border-emerald-500/30"
             hits={hitCounts.zoro}
@@ -871,7 +871,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
             tierInfo={CREW_TIERS.zoro[getTier(hitCounts.zoro) - 1]}
             monolithIcon={Bug}
             monolithTitle="40 Bloated Plugins"
-            monolithSub="Security Vulnerabilities"
+            monolithSub="Broken Updates & Risk"
             monolithClass="monolith-zoro"
           >
             {/* Zoro R. SVG Rig — Santoryu (Mouth Katana + Dual Wielded Blades) */}
@@ -968,16 +968,16 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
           </CrewBattleCard>
 
           {/* =========================================================================
-              CARD 3: NAMI N. (Sorcery Clima-Tact & #1 Google SEO Thunderbolt)
+              CARD 3: GOOGLE SEO & LEAD CAPTURE (Nami)
              ========================================================================= */}
           <CrewBattleCard
             heroKey="nami"
-            name="Nami N."
-            heroShortName="Nami"
-            role="Conversion Psychology & SEO"
-            metric="3x Leads"
-            desc="Charts high-converting buyer navigation paths and 1-tap WhatsApp funnels that multiply leads."
-            tagText="SEO • #1 RANK"
+            name="3. SEO & Leads"
+            actionLabel="Test Lead Fix"
+            role="Result: More Calls & Quotes"
+            metric="1-Tap Lead"
+            desc="Sets up clean Google Search schemas, Maps visibility, and 1-tap WhatsApp or quote buttons so visitors actually enquire."
+            tagText="SEO • MORE LEADS"
             tagIcon={Compass}
             tagBg="bg-sky-500/20 text-sky-300 border-sky-500/30"
             hits={hitCounts.nami}
@@ -986,8 +986,8 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
             canvasRef={canvasRefs.nami}
             tierInfo={CREW_TIERS.nami[getTier(hitCounts.nami) - 1]}
             monolithIcon={Search}
-            monolithTitle="Page-5 Invisible SEO"
-            monolithSub="Zero Organic Leads"
+            monolithTitle="Buried on Page 5"
+            monolithSub="Zero Organic Calls"
             monolithClass="monolith-nami"
           >
             {/* Nami N. SVG Rig — Sorcery Clima-Tact & High-Voltage Thunderbolt */}
@@ -1070,16 +1070,16 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
           </CrewBattleCard>
 
           {/* =========================================================================
-              CARD 4: SANJI V. (ELEGANT MARTIAL ARTS KICK & DIABLE JAMBE FLAME SHOES)
+              CARD 4: MOBILE UX & 10-SECOND PHONE EDITOR (Sanji)
              ========================================================================= */}
           <CrewBattleCard
             heroKey="sanji"
-            name="Sanji V."
-            heroShortName="Sanji"
-            role="Fluid Responsive UI/UX & Polish"
-            metric="100% Fluid"
-            desc="Crafts responsive interfaces with sub-millisecond interaction feedback and thumb-friendly touch targets."
-            tagText="UI/UX • 60FPS"
+            name="4. Mobile & Admin"
+            actionLabel="Test Mobile Fix"
+            role="Result: Edit From Your Phone"
+            metric="10s Edits"
+            desc="Built for phone screens first so buyers tap effortlessly, plus a simple mobile dashboard to update text or prices in 10s."
+            tagText="MOBILE • 10s EDITS"
             tagIcon={Flame}
             tagBg="bg-orange-500/20 text-orange-300 border-orange-500/30"
             hits={hitCounts.sanji}
@@ -1089,7 +1089,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
             tierInfo={CREW_TIERS.sanji[getTier(hitCounts.sanji) - 1]}
             monolithIcon={Smartphone}
             monolithTitle="Clunky Mobile UI"
-            monolithSub="High Bounce Rate"
+            monolithSub="Hard to Tap & Edit"
             monolithClass="monolith-sanji"
           >
             {/* Sanji V. SVG Rig — Dynamic Martial Arts Roundhouse Kick & Pointed Italian Dress Shoes */}
@@ -1284,7 +1284,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
 function CrewBattleCard({
   heroKey,
   name,
-  heroShortName,
+  actionLabel,
   role,
   metric,
   desc,
@@ -1378,7 +1378,7 @@ function CrewBattleCard({
           </div>
         </div>
 
-        {/* Hero Title & Description */}
+        {/* Hero Title & Clear Outcome Description */}
         <div className="text-center sm:text-left">
           <div className="flex items-center justify-between gap-1 mb-1">
             <h3 className="font-display text-lg font-bold text-white group-hover:text-amber-400 transition-colors whitespace-nowrap">
@@ -1386,7 +1386,7 @@ function CrewBattleCard({
             </h3>
             <span className="text-xs font-mono font-extrabold text-amber-400 whitespace-nowrap">{metric}</span>
           </div>
-          <p className="text-xs font-bold text-slate-400 mb-2 whitespace-nowrap">{role}</p>
+          <p className="text-xs font-bold text-emerald-400 mb-2 whitespace-nowrap">{role}</p>
           <p className="text-xs text-slate-300 leading-relaxed">
             {desc}
           </p>
@@ -1409,13 +1409,13 @@ function CrewBattleCard({
         >
           <span className="flex items-center gap-1.5 whitespace-nowrap">
             <TagIcon className="w-3.5 h-3.5 shrink-0 text-current" />
-            <span>Trigger {heroShortName}'s Attack</span>
+            <span>{actionLabel}</span>
           </span>
 
           <span className={`px-2 py-0.5 rounded-md font-mono text-[10.5px] font-bold shrink-0 ${
             isAwakened ? 'bg-black/25 text-slate-950' : 'bg-white/10 text-amber-300'
           }`}>
-            {hits} Hits
+            {hits}x
           </span>
         </button>
       </div>

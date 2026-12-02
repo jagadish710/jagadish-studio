@@ -22,8 +22,8 @@ export default function Navbar({
   const navItems = [
     { id: 'home', label: 'Overview' },
     { id: 'solutions', label: 'Services' },
-    { id: 'work', label: 'Deployments' },
-    { id: 'about', label: 'Standards' },
+    { id: 'work', label: 'Work' },
+    { id: 'about', label: 'About' },
   ];
 
   const handleNavClick = (id) => {

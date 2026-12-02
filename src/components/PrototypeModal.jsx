@@ -12,7 +12,7 @@ import { saveInquiry } from '../lib/supabase';
 
 export default function PrototypeModal({ isOpen, onClose, isDark }) {
   const [businessName, setBusinessName] = useState('');
-  const [projectType, setProjectType] = useState('Business Website');
+  const [projectType, setProjectType] = useState('Business website');
   const [phone, setPhone] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -143,8 +143,8 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
                   required
                   maxLength={30}
                   pattern="[+0-9\s\-()]{7,25}"
-                  title="Please enter a valid phone number with country code"
-                  placeholder="+91 98765 43210"
+                  title="Please enter a valid phone or WhatsApp number with country code"
+                  placeholder="+1 / +44 / +971 / +91 (with country code)"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className={`w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none transition-colors ${
@@ -187,7 +187,7 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
               onClick={() => playCyberTone('click')}
               className="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-emerald-950 font-mono font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all active:scale-95 cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-white fill-current" />
+              <WhatsAppIcon className="w-4 h-4 text-emerald-950 fill-current" />
               <span>Chat on WhatsApp Directly</span>
             </a>
           </div>

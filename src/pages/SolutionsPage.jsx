@@ -7,15 +7,9 @@ import {
   PanelsTopLeft, 
   Sparkles, 
   Zap, 
-  ShieldCheck, 
   Smartphone, 
   Laptop,
-  Lock, 
-  MessageSquare, 
-  CheckCircle2, 
-  ExternalLink, 
-  Wifi, 
-  Battery 
+  Lock
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 

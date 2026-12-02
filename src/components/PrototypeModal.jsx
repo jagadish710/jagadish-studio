@@ -1,5 +1,5 @@
 import WhatsAppIcon from './WhatsAppIcon';
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { playCyberTone } from '../utils/audio';
 import confetti from 'canvas-confetti';
 import {
@@ -15,6 +15,38 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
   const [projectType, setProjectType] = useState('Business website');
   const [phone, setPhone] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  const handleClose = useCallback(() => {
+    playCyberTone('click');
+    onClose();
+    if (window.history.state?.merqModal === 'prototype') {
+      window.history.back();
+    }
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    if (window.history.state?.merqModal !== 'prototype') {
+      window.history.pushState({ merqModal: 'prototype' }, '');
+    }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    const onPopState = () => {
+      onClose();
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('popstate', onPopState);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('popstate', onPopState);
+    };
+  }, [isOpen, onClose, handleClose]);
 
   if (!isOpen) return null;
 
@@ -52,22 +84,30 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-fade-in">
-      <div className={`relative w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl border ${
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xl animate-fade-in"
+      onClick={handleClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className={`relative w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-3xl p-5 sm:p-8 shadow-2xl border ${
         isDark 
           ? 'bg-[#0E0E12] border-zinc-800 shadow-black/90 text-[#EAEAEA]' 
           : 'bg-white border-slate-200 shadow-2xl text-slate-900'
       }`}>
-        {/* Close Button */}
+        {/* High-Visibility Mobile-Friendly Close Button */}
         <button
-          onClick={() => {
-            playCyberTone('click');
-            onClose();
-          }}
-          className="absolute top-6 right-6 p-2 rounded-xl opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+          type="button"
+          onClick={handleClose}
+          className={`sticky top-0 float-right z-30 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-mono font-bold inline-flex items-center gap-1 transition-all cursor-pointer shadow-sm ${
+            isDark
+              ? 'bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700'
+              : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-200'
+          }`}
           aria-label="Close"
         >
-          <X className="w-5 h-5" />
+          <span>Close</span>
+          <X className="w-4 h-4" />
         </button>
 
         {!submitted ? (

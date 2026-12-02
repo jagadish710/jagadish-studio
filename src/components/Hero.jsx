@@ -6,10 +6,8 @@ import {
   ShieldCheck,
   Zap,
   Smartphone,
-  Cpu,
   Sparkles,
   Smile,
-  Compass,
   ShoppingBag,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -22,8 +20,8 @@ import { trackSampleRequest, trackLeadClick } from '../lib/analytics';
 
 const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20would%20like%20to%20discuss%20a%20website%20for%20my%20business.';
 
-export default function Hero({ onOpenPrototypeModal, onNavigateToWork, onNavigateToSolutions }) {
-  const [activeVisual, setActiveVisual] = useState('studio'); // 'studio' | '3d' | 'mascot'
+export default function Hero({ onOpenPrototypeModal }) {
+  const [activeVisual, setActiveVisual] = useState('3d'); // '3d' | 'mascot'
   const [activeShowcase, setActiveShowcase] = useState('pms');
 
   const showcases = {
@@ -233,25 +231,14 @@ export default function Hero({ onOpenPrototypeModal, onNavigateToWork, onNavigat
 
           </div>
 
-          {/* Right Column: Executive Studio Proof Card + Premium Reveal Buttons for 3D & Interactive Mascot */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center">
+          {/* Right Column: Clean 3D Centerpiece by Default + Floating 3D Premium Reveal Button for Interactive Guide */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
             
-            {/* Visual Mode Switcher: Executive Proof (Default), 3D Liquid Gold, or Interactive Character */}
-            <div className="flex flex-wrap items-center justify-center gap-1.5 mb-3 bg-white border border-slate-200 p-1 rounded-2xl shadow-xs">
-              <button
-                onClick={() => setActiveVisual('studio')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
-                  activeVisual === 'studio'
-                    ? 'bg-slate-950 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-950'
-                }`}
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-                <span>Studio Spec</span>
-              </button>
+            {/* Strict Single-Line Switcher (Zero Wrapping on Any Mobile Width) */}
+            <div className="inline-flex flex-nowrap items-center justify-center gap-1 mb-3 bg-white border border-slate-200 p-1 rounded-2xl shadow-xs max-w-full">
               <button
                 onClick={() => setActiveVisual('3d')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                   activeVisual === '3d'
                     ? 'bg-slate-950 text-white shadow-sm'
                     : 'text-slate-600 hover:text-slate-950'
@@ -262,97 +249,50 @@ export default function Hero({ onOpenPrototypeModal, onNavigateToWork, onNavigat
               </button>
               <button
                 onClick={() => setActiveVisual('mascot')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
                   activeVisual === 'mascot'
                     ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm'
-                    : 'bg-amber-50/80 text-amber-900 hover:bg-amber-100 border border-amber-200/70'
+                    : 'bg-amber-50/90 text-amber-950 hover:bg-amber-100 border border-amber-200/70'
                 }`}
               >
                 <Smile className="w-3.5 h-3.5 shrink-0" />
-                <span>Interactive Mode</span>
+                <span>Interactive Guide</span>
               </button>
             </div>
 
-            {activeVisual === 'studio' ? (
-              <div className="w-full max-w-[440px] rounded-3xl bg-white border border-slate-200/90 p-5 sm:p-6 shadow-2xl shadow-slate-200/70 space-y-4 text-left relative overflow-hidden">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900">
-                      Merqurie Architecture
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">
-                    Global Ready
-                  </span>
-                </div>
-
-                <div className="space-y-1">
-                  <h2 className="font-display text-xl sm:text-2xl font-extrabold text-slate-950 leading-snug">
-                    Big-Tech Engineering.{' '}
-                    <span className="text-rose-600">Zero Agency Bloat.</span>
-                  </h2>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Built directly by Jagadish (ex-Amazon, Google Gemini AI evaluator via Turing) for clinics, academies, and growing businesses worldwide.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[10px] font-mono font-bold uppercase text-slate-500">Mobile Weight</div>
-                    <div className="font-display text-lg font-extrabold text-slate-950 mt-0.5">≈0.5 MB Page</div>
-                    <div className="text-[11px] text-slate-600">No heavy plugins</div>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[10px] font-mono font-bold uppercase text-slate-500">Self-Serve Admin</div>
-                    <div className="font-display text-lg font-extrabold text-slate-950 mt-0.5">10s Edits</div>
-                    <div className="text-[11px] text-slate-600">Update from phone</div>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[10px] font-mono font-bold uppercase text-slate-500">Ownership</div>
-                    <div className="font-display text-lg font-extrabold text-slate-950 mt-0.5">100% Yours</div>
-                    <div className="text-[11px] text-slate-600">GitHub + Domain</div>
-                  </div>
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="text-[10px] font-mono font-bold uppercase text-slate-500">Monthly Lock-In</div>
-                    <div className="font-display text-lg font-extrabold text-emerald-700 mt-0.5">Zero Retainer</div>
-                    <div className="text-[11px] text-slate-600">One-time fixed build</div>
-                  </div>
-                </div>
-
-                {/* Premium Button to Reveal Interactive Mascot */}
-                <button
-                  type="button"
-                  onClick={() => setActiveVisual('mascot')}
-                  className="w-full py-3 px-4 rounded-2xl bg-slate-950 hover:bg-slate-800 text-white text-xs font-mono font-bold flex items-center justify-between transition-all shadow-lg shadow-slate-900/15 cursor-pointer group"
-                >
-                  <span className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span>Open Interactive Mascot &amp; Voice Guide</span>
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform shrink-0" />
-                </button>
-              </div>
-            ) : activeVisual === 'mascot' ? (
+            {activeVisual === 'mascot' ? (
               <Suspense
                 fallback={
                   <div className="w-full max-w-[440px] h-[420px] rounded-3xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-300">
-                    Loading interactive character...
+                    Loading interactive guide...
                   </div>
                 }
               >
                 <TalkingTomLuffyMascot onOpenPrototypeModal={onOpenPrototypeModal} />
               </Suspense>
             ) : (
-              <Suspense
-                fallback={
-                  <div className="w-full max-w-[340px] aspect-square rounded-3xl bg-white border border-slate-200 flex items-center justify-center text-[11px] font-mono text-slate-400">
-                    Loading 3D centrepiece...
-                  </div>
-                }
-              >
-                <ThreeCenterpiece3D />
-              </Suspense>
+              <div className="w-full flex flex-col items-center relative">
+                <Suspense
+                  fallback={
+                    <div className="w-full max-w-[340px] aspect-square rounded-3xl bg-white border border-slate-200 flex items-center justify-center text-[11px] font-mono text-slate-400">
+                      Loading 3D centrepiece...
+                    </div>
+                  }
+                >
+                  <ThreeCenterpiece3D />
+                </Suspense>
+
+                {/* Floating 3D Tactile Premium Button to Reveal Interactive Character */}
+                <button
+                  type="button"
+                  onClick={() => setActiveVisual('mascot')}
+                  className="mt-3 px-5 py-2.5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 text-white border border-amber-400/50 shadow-[0_5px_0_#b45309,0_12px_24px_rgba(15,23,42,0.28)] hover:brightness-110 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center gap-2 text-xs font-mono font-bold whitespace-nowrap cursor-pointer group"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Open Interactive Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                </button>
+              </div>
             )}
           </div>
 

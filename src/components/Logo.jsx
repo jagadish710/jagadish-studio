@@ -26,15 +26,17 @@ export default function Logo({
 
   return (
     <div className={`inline-flex items-center gap-3 group select-none ${className.includes('w-') ? '' : 'h-10'}`}>
-      {/* Precision Engineered SVG Emblem - Platinum Chrome Titanium */}
+      {/* Precision Engineered SVG Emblem — Unified Obsidian Badge Matching Browser Favicon */}
       <div className={`relative flex items-center justify-center shrink-0 rounded-xl transition-all duration-300 group-hover:scale-105 ${
         className.includes('w-') ? className : 'w-10 h-10'
       } ${
-        isDark 
-          ? 'bg-gradient-to-br from-[#1E1E24] via-[#141416] to-[#0A0A0C] border border-zinc-700/70 shadow-[0_4px_20px_rgba(0,0,0,0.5)]' 
-          : 'bg-gradient-to-br from-white via-slate-50 to-slate-100 border border-slate-200 shadow-sm'
+        concept === 'concept1'
+          ? 'bg-gradient-to-br from-[#111827] via-[#090D16] to-[#050811] border border-slate-700/80 shadow-md'
+          : isDark 
+            ? 'bg-gradient-to-br from-[#1E1E24] via-[#141416] to-[#0A0A0C] border border-zinc-700/70 shadow-[0_4px_20px_rgba(0,0,0,0.5)]' 
+            : 'bg-gradient-to-br from-white via-slate-50 to-slate-100 border border-slate-200 shadow-sm'
       }`}>
-        <ConceptComp className="w-[78%] h-[78%]" isDark={isDark} />
+        <ConceptComp className={concept === 'concept1' ? 'w-full h-full' : 'w-[78%] h-[78%]'} isDark={isDark} />
       </div>
 
       {showWordmark && (

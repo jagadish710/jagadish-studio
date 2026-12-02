@@ -1,64 +1,63 @@
 import React from 'react';
 
 /**
- * OPTION 1: The Quicksilver Möbius M
- * Continuous fluid liquid-metal ribbon with a precision planetary orbit arc & crimson accent
+ * OPTION 1 (PRIMARY): Kinetic Speed Ribbon M
+ * Unified brand emblem matching favicon.svg, logo.png, and Open Graph brand card
  */
-export function LogoConcept1({ className = "w-10 h-10", isDark = false }) {
-  const gradId = `qsilver-grad-${Math.random().toString(36).substr(2, 9)}`;
-  const glowId = `qsilver-glow-${Math.random().toString(36).substr(2, 9)}`;
-
+export function LogoConcept1({ className = "w-10 h-10" }) {
   return (
     <svg 
-      viewBox="0 0 100 100" 
+      viewBox="0 0 512 512" 
       className={className} 
       fill="none" 
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Merqurie Quicksilver Monogram"
+      aria-label="Merqurie Kinetic Speed M Monogram"
     >
       <defs>
-        <linearGradient id={gradId} x1="10%" y1="0%" x2="90%" y2="100%">
-          <stop offset="0%" stopColor={isDark ? "#FFFFFF" : "#0F172A"} />
-          <stop offset="35%" stopColor={isDark ? "#E2E8F0" : "#334155"} />
-          <stop offset="70%" stopColor={isDark ? "#94A3B8" : "#64748B"} />
-          <stop offset="100%" stopColor={isDark ? "#CBD5E1" : "#1E293B"} />
+        <linearGradient id="mqNavLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="65%" stopColor="#F1F5F9" />
+          <stop offset="100%" stopColor="#CBD5E1" />
         </linearGradient>
-        <linearGradient id={`${gradId}-crimson`} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#F43F5E" />
-          <stop offset="100%" stopColor="#E11D48" />
+        <linearGradient id="mqNavRight" x1="15%" y1="0%" x2="85%" y2="100%">
+          <stop offset="0%" stopColor="#FB7185" />
+          <stop offset="50%" stopColor="#E11D48" />
+          <stop offset="100%" stopColor="#F59E0B" />
         </linearGradient>
-        <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.5" result="blur" />
-          <feComposite in="SourceGraphic" in2="blur" operator="over" />
-        </filter>
+        <radialGradient id="mqNavOrb" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#FEF08A" />
+          <stop offset="55%" stopColor="#F59E0B" />
+          <stop offset="100%" stopColor="#D97706" />
+        </radialGradient>
+        <clipPath id="mqNavLeftClip">
+          <path d="M114 374 C114 381 119 386 126 386 L160 386 C167 386 172 381 172 374 L172 246 L238 318 L278 275 L146 134 C134 121 114 130 114 148 Z" />
+        </clipPath>
       </defs>
 
-      {/* Fluid Möbius M Backbone */}
+      {/* Left Platinum Wing */}
       <path
-        d="M20 72 C20 42, 28 24, 38 24 C46 24, 48 38, 50 48 C52 38, 54 24, 62 24 C72 24, 80 42, 80 72"
-        stroke={`url(#${gradId})`}
-        strokeWidth="8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M114 374 C114 381 119 386 126 386 L160 386 C167 386 172 381 172 374 L172 246 L238 318 L278 275 L146 134 C134 121 114 130 114 148 Z"
+        fill="url(#mqNavLeft)"
       />
 
-      {/* Flowing Orbital Mercury Sweep */}
+      {/* Clean Subtle Ribbon Fold Shadow */}
+      <g clipPath="url(#mqNavLeftClip)">
+        <path
+          d="M398 374 C398 381 393 386 386 386 L352 386 C345 386 340 381 340 374 L340 246 L256 338 L216 296 L366 134 C378 121 398 130 398 148 Z"
+          fill="#050811"
+          opacity="0.35"
+          transform="translate(-10, 6)"
+        />
+      </g>
+
+      {/* Right Crimson-to-Amber Kinetic Wing */}
       <path
-        d="M26 62 C34 76, 66 76, 76 60 C82 50, 86 64, 86 68"
-        stroke={`url(#${gradId})`}
-        strokeWidth="5"
-        strokeLinecap="round"
-        opacity="0.85"
+        d="M398 374 C398 381 393 386 386 386 L352 386 C345 386 340 381 340 374 L340 246 L256 338 L216 296 L366 134 C378 121 398 130 398 148 Z"
+        fill="url(#mqNavRight)"
       />
 
-      {/* Mercurial Crimson Core Beacon */}
-      <circle
-        cx="50"
-        cy="48"
-        r="4.5"
-        fill={`url(#${gradId}-crimson)`}
-        filter={`url(#${glowId})`}
-      />
+      {/* 24K Molten-Gold Apex Sphere */}
+      <circle cx="256" cy="142" r="22" fill="url(#mqNavOrb)" />
     </svg>
   );
 }

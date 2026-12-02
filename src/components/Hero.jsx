@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -9,20 +9,28 @@ import {
   Sparkles,
   Smile,
   ShoppingBag,
+  X,
 } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 
-// Lazy-load heavy interactive pieces only when the user explicitly opens them,
-// keeping the default Hero instant, clean, and executive-grade for B2B prospects.
+// Lazy-load interactive guide popup only when clicked, keeping Hero paint razor-fast.
 const TalkingTomLuffyMascot = lazy(() => import('./TalkingTomLuffyMascot'));
-const ThreeCenterpiece3D = lazy(() => import('./ThreeCenterpiece3D'));
 import { trackSampleRequest, trackLeadClick } from '../lib/analytics';
 
 const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20would%20like%20to%20discuss%20a%20website%20for%20my%20business.';
 
 export default function Hero({ onOpenPrototypeModal }) {
-  const [activeVisual, setActiveVisual] = useState('3d'); // '3d' | 'mascot'
+  const [showMascotPopup, setShowMascotPopup] = useState(false);
   const [activeShowcase, setActiveShowcase] = useState('pms');
+
+  useEffect(() => {
+    if (!showMascotPopup) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowMascotPopup(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showMascotPopup]);
 
   const showcases = {
     pms: {
@@ -96,205 +104,145 @@ export default function Hero({ onOpenPrototypeModal }) {
 
       <div className="relative z-10 max-w-6xl mx-auto w-full">
         
-        {/* 2-Column Hero: Left Headline/Copy + Right 3D Interactive Centerpiece */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-12">
+        {/* Clean Centered Executive Hero — Zero Clutter Above the Fold */}
+        <div className="max-w-4xl mx-auto text-center flex flex-col items-center mb-10 sm:mb-12">
           
-          {/* Left Hero Content (7 cols) */}
-          <div className="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
-            
-            {/* Top Executive Engineering Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium mb-4 sm:mb-5 bg-white border border-emerald-400/50 text-emerald-800 shadow-sm backdrop-blur-md">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-              </span>
-              <span className="tracking-wider uppercase font-bold text-[11px] whitespace-nowrap">FREE SAMPLE IN 24 HOURS • PAY ZERO TODAY</span>
-            </div>
+          {/* Top Executive Engineering Tag */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium mb-4 sm:mb-5 bg-white border border-emerald-400/50 text-emerald-800 shadow-sm backdrop-blur-md">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="tracking-wider uppercase font-bold text-[11px] whitespace-nowrap">FREE SAMPLE IN 24 HOURS • PAY ZERO TODAY</span>
+          </div>
 
-            {/* Dynamic Animated Headline - Fully Responsive to Chosen Showcase! */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeShowcase}
-                initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-                transition={{ duration: 0.35 }}
-                className="flex flex-col items-center lg:items-start"
-              >
-                <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] mb-3 sm:mb-4 font-display">
-                  {current.headlinePrefix}{' '}
-                  <span className="font-serif italic font-normal text-rose-600 block sm:inline">
-                    {current.headlineAccent}
-                  </span>
-                </h1>
-
-                <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-xl leading-relaxed mb-6">
-                  {current.subtext}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Interactive Live Case Selector Chips - STRICTLY NO EMOJIS, SLEEK SVG ICONS */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-8">
-              {[
-                { id: 'pms', label: 'PMS Healthcare', icon: ShieldCheck, color: 'text-teal-600' },
-                { id: 'upsks', label: 'UPSKS Karate', icon: Zap, color: 'text-rose-600' },
-                { id: 'admin', label: 'Mobile Admin', icon: Smartphone, color: 'text-indigo-600' },
-                { id: 'ecommerce', label: '1-Tap Orders', icon: ShoppingBag, color: 'text-amber-600' },
-              ].map((pill) => {
-                const isActive = activeShowcase === pill.id;
-                const Icon = pill.icon;
-                return (
-                  <button
-                    key={pill.id}
-                    onClick={() => setActiveShowcase(pill.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-                      isActive
-                        ? 'bg-rose-50 text-rose-700 border-2 border-rose-500 font-bold shadow-sm scale-105'
-                        : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 shadow-xs'
-                    }`}
-                  >
-                    <Icon className={`w-3.5 h-3.5 ${pill.color} shrink-0`} />
-                    <span>{pill.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* CTA Buttons - 100% Side-by-Side on Mobile */}
-            <div className="flex flex-row items-center gap-2 sm:gap-3.5 w-full sm:w-auto">
-              <button
-                onClick={() => {
-                  trackSampleRequest('Hero');
-                  onOpenPrototypeModal();
-                }}
-                className="flex-1 sm:flex-initial px-3 sm:px-6 py-3 sm:py-3.5 rounded-2xl font-bold text-[11px] sm:text-sm tracking-wide bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-xl shadow-rose-500/25 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
-              >
-                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" />
-                <span>Free Sample Preview</span>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-              </button>
-
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackLeadClick('Hero', 'WhatsApp')}
-                className="flex-1 sm:flex-initial px-3 sm:px-5 py-3 sm:py-3.5 rounded-2xl font-semibold text-[11px] sm:text-sm bg-emerald-700 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 border border-emerald-400/30 whitespace-nowrap"
-              >
-                <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white shrink-0" />
-                <span>WhatsApp Chat</span>
-              </a>
-            </div>
-
-            {/* 4 Hard ROI Proof Badges */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-8 w-full border-t border-slate-200/80 pt-5">
-              <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center lg:text-left">
-                <div className="font-display text-xl sm:text-2xl font-bold text-cyan-600">≈0.5 MB</div>
-                <div className="text-[11px] text-slate-500 font-semibold font-mono">Mobile Page Weight</div>
-              </div>
-              <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center lg:text-left">
-                <div className="font-display text-xl sm:text-2xl font-bold text-amber-600">Zero/mo</div>
-                <div className="text-[11px] text-slate-500 font-semibold font-mono">Monthly Retainer</div>
-              </div>
-              <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center lg:text-left">
-                <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">2–3 Days</div>
-                <div className="text-[11px] text-slate-500 font-semibold font-mono">Launch Speed</div>
-              </div>
-              <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center lg:text-left">
-                <div className="font-display text-xl sm:text-2xl font-bold text-rose-600">100%</div>
-                <div className="text-[11px] text-slate-500 font-semibold font-mono">Code Ownership</div>
-              </div>
-            </div>
-
-            {/* Mobile-First Engineering Guarantee + the one speed number we can prove */}
-            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1.5 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600">
-              <span className="font-bold uppercase tracking-wider text-slate-400">Mobile-first</span>
-              {[
-                { icon: Smartphone, label: 'Built at 360px first' },
-                { icon: Zap, label: 'Thumb-reach CTAs' },
-                { icon: ShieldCheck, label: '48px tap targets' },
-              ].map((item, i) => (
-                <span key={item.label} className="inline-flex items-center gap-2.5">
-                  {i > 0 && <span className="text-slate-300" aria-hidden="true">•</span>}
-                  <span className="inline-flex items-center gap-1.5">
-                    <item.icon className="w-3 h-3 text-emerald-600 shrink-0" />
-                    {item.label}
-                  </span>
+          {/* Dynamic Animated Headline */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeShowcase}
+              initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+              transition={{ duration: 0.35 }}
+              className="flex flex-col items-center"
+            >
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] mb-3 sm:mb-4 font-display">
+                {current.headlinePrefix}{' '}
+                <span className="font-serif italic font-normal text-rose-600 block sm:inline">
+                  {current.headlineAccent}
                 </span>
-              ))}
-            </div>
+              </h1>
 
-            <p className="mt-3 max-w-lg text-[10px] sm:text-[11px] font-mono text-slate-500 text-center lg:text-left leading-relaxed">
-              Measured, not promised: this site ships ≈575 KB on mobile — no page builders, no plugin bloat.
-            </p>
+              <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl leading-relaxed mb-6">
+                {current.subtext}
+              </p>
+            </motion.div>
+          </AnimatePresence>
 
-          </div>
-
-          {/* Right Column: Clean 3D Centerpiece by Default + Floating 3D Premium Reveal Button for Interactive Guide */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            
-            {/* Strict Single-Line Switcher (Zero Wrapping on Any Mobile Width) */}
-            <div className="inline-flex flex-nowrap items-center justify-center gap-1 mb-3 bg-white border border-slate-200 p-1 rounded-2xl shadow-xs max-w-full">
-              <button
-                onClick={() => setActiveVisual('3d')}
-                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeVisual === '3d'
-                    ? 'bg-slate-950 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-950'
-                }`}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>3D Gold</span>
-              </button>
-              <button
-                onClick={() => setActiveVisual('mascot')}
-                className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold font-mono transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
-                  activeVisual === 'mascot'
-                    ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-sm'
-                    : 'bg-amber-50/90 text-amber-950 hover:bg-amber-100 border border-amber-200/70'
-                }`}
-              >
-                <Smile className="w-3.5 h-3.5 shrink-0" />
-                <span>Interactive Guide</span>
-              </button>
-            </div>
-
-            {activeVisual === 'mascot' ? (
-              <Suspense
-                fallback={
-                  <div className="w-full max-w-[440px] h-[420px] rounded-3xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-300">
-                    Loading interactive guide...
-                  </div>
-                }
-              >
-                <TalkingTomLuffyMascot onOpenPrototypeModal={onOpenPrototypeModal} />
-              </Suspense>
-            ) : (
-              <div className="w-full flex flex-col items-center relative">
-                <Suspense
-                  fallback={
-                    <div className="w-full max-w-[340px] aspect-square rounded-3xl bg-white border border-slate-200 flex items-center justify-center text-[11px] font-mono text-slate-400">
-                      Loading 3D centrepiece...
-                    </div>
-                  }
-                >
-                  <ThreeCenterpiece3D />
-                </Suspense>
-
-                {/* Floating 3D Tactile Premium Button to Reveal Interactive Character */}
+          {/* Interactive Live Case Selector Chips */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-7">
+            {[
+              { id: 'pms', label: 'PMS Healthcare', icon: ShieldCheck, color: 'text-teal-600' },
+              { id: 'upsks', label: 'UPSKS Karate', icon: Zap, color: 'text-rose-600' },
+              { id: 'admin', label: 'Mobile Admin', icon: Smartphone, color: 'text-indigo-600' },
+              { id: 'ecommerce', label: '1-Tap Orders', icon: ShoppingBag, color: 'text-amber-600' },
+            ].map((pill) => {
+              const isActive = activeShowcase === pill.id;
+              const Icon = pill.icon;
+              return (
                 <button
-                  type="button"
-                  onClick={() => setActiveVisual('mascot')}
-                  className="mt-3 px-5 py-2.5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 text-white border border-amber-400/50 shadow-[0_5px_0_#b45309,0_12px_24px_rgba(15,23,42,0.28)] hover:brightness-110 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center gap-2 text-xs font-mono font-bold whitespace-nowrap cursor-pointer group"
+                  key={pill.id}
+                  onClick={() => setActiveShowcase(pill.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-medium transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+                    isActive
+                      ? 'bg-rose-50 text-rose-700 border-2 border-rose-500 font-bold shadow-sm scale-105'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900 shadow-xs'
+                  }`}
                 >
-                  <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Open Interactive Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-amber-400 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                  <Icon className={`w-3.5 h-3.5 ${pill.color} shrink-0`} />
+                  <span>{pill.label}</span>
                 </button>
-              </div>
-            )}
+              );
+            })}
           </div>
+
+          {/* Primary CTAs + Floating 3D Premium Trigger for Interactive Captain Pop-Up */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto">
+            <button
+              onClick={() => {
+                trackSampleRequest('Hero');
+                onOpenPrototypeModal();
+              }}
+              className="flex-1 sm:flex-initial px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl font-bold text-[11px] sm:text-sm tracking-wide bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-xl shadow-rose-500/25 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" />
+              <span>Free Sample Preview</span>
+              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            </button>
+
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackLeadClick('Hero', 'WhatsApp')}
+              className="flex-1 sm:flex-initial px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl font-semibold text-[11px] sm:text-sm bg-emerald-700 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 border border-emerald-400/30 whitespace-nowrap"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white shrink-0" />
+              <span>WhatsApp Chat</span>
+            </a>
+
+            {/* Clean Floating 3D Premium Button — Opens Captain Interactive Guide as a Pop-Up */}
+            <button
+              type="button"
+              onClick={() => setShowMascotPopup(true)}
+              className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 text-white border border-amber-400/60 shadow-[0_5px_0_#b45309,0_12px_24px_rgba(15,23,42,0.22)] hover:brightness-110 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center justify-center gap-2 text-xs sm:text-[13px] font-mono font-bold whitespace-nowrap cursor-pointer"
+            >
+              <Smile className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Interactive Guide</span>
+            </button>
+          </div>
+
+          {/* 4 Hard ROI Proof Badges */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-8 w-full max-w-3xl border-t border-slate-200/80 pt-5">
+            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
+              <div className="font-display text-xl sm:text-2xl font-bold text-cyan-600">≈0.5 MB</div>
+              <div className="text-[11px] text-slate-500 font-semibold font-mono">Mobile Page Weight</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
+              <div className="font-display text-xl sm:text-2xl font-bold text-amber-600">Zero/mo</div>
+              <div className="text-[11px] text-slate-500 font-semibold font-mono">Monthly Retainer</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
+              <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">2–3 Days</div>
+              <div className="text-[11px] text-slate-500 font-semibold font-mono">Launch Speed</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
+              <div className="font-display text-xl sm:text-2xl font-bold text-rose-600">100%</div>
+              <div className="text-[11px] text-slate-500 font-semibold font-mono">Code Ownership</div>
+            </div>
+          </div>
+
+          {/* Mobile-First Engineering Guarantee */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600">
+            <span className="font-bold uppercase tracking-wider text-slate-400">Mobile-first</span>
+            {[
+              { icon: Smartphone, label: 'Built at 360px first' },
+              { icon: Zap, label: 'Thumb-reach CTAs' },
+              { icon: ShieldCheck, label: '48px tap targets' },
+            ].map((item, i) => (
+              <span key={item.label} className="inline-flex items-center gap-2.5">
+                {i > 0 && <span className="text-slate-300" aria-hidden="true">•</span>}
+                <span className="inline-flex items-center gap-1.5">
+                  <item.icon className="w-3 h-3 text-emerald-600 shrink-0" />
+                  {item.label}
+                </span>
+              </span>
+            ))}
+          </div>
+
+          <p className="mt-2.5 max-w-lg text-[10px] sm:text-[11px] font-mono text-slate-500 text-center leading-relaxed">
+            Measured, not promised: this site ships ≈575 KB on mobile — no page builders, no plugin bloat.
+          </p>
 
         </div>
 
@@ -396,6 +344,47 @@ export default function Hero({ onOpenPrototypeModal }) {
         </div>
 
       </div>
+
+      {/* Interactive Guide Pop-Up Modal — Only loads & renders when user clicks the 3D button */}
+      {showMascotPopup && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-md"
+          onClick={() => setShowMascotPopup(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Merqurie Interactive Guide"
+        >
+          <div
+            className="relative w-full max-w-[490px] max-h-[92vh] overflow-y-auto rounded-3xl space-y-2"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex justify-end px-1">
+              <button
+                type="button"
+                onClick={() => setShowMascotPopup(false)}
+                aria-label="Close Interactive Guide"
+                className="px-3 py-1.5 rounded-full bg-slate-900/95 hover:bg-slate-800 border border-white/20 text-white text-xs font-mono font-bold inline-flex items-center gap-1.5 shadow-lg cursor-pointer transition-colors"
+              >
+                <span>Close</span>
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <Suspense
+              fallback={
+                <div className="w-full h-[420px] rounded-3xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xs font-mono text-slate-300">
+                  Loading interactive guide...
+                </div>
+              }
+            >
+              <TalkingTomLuffyMascot onOpenPrototypeModal={() => {
+                setShowMascotPopup(false);
+                if (onOpenPrototypeModal) onOpenPrototypeModal();
+              }} />
+            </Suspense>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

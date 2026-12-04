@@ -87,7 +87,7 @@ export default function InteractiveRoiCalculator({ onOpenPrototypeModal }) {
       origin: { y: 0.6, x: 0.5 },
       colors: ['#10B981', '#0284C7', '#E11D48', '#D97706'],
     });
-    window.open(generateWhatsAppUrl(), '_blank');
+    window.open(generateWhatsAppUrl(), '_blank', 'noopener,noreferrer');
   };
 
   return (

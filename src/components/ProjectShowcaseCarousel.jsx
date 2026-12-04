@@ -259,7 +259,7 @@ export default function ProjectShowcaseCarousel({ onOpenPrototypeModal }) {
               <div className="p-4 sm:p-5 pt-0 mt-auto border-t border-slate-100 flex items-center justify-between gap-3 relative z-10">
                 <button
                   onClick={onOpenPrototypeModal}
-                  className="text-xs font-mono font-bold text-slate-900 hover:text-rose-600 flex items-center gap-1.5 transition-colors cursor-pointer group/btn"
+                  className="text-xs font-mono font-bold text-slate-900 hover:text-rose-600 inline-flex items-center gap-1.5 py-1.5 min-h-[28px] transition-colors cursor-pointer group/btn"
                 >
                   <span>Plan Similar Site</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />

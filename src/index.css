@@ -39,6 +39,36 @@
     width: 100%;
     min-height: 100vh;
   }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a:any-link, button, summary, select, input, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #E11D48;
+    outline-offset: 2px;
+  }
+
+  .skip-to-content {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transition: top 0.15s ease;
+  }
+  .skip-to-content:focus {
+    top: 16px;
+  }
 }
 
 /* Custom Adaptive Scrollbar */

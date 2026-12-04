@@ -315,7 +315,7 @@ export default function Hero({ onOpenPrototypeModal }) {
                     href={current.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-mono text-rose-700 hover:text-rose-900 flex items-center gap-1 bg-rose-50 border border-rose-300 px-2.5 py-0.5 rounded-full font-semibold transition-colors"
+                    className="text-[11px] font-mono text-rose-700 hover:text-rose-900 inline-flex items-center gap-1 bg-rose-50 border border-rose-300 px-3 py-1 min-h-[26px] rounded-full font-semibold transition-colors"
                   >
                     <span>Visit Live</span>
                     <ExternalLink className="w-3 h-3" />

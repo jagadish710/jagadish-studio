@@ -44,6 +44,9 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-rose-500/15 selection:text-rose-900">
+      <a href="#main-content" className="skip-to-content">
+        Skip to main content
+      </a>
       
       {/* Top Studio Navbar */}
       <Navbar
@@ -54,7 +57,7 @@ export default function App() {
       />
 
       {/* Dynamic Multi-Page Main Content View */}
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-slate-400 font-mono text-xs">Loading...</div>}>
           {pages[activePage] || pages.home}
         </Suspense>

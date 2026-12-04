@@ -43,7 +43,7 @@ export default function Footer({ onOpenPrototypeModal }) {
                 href="https://upskskarate.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-400 hover:text-white transition-colors"
               >
                 <span>UPSKS Karate Academy</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
@@ -54,7 +54,7 @@ export default function Footer({ onOpenPrototypeModal }) {
                 href="https://pmssolution.co.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-400 hover:text-white transition-colors"
               >
                 <span>PMS Solution (Hospital Medical Equipment)</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
@@ -78,7 +78,7 @@ export default function Footer({ onOpenPrototypeModal }) {
               href={whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
+              className="inline-flex items-center gap-2 py-1 min-h-[28px] text-emerald-400 hover:text-emerald-300 font-medium transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4 fill-current" />
               <span>+91 73586 18789</span>
@@ -88,7 +88,7 @@ export default function Footer({ onOpenPrototypeModal }) {
             </p>
             <button
               onClick={onOpenPrototypeModal}
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose-400 hover:text-rose-300 transition-colors pt-1 cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose-400 hover:text-rose-300 transition-colors py-1.5 min-h-[28px] cursor-pointer"
             >
               <span>Start a Project Conversation</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

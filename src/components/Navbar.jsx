@@ -78,7 +78,9 @@ export default function Navbar({
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className={`hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md border transition-colors ${
+        <nav
+          aria-label="Primary"
+          className={`hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md border transition-colors ${
           isOverDarkHero
             ? 'bg-white/10 border-white/15'
             : 'bg-slate-100/90 border-slate-200/80'

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight,
@@ -382,10 +383,10 @@ export default function Hero({ onOpenPrototypeModal }) {
 
       </div>
 
-      {/* Interactive Guide Pop-Up Modal — Sticky Mobile Close + Back-Swipe Safe */}
-      {showMascotPopup && (
+      {/* Interactive Guide Pop-Up Modal — Portaled to body above fixed Navbar & MobileBottomNav */}
+      {showMascotPopup && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex items-center justify-center p-2.5 sm:p-4 bg-slate-950/90 backdrop-blur-md"
           onClick={closeMascotPopup}
           role="dialog"
           aria-modal="true"
@@ -435,7 +436,8 @@ export default function Hero({ onOpenPrototypeModal }) {
               <span>Close &amp; Return to Page</span>
             </button>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <style>{`

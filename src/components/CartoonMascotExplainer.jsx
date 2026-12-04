@@ -73,7 +73,7 @@ export default function CartoonMascotExplainer({ onOpenPrototypeModal }) {
       mascotExpression: 'cheer',
       speechBubble: (
         <span>
-          <strong className="text-slate-900 font-bold block mb-1">"Test on your phone before paying!"</strong>
+          <strong className="text-slate-900 font-bold block mb-1">"Test on your phone first!"</strong>
           We build a live, working sample for your business within <strong>24 to 48 hours</strong>. You open it on your phone, click around, and test it yourself. If you love it, we complete it!
         </span>
       ),

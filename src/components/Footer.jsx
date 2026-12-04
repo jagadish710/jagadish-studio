@@ -90,7 +90,7 @@ export default function Footer({ onOpenPrototypeModal }) {
               onClick={onOpenPrototypeModal}
               className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-rose-400 hover:text-rose-300 transition-colors pt-1 cursor-pointer"
             >
-              <span>Request Free Sample Preview</span>
+              <span>Start a Project Conversation</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>

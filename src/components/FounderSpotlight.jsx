@@ -139,7 +139,7 @@ export default function FounderSpotlight({ onOpenPrototypeModal }) {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Free sample preview in 24-48 hours</span>
+                    <span>Live prototype preview in 24-48 hours</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -169,7 +169,7 @@ export default function FounderSpotlight({ onOpenPrototypeModal }) {
                   className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/25 active:scale-95 hover:brightness-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-white" />
-                  <span>Request Free Sample Preview</span>
+                  <span>Start a Project Conversation</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

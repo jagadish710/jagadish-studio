@@ -75,7 +75,7 @@ export default function InteractiveRoiCalculator({ onOpenPrototypeModal }) {
 
   const generateWhatsAppUrl = () => {
     const text = encodeURIComponent(
-      `Hi Jagadish! I checked the cost savings calculator for my business (${current.label}). Merqurie saves me ₹${cashSaved.toLocaleString('en-IN')} in agency retainer fees. I'd like to get my free sample website!`
+      `Hi Jagadish! I checked the cost savings calculator for my business (${current.label}). Merqurie saves me ₹${cashSaved.toLocaleString('en-IN')} in agency retainer fees. I'd like to discuss building a website!`
     );
     return `https://wa.me/917358618789?text=${text}`;
   };
@@ -263,14 +263,14 @@ export default function InteractiveRoiCalculator({ onOpenPrototypeModal }) {
                   className="w-full py-3.5 px-4 rounded-xl font-bold text-xs bg-emerald-700 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/25 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-white" />
-                  <span>Claim Free Working Sample on WhatsApp</span>
+                  <span>Discuss Your Build on WhatsApp</span>
                 </button>
 
                 <button
                   onClick={onOpenPrototypeModal}
                   className="w-full py-2 px-3 rounded-xl text-xs font-mono text-slate-600 hover:text-slate-950 transition-colors flex items-center justify-center gap-1 cursor-pointer"
                 >
-                  <span>Or Request Free Architecture Blueprint</span>
+                  <span>Or Request a Project Proposal</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-600" />
                 </button>
               </div>

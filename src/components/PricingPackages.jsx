@@ -28,7 +28,7 @@ export default function PricingPackages({ onOpenPrototypeModal }) {
         'Edit your own text from your phone in 10 seconds',
         'Set up on Google Search and Google Maps',
         'You own the code and the domain, 100%',
-        '30 days of free fixes after launch',
+        '30 days of post-launch fixes and support',
       ],
       notIncluded: [
         'A product catalogue or spec picker',
@@ -225,7 +225,7 @@ export default function PricingPackages({ onOpenPrototypeModal }) {
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <p className="text-[10px] text-center text-slate-500 font-mono mt-2">
-                    Free 24h sample preview included • No payment today
+                    Written scope &amp; timeline • 100% code ownership
                   </p>
                 </div>
 

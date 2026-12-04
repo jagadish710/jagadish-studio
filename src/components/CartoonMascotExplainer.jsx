@@ -61,7 +61,7 @@ export default function CartoonMascotExplainer({ onOpenPrototypeModal }) {
         </span>
       ),
       highlight: '100% Code & Domain Sovereignty',
-      cardDetail: 'Every digital asset is transferred to your name from day one with 30 days of free launch support.',
+      cardDetail: 'Every digital asset is transferred to your name from day one with 30 days of post-launch support.',
     },
     {
       id: 'delivery',

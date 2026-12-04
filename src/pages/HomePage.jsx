@@ -120,14 +120,14 @@ export default function HomePage({ onOpenPrototypeModal, setActivePage }) {
               className="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-500/25 transition-all cursor-pointer font-mono"
             >
               <WhatsAppIcon className="w-5 h-5 fill-white text-white" />
-              <span>Get Free Sample on WhatsApp</span>
+              <span>Chat on WhatsApp</span>
             </a>
 
             <button
               onClick={onOpenPrototypeModal}
               className="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-sm bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white flex items-center justify-center gap-2.5 shadow-xl shadow-rose-500/25 transition-all cursor-pointer font-mono hover:brightness-105"
             >
-              <span>Request Free Architecture Blueprint</span>
+              <span>Start Your Project</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

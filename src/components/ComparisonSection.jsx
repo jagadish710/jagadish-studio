@@ -231,7 +231,7 @@ export default function ComparisonSection({ onOpenPrototypeModal }) {
               onClick={onOpenPrototypeModal}
               className="px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/25 transition-all cursor-pointer hover:brightness-105"
             >
-              <span>Get Free Blueprint</span>
+              <span>Request a Proposal</span>
             </button>
           </div>
         </div>

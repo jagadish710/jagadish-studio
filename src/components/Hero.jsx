@@ -173,7 +173,7 @@ export default function Hero({ onOpenPrototypeModal }) {
               }}
               className="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold text-sm sm:text-base bg-white hover:bg-slate-100 text-slate-950 shadow-[0_14px_34px_rgba(0,0,0,0.45)] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
             >
-              <span>Enquire — Free 24h Sample</span>
+              <span>Enquire Now</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
 

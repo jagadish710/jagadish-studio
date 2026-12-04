@@ -128,7 +128,7 @@ export default function TrustedHeritage({ onOpenPrototypeModal }) {
               Test these standards on your own smartphone.
             </h4>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              We build your working prototype before you pay a single rupee.
+              We build your working prototype first so you can test the speed live on your phone.
             </p>
           </div>
 
@@ -137,7 +137,7 @@ export default function TrustedHeritage({ onOpenPrototypeModal }) {
               onClick={onOpenPrototypeModal}
               className="px-5 py-3 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-lg shadow-rose-500/25 active:scale-95 hover:brightness-105 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <span>Request Free Sample</span>
+              <span>Start Your Project</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

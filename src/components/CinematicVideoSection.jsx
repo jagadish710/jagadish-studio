@@ -412,7 +412,7 @@ export default function CinematicVideoSection({ onOpenPrototypeModal }) {
               </div>
               <div>
                 <p className="text-xs font-bold text-slate-950">Want a website like this for your business?</p>
-                <p className="text-[11px] text-slate-600">We'll build you a free working sample in 24 hours.</p>
+                <p className="text-[11px] text-slate-600">We'll build a tailored working prototype for your business.</p>
               </div>
             </div>
             <a

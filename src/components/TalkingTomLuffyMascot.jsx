@@ -145,13 +145,13 @@ export default function TalkingTomLuffyMascot({ onOpenPrototypeModal }) {
     ],
     giantgrin: [
       '"Heeheehee! 1-tap WhatsApp & quote buttons turn mobile visitors into real enquiries!"',
-      '"Fast site, full code ownership, and zero risk before you pay anything!"',
+      '"Fast site, full code ownership, and a tailored scope built to convert!"',
     ],
     balloon: [
       '"Heeheehee! Packed with clean code — zero heavy templates or plugin bloat!"',
       '"Lean ≈0.5 MB build means customers stay on your site instead of pressing Back!"',
     ],
-    hat: ['"Heeheehee! Tipping my hat to smart owners — ready for your free 24h sample?"'],
+    hat: ['"Heeheehee! Tipping my hat to smart owners — ready to launch a faster site?"'],
     'rubber-arm-left': [
       '"Heeheehee! Global edge delivery reaches your buyers fast from any city!"',
       '"Stretching out to knock down slow load times and monthly agency fees!"',

@@ -47,7 +47,7 @@ export default function InteractiveQuoteBuilder() {
     const addonText = chosenAddons.length ? ` + ${chosenAddons.join(', ')}` : '';
 
     const text = encodeURIComponent(
-      `Hi Merqurie! I would like to claim my Free 24h Website Sample for ${cleanBiz}.\n` +
+      `Hi Merqurie! I would like to discuss a website project for ${cleanBiz}.\n` +
       `Selected package: ${selectedPlan.name}${addonText}.\n` +
       `Please share the investment and timeline for this scope in a written proposal.`
     );
@@ -67,13 +67,13 @@ export default function InteractiveQuoteBuilder() {
               <div>
                 <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-400 font-mono flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Zero-Risk Offer • No Payment Today</span>
+                  <span>Tailored Scope • 100% Ownership</span>
                 </span>
                 <h2 className="font-display text-2xl sm:text-4xl font-bold text-white mt-1">
-                  Claim Your Free 24h Website Sample
+                  Configure Your Website Scope
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-                  Pick your package below and tell us your business name. We'll build a working sample homepage for your brand within 24 hours so you can test it on your phone before committing to anything.
+                  Pick your package below and tell us your business name. We'll prepare a tailored proposal and live prototype for your brand.
                 </p>
               </div>
 
@@ -219,7 +219,7 @@ export default function InteractiveQuoteBuilder() {
                 <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300 mb-5 space-y-1.5">
                   <div className="font-bold text-emerald-300 flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
-                    <span>Includes Free 24h Sample Preview</span>
+                    <span>Includes 24h Prototype Preview</span>
                   </div>
                   <div className="font-bold text-cyanline-300 flex items-center gap-1.5">
                     <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -238,7 +238,7 @@ export default function InteractiveQuoteBuilder() {
                   className="w-full py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 active:scale-95 text-ocean-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer font-mono"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-ocean-950 text-ocean-950" />
-                  <span>Get My Free Sample on WhatsApp</span>
+                  <span>Send Scope on WhatsApp</span>
                 </button>
 
                 <p className="text-center text-[11px] font-semibold text-slate-400">

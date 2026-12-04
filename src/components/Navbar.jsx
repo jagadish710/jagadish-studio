@@ -219,7 +219,7 @@ export default function Navbar({
                     : 'bg-rose-600 text-white'
                 }`}
               >
-                <span>Free Sample</span>
+                <span>Get a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

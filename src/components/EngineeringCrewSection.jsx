@@ -1220,7 +1220,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
               Ready to deploy these 4 engineering disciplines on your website?
             </h3>
             <p className="text-slate-400 text-xs sm:text-sm max-w-2xl">
-              Get your custom edge prototype built in 24 hours. If it isn't faster and cleaner than what you run today, you pay Zero.
+              Get your custom edge prototype built cleanly in 24 hours.
             </p>
           </div>
 
@@ -1228,7 +1228,7 @@ export default function EngineeringCrewSection({ onOpenQuote }) {
             onClick={onOpenQuote}
             className="w-full md:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-display font-extrabold text-sm shadow-xl shadow-amber-500/20 hover:shadow-amber-500/35 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
           >
-            <span>Claim Your Free 24h Sample</span>
+            <span>Start Your Project</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
         </div>

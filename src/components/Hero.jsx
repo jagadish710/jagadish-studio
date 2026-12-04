@@ -115,57 +115,151 @@ export default function Hero({ onOpenPrototypeModal }) {
   const current = showcases[activeShowcase];
 
   return (
-    <section className="relative pt-24 sm:pt-32 pb-14 sm:pb-20 flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 overflow-hidden bg-[#F8FAFC] text-slate-900">
-      
-      {/* Background Ambient Gradients & Glow Meshes */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[800px] h-[340px] sm:h-[500px] rounded-full blur-[140px] bg-rose-400/10" />
-        <div className="absolute -bottom-20 right-10 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] rounded-full blur-[140px] bg-cyan-400/10" />
-        <div className="absolute top-1/3 -left-20 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full blur-[140px] bg-purple-400/10" />
-        
-        {/* Subtle architectural dot grid */}
-        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:28px_28px]" />
-      </div>
+    <section className="relative overflow-hidden bg-[#F8FAFC] text-slate-900">
+      {/* ─── FULL-BLEED EXECUTIVE STUDIO OPENING STAGE (FIRST-IMPRESSION HERO) ─── */}
+      <div className="relative w-full min-h-[78svh] sm:min-h-[82vh] pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center overflow-hidden bg-[#050912] text-white">
+        {/* Ultra-Lightweight High-Craft Studio Backdrop Image */}
+        <picture className="pointer-events-none select-none absolute inset-0 w-full h-full">
+          <source media="(min-width: 768px)" srcSet="/images/hero-studio-bg.webp" />
+          <img
+            src="/images/hero-studio-mobile.webp"
+            alt="Merqurie Executive Engineering Studio"
+            fetchPriority="high"
+            decoding="sync"
+            className="w-full h-full object-cover object-center scale-[1.01]"
+          />
+        </picture>
 
-      <div className="relative z-10 max-w-6xl mx-auto w-full">
-        
-        {/* Clean Centered Executive Hero — Zero Clutter Above the Fold */}
-        <div className="max-w-4xl mx-auto text-center flex flex-col items-center mb-10 sm:mb-12">
-          
-          {/* Top Executive Engineering Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium mb-4 sm:mb-5 bg-white border border-emerald-400/50 text-emerald-800 shadow-sm backdrop-blur-md">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        {/* Precision Dark Gradient & Center Vignette Overlay for 12:1 Text Contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050912]/80 via-[#050912]/58 to-[#050912]/92"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,9,18,0.68)_0%,rgba(5,9,18,0.22)_62%,rgba(5,9,18,0.85)_100%)]"
+        />
+
+        {/* Centered Executive Authority Copy & Conversion Actions */}
+        <div className="relative z-10 max-w-4xl mx-auto w-full text-center flex flex-col items-center">
+          {/* Authority Credential Eyebrow */}
+          <div className="inline-flex items-center justify-center gap-2 px-3 sm:px-4 py-1.5 rounded-full text-[9.5px] sm:text-xs font-mono font-semibold mb-5 sm:mb-6 bg-white/10 border border-white/20 text-emerald-200 backdrop-blur-md shadow-lg max-w-full">
+            <span className="flex h-2 w-2 relative shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
             </span>
-            <span className="tracking-wider uppercase font-bold text-[11px] whitespace-nowrap">FREE SAMPLE IN 24 HOURS • PAY ZERO TODAY</span>
+            <span className="tracking-[0.03em] sm:tracking-wider uppercase text-center leading-snug">
+              EX-AMAZON ENGINEER • GOOGLE AI EVALUATOR • ZERO RETAINERS
+            </span>
           </div>
 
-          {/* Dynamic Animated Headline */}
+          {/* Primary Authoritative Headline */}
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black tracking-tight text-white leading-[1.08] mb-4 sm:mb-5 font-display drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)]">
+            Websites Engineered for{' '}
+            <span className="bg-gradient-to-r from-amber-200 via-amber-300 to-emerald-200 bg-clip-text text-transparent block sm:inline">
+              Speed, Trust &amp; Clients.
+            </span>
+          </h1>
+
+          {/* Clear Direct-Builder Promise */}
+          <p className="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mb-7 sm:mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+            Hand-coded by an ex-Amazon &amp; Google Gemini AI systems engineer — no bloated templates, no monthly lock-in. Test your live prototype on your phone in 24 hours before paying anything.
+          </p>
+
+          {/* High-Contrast Dual Action Buttons (Mirrored Reference Layout + Tactile Guide) */}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md sm:max-w-none sm:w-auto">
+            <button
+              onClick={() => {
+                trackSampleRequest('Hero');
+                onOpenPrototypeModal();
+              }}
+              className="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold text-sm sm:text-base bg-white hover:bg-slate-100 text-slate-950 shadow-[0_14px_34px_rgba(0,0,0,0.45)] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <span>Enquire — Free 24h Sample</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackLeadClick('Hero', 'WhatsApp')}
+              className="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-2xl font-bold text-sm sm:text-base bg-[#16A34A] hover:bg-[#15803D] text-white shadow-[0_12px_30px_rgba(22,163,74,0.35)] active:scale-95 transition-all flex items-center justify-center gap-2 border border-emerald-300/40 whitespace-nowrap"
+            >
+              <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 fill-white shrink-0" />
+              <span>WhatsApp Us</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setShowMascotPopup(true)}
+              className="relative overflow-hidden w-full sm:w-auto px-5 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-slate-950 border-2 border-amber-100 shadow-[0_5px_0_#b45309,0_14px_30px_rgba(245,158,11,0.42)] hover:-translate-y-0.5 hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center justify-center gap-2 text-xs sm:text-sm font-display font-black whitespace-nowrap cursor-pointer group"
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/65 to-transparent skew-x-[-22deg] animate-gold-sheen"
+              />
+              <Smile className="relative z-10 w-4 h-4 text-slate-950 shrink-0 group-hover:rotate-12 transition-transform" />
+              <span className="relative z-10">Interactive Guide</span>
+              <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-mono font-extrabold uppercase tracking-wider shadow-xs">
+                Play
+              </span>
+            </button>
+          </div>
+
+          {/* 4 Glass Authority Proof Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-8 sm:mt-10 w-full max-w-3xl">
+            <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">
+              <div className="font-display text-lg sm:text-xl font-bold text-emerald-300">≈0.5 MB</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Mobile Page Weight</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">
+              <div className="font-display text-lg sm:text-xl font-bold text-amber-300">Direct Build</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Zero Outsourcing</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">
+              <div className="font-display text-lg sm:text-xl font-bold text-cyan-300">24 Hours</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Working Prototype</div>
+            </div>
+            <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">
+              <div className="font-display text-lg sm:text-xl font-bold text-white">100%</div>
+              <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Code Ownership</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ─── LIVE PRODUCTION SHOWCASE & WORKSTATION FRAME ON CLEAN LIGHT SURFACE ─── */}
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-14 sm:pb-20">
+        {/* Section Heading + Dynamic Showcase Selector */}
+        <div className="max-w-3xl mx-auto text-center flex flex-col items-center mb-7 sm:mb-9">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-rose-600 mb-2">
+            PROVEN IN LIVE PRODUCTION
+          </span>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={activeShowcase}
-              initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
-              transition={{ duration: 0.35 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
               className="flex flex-col items-center"
             >
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-slate-950 leading-[1.08] mb-3 sm:mb-4 font-display">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-950 leading-tight mb-2 font-display">
                 {current.headlinePrefix}{' '}
                 <span className="font-serif italic font-normal text-rose-600 block sm:inline">
                   {current.headlineAccent}
                 </span>
-              </h1>
-
-              <p className="text-sm sm:text-base md:text-lg text-slate-600 max-w-2xl leading-relaxed mb-6">
+              </h2>
+              <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-2xl leading-relaxed mb-5">
                 {current.subtext}
               </p>
             </motion.div>
           </AnimatePresence>
 
           {/* Interactive Live Case Selector Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-7">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             {[
               { id: 'pms', label: 'PMS Healthcare', icon: ShieldCheck, color: 'text-teal-600' },
               { id: 'upsks', label: 'UPSKS Karate', icon: Zap, color: 'text-rose-600' },
@@ -190,97 +284,10 @@ export default function Hero({ onOpenPrototypeModal }) {
               );
             })}
           </div>
-
-          {/* Primary CTAs + Floating 3D Premium Trigger for Interactive Captain Pop-Up */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto">
-            <button
-              onClick={() => {
-                trackSampleRequest('Hero');
-                onOpenPrototypeModal();
-              }}
-              className="flex-1 sm:flex-initial px-4 sm:px-6 py-3 sm:py-3.5 rounded-2xl font-bold text-[11px] sm:text-sm tracking-wide bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 text-white shadow-xl shadow-rose-500/25 hover:brightness-105 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
-            >
-              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white shrink-0" />
-              <span>Free Sample Preview</span>
-              <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            </button>
-
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackLeadClick('Hero', 'WhatsApp')}
-              className="flex-1 sm:flex-initial px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl font-semibold text-[11px] sm:text-sm bg-emerald-700 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-1.5 sm:gap-2 border border-emerald-400/30 whitespace-nowrap"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white shrink-0" />
-              <span>WhatsApp Chat</span>
-            </a>
-
-            {/* Tempting 3D Molten-Gold Button — Shimmer Sheen + Raised Tactile Bevel + "TAP ME" Pill */}
-            <button
-              type="button"
-              onClick={() => setShowMascotPopup(true)}
-              className="relative overflow-hidden w-full sm:w-auto px-5 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-slate-950 border-2 border-amber-100 shadow-[0_5px_0_#b45309,0_14px_30px_rgba(245,158,11,0.42)] hover:-translate-y-0.5 hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center justify-center gap-2 text-xs sm:text-[13px] font-display font-black whitespace-nowrap cursor-pointer group"
-            >
-              {/* Diagonal specular light sweep */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/65 to-transparent skew-x-[-22deg] animate-gold-sheen"
-              />
-              <Smile className="relative z-10 w-4 h-4 text-slate-950 shrink-0 group-hover:rotate-12 transition-transform" />
-              <span className="relative z-10">Tap Interactive Guide</span>
-              <span className="relative z-10 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-mono font-extrabold uppercase tracking-wider shadow-xs">
-                Play
-              </span>
-            </button>
-          </div>
-
-          {/* 4 Hard ROI Proof Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-8 w-full max-w-3xl border-t border-slate-200/80 pt-5">
-            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
-              <div className="font-display text-xl sm:text-2xl font-bold text-cyan-600">≈0.5 MB</div>
-              <div className="text-[11px] text-slate-500 font-semibold font-mono">Mobile Page Weight</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
-              <div className="font-display text-xl sm:text-2xl font-bold text-amber-600">Zero/mo</div>
-              <div className="text-[11px] text-slate-500 font-semibold font-mono">Monthly Retainer</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
-              <div className="font-display text-xl sm:text-2xl font-bold text-emerald-600">2–3 Days</div>
-              <div className="text-[11px] text-slate-500 font-semibold font-mono">Launch Speed</div>
-            </div>
-            <div className="p-3 rounded-2xl bg-white border border-slate-200 shadow-xs text-center">
-              <div className="font-display text-xl sm:text-2xl font-bold text-rose-600">100%</div>
-              <div className="text-[11px] text-slate-500 font-semibold font-mono">Code Ownership</div>
-            </div>
-          </div>
-
-          {/* Mobile-First Engineering Guarantee */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-[10px] sm:text-[11px] font-mono font-semibold text-slate-600">
-            <span className="font-bold uppercase tracking-wider text-slate-400">Mobile-first</span>
-            {[
-              { icon: Smartphone, label: 'Built at 360px first' },
-              { icon: Zap, label: 'Thumb-reach CTAs' },
-              { icon: ShieldCheck, label: '48px tap targets' },
-            ].map((item, i) => (
-              <span key={item.label} className="inline-flex items-center gap-2.5">
-                {i > 0 && <span className="text-slate-300" aria-hidden="true">•</span>}
-                <span className="inline-flex items-center gap-1.5">
-                  <item.icon className="w-3 h-3 text-emerald-600 shrink-0" />
-                  {item.label}
-                </span>
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-2.5 max-w-lg text-[10px] sm:text-[11px] font-mono text-slate-500 text-center leading-relaxed">
-            Measured, not promised: this site ships ≈575 KB on mobile — no page builders, no plugin bloat.
-          </p>
-
         </div>
 
         {/* Interactive Floating Modern Device Workstation Frame */}
-        <div className="w-full relative mt-3 group">
+        <div className="w-full relative group">
           <div className="absolute -inset-4 sm:-inset-6 bg-gradient-to-r from-rose-400/15 via-cyan-400/15 to-purple-400/15 rounded-3xl blur-2xl pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-700" />
 
           <div className="relative rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-2 sm:p-3 shadow-2xl shadow-slate-300/60 backdrop-blur-xl">

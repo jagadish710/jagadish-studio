@@ -50,9 +50,9 @@
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="%VITE_GOOGLE_SITE_VERIFICATION%" />
 
-    <!-- Critical Image Preloads: first paint only (below-the-fold art loads lazily) -->
-    <link rel="preload" as="image" href="/images/pms_real.webp" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/pms_mobile_real.webp" type="image/webp" fetchpriority="high" />
+    <!-- Critical Image Preloads: Hero opening background first paint -->
+    <link rel="preload" as="image" href="/images/hero-studio-mobile.webp" media="(max-width: 767px)" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-studio-bg.webp" media="(min-width: 768px)" type="image/webp" fetchpriority="high" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp Rich Previews -->
     <meta property="og:type" content="website" />

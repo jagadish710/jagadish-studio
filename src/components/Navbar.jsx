@@ -32,13 +32,15 @@ export default function Navbar({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isOverDarkHero = activePage === 'home' && !scrolled;
+
   return (
     <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 md:px-6 md:pt-4">
       <div
         className={`w-full flex items-center justify-between px-4 sm:px-6 py-3 transition-all duration-300 ${
-          scrolled
-            ? 'bg-white/95 backdrop-blur-xl border-b md:border border-slate-200/90 md:rounded-2xl shadow-md md:max-w-7xl md:mx-auto'
-            : 'bg-white/85 md:bg-transparent backdrop-blur-md md:backdrop-blur-none border-b md:border border-slate-200/60 md:rounded-2xl md:max-w-7xl md:mx-auto'
+          isOverDarkHero
+            ? 'bg-[#050912]/70 md:bg-[#050912]/45 backdrop-blur-md border-b md:border border-white/10 md:rounded-2xl shadow-lg md:max-w-7xl md:mx-auto'
+            : 'bg-white/95 backdrop-blur-xl border-b md:border border-slate-200/90 md:rounded-2xl shadow-md md:max-w-7xl md:mx-auto'
         }`}
       >
         {/* Brand Logo & Studio Wordmark */}
@@ -48,12 +50,16 @@ export default function Navbar({
             className="flex items-center gap-2.5 group cursor-pointer text-left"
             aria-label="MERQURIE Home"
           >
-            <Logo isDark={false} concept={activeConcept} className="w-8 h-8 transition-transform group-hover:scale-105" />
+            <Logo isDark={isOverDarkHero} concept={activeConcept} className="w-8 h-8 transition-transform group-hover:scale-105" />
             <div className="flex flex-col">
-              <span className="font-display font-black text-sm sm:text-base tracking-[0.18em] text-slate-900 leading-tight">
+              <span className={`font-display font-black text-sm sm:text-base tracking-[0.18em] leading-tight transition-colors ${
+                isOverDarkHero ? 'text-white' : 'text-slate-900'
+              }`}>
                 MERQURIE
               </span>
-              <span className="text-[10px] text-slate-500 font-mono tracking-wider hidden sm:block">
+              <span className={`text-[10px] font-mono tracking-wider hidden sm:block transition-colors ${
+                isOverDarkHero ? 'text-slate-300' : 'text-slate-500'
+              }`}>
                 INDEPENDENT WEB SYSTEMS • GLOBAL
               </span>
             </div>
@@ -61,7 +67,11 @@ export default function Navbar({
         </div>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1 p-1 rounded-full bg-slate-100/90 border border-slate-200/80 backdrop-blur-md">
+        <nav className={`hidden md:flex items-center gap-1 p-1 rounded-full backdrop-blur-md border transition-colors ${
+          isOverDarkHero
+            ? 'bg-white/10 border-white/15'
+            : 'bg-slate-100/90 border-slate-200/80'
+        }`}>
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             return (
@@ -70,8 +80,12 @@ export default function Navbar({
                 onClick={() => handleNavClick(item.id)}
                 className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                   isActive
-                    ? 'bg-slate-900 text-white font-bold shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
+                    ? isOverDarkHero
+                      ? 'bg-white text-slate-950 font-bold shadow-sm'
+                      : 'bg-slate-900 text-white font-bold shadow-sm'
+                    : isOverDarkHero
+                      ? 'text-slate-200 hover:text-white hover:bg-white/10'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
                 }`}
               >
                 {item.label}
@@ -87,17 +101,25 @@ export default function Navbar({
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 transition-colors cursor-pointer shadow-2xs"
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium transition-colors cursor-pointer shadow-2xs border ${
+              isOverDarkHero
+                ? 'text-emerald-200 bg-emerald-500/20 border-emerald-400/35 hover:bg-emerald-500/30'
+                : 'text-emerald-800 bg-emerald-50 border-emerald-200/80 hover:bg-emerald-100'
+            }`}
             title="Chat on WhatsApp with Founder"
           >
-            <WhatsAppIcon className="w-3.5 h-3.5 fill-emerald-600 text-emerald-600" />
+            <WhatsAppIcon className={`w-3.5 h-3.5 ${isOverDarkHero ? 'fill-emerald-300 text-emerald-300' : 'fill-emerald-600 text-emerald-600'}`} />
             <span>WhatsApp</span>
           </a>
 
           {/* Primary Action Button */}
           <button
             onClick={onOpenPrototypeModal}
-            className="px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-md shadow-rose-600/20 hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer border border-rose-500/20"
+            className={`px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-md hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer ${
+              isOverDarkHero
+                ? 'bg-white text-slate-950 border border-white/80'
+                : 'bg-gradient-to-r from-rose-600 via-pink-600 to-rose-700 text-white shadow-rose-600/20 border border-rose-500/20'
+            }`}
           >
             <span>Start a Project</span>
             <ArrowRight className="w-3.5 h-3.5" />

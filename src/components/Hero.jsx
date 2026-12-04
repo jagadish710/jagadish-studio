@@ -126,18 +126,14 @@ export default function Hero({ onOpenPrototypeModal }) {
             alt="Merqurie Executive Engineering Studio"
             fetchPriority="high"
             decoding="sync"
-            className="w-full h-full object-cover object-center scale-[1.01]"
+            className="w-full h-full object-cover object-[65%_center] md:object-center scale-[1.01]"
           />
         </picture>
 
-        {/* Precision Dark Gradient & Center Vignette Overlay for 12:1 Text Contrast */}
+        {/* Lightweight Scrim for Crisp White Typography While Keeping Studio Backdrop Clearly Visible */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050912]/80 via-[#050912]/58 to-[#050912]/92"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,9,18,0.68)_0%,rgba(5,9,18,0.22)_62%,rgba(5,9,18,0.85)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#050912]/55 via-[#050912]/35 to-[#050912]/58 md:from-[#050912]/65 md:via-[#050912]/42 md:to-[#050912]/70"
         />
 
         {/* Centered Executive Authority Copy & Conversion Actions */}
@@ -162,8 +158,9 @@ export default function Hero({ onOpenPrototypeModal }) {
           </h1>
 
           {/* Clear Direct-Builder Promise */}
-          <p className="text-sm sm:text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed mb-7 sm:mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
-            Hand-coded by an ex-Amazon &amp; Google Gemini AI systems engineer — no bloated templates, no monthly lock-in. Test your live prototype on your phone in 24 hours before paying anything.
+          <p className="text-[13.5px] sm:text-base md:text-lg text-slate-200 max-w-[46rem] leading-relaxed mb-7 sm:mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+            Hand-coded by an ex-Amazon &amp; Google Gemini AI systems engineer — no bloated templates, no monthly lock-in. Test your live prototype on your phone{' '}
+            <span className="whitespace-nowrap">in 24 hours.</span>
           </p>
 
           {/* High-Contrast Dual Action Buttons (Mirrored Reference Layout + Tactile Guide) */}

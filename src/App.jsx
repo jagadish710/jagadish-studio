@@ -9,29 +9,94 @@ const WorkPage = lazy(() => import('./pages/WorkPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const PrototypeModal = lazy(() => import('./components/PrototypeModal'));
 
+const PAGE_PATHS = {
+  home: '/',
+  solutions: '/solutions',
+  work: '/work',
+  about: '/about',
+};
+
+const PATH_TO_PAGE = {
+  '/': 'home',
+  '/solutions': 'solutions',
+  '/work': 'work',
+  '/about': 'about',
+};
+
+const PAGE_META = {
+  home: {
+    title: 'Merqurie — Custom Business Website Developer | Fast Sites & Zero Retainers',
+    description:
+      'Merqurie is an independent custom web engineering studio founded by Jagadish (ex-Amazon, Google AI evaluator) in Chennai, India. Fast mobile-first business websites (~0.5 MB/page) with 1-tap WhatsApp leads, 10s phone edits, 100% code ownership, and zero monthly retainers.',
+  },
+  solutions: {
+    title: 'Solutions & Packages — Custom Business Websites | Merqurie',
+    description:
+      'Explore Merqurie website packages: Starter Edge, Growth Engine, and Custom Cloud. Hand-coded performance, 10-second phone edits, WhatsApp lead routing, and 100% code ownership.',
+  },
+  work: {
+    title: 'Live Production Work & Case Studies | Merqurie',
+    description:
+      'Inspect live production websites engineered by Merqurie including PMS Solution Healthcare (pmssolution.co.in) and UPSKS Karate Academy (upskskarate.com).',
+  },
+  about: {
+    title: 'About Jagadish — Ex-Amazon Engineer & Google AI Evaluator | Merqurie',
+    description:
+      'Meet Jagadish, founder of Merqurie. Former technical engineer at Amazon and Google Gemini AI evaluator building fast, zero-retainer websites for businesses worldwide.',
+  },
+};
+
+function resolvePageFromLocation() {
+  const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (PATH_TO_PAGE[cleanPath]) return PATH_TO_PAGE[cleanPath];
+
+  // Backward compatibility for legacy hash URLs like /#work or /#home
+  const legacyHash = window.location.hash.replace('#', '');
+  if (PAGE_PATHS[legacyHash]) return legacyHash;
+
+  return 'home';
+}
+
 export default function App() {
   const [prototypeModalOpen, setPrototypeModalOpen] = useState(false);
-  const [activePage, setActivePage] = useState(() => {
-    const hash = window.location.hash.replace('#', '');
-    return ['home', 'solutions', 'work', 'about'].includes(hash) ? hash : 'home';
-  });
+  const [activePage, setActivePage] = useState(resolvePageFromLocation);
 
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '');
-      if (['home', 'solutions', 'work', 'about'].includes(hash)) {
-        setActivePage(hash);
-      }
+    // Clean up legacy /#page URLs on initial load without adding a history entry
+    const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+    const legacyHash = window.location.hash.replace('#', '');
+    if (cleanPath === '/' && PAGE_PATHS[legacyHash]) {
+      window.history.replaceState({ page: legacyHash }, '', PAGE_PATHS[legacyHash]);
+    }
+
+    const handlePopState = () => {
+      setActivePage(resolvePageFromLocation());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
+  useEffect(() => {
+    const meta = PAGE_META[activePage] || PAGE_META.home;
+    const canonicalUrl = `https://merqurie.com${PAGE_PATHS[activePage] || '/'}`;
+    document.title = meta.title;
+
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+  }, [activePage]);
+
   const openPlan = () => setPrototypeModalOpen(true);
-  
+
   const selectPage = (page) => {
-    setActivePage(page);
-    window.location.hash = page;
+    const nextPage = PAGE_PATHS[page] ? page : 'home';
+    const nextPath = PAGE_PATHS[nextPage];
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState({ page: nextPage }, '', nextPath);
+    }
+    setActivePage(nextPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

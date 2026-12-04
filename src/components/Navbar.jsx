@@ -39,8 +39,6 @@ export default function Navbar({
   const handleNavClick = (id) => {
     setMobileMenuOpen(false);
     setActivePage(id);
-    window.location.hash = id;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const isOverDarkHero = activePage === 'home' && !scrolled;

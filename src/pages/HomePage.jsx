@@ -24,8 +24,6 @@ export default function HomePage({ onOpenPrototypeModal, setActivePage }) {
   const navigateTo = (pageId) => {
     if (setActivePage) {
       setActivePage(pageId);
-      window.location.hash = pageId;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 

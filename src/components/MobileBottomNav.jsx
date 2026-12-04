@@ -101,8 +101,6 @@ export default function MobileBottomNav({
 }) {
   const handleNav = (pageId) => {
     setActivePage(pageId);
-    window.location.hash = pageId;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (

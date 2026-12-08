@@ -216,7 +216,7 @@ export default function Hero({ onOpenPrototypeModal }) {
               <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Zero Outsourcing</div>
             </div>
             <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">
-              <div className="font-display text-lg sm:text-xl font-bold text-cyan-300">24 Hours</div>
+              <div className="font-display text-lg sm:text-xl font-bold text-white">24 Hours</div>
               <div className="text-[10px] sm:text-[11px] text-slate-300 font-semibold font-mono">Working Prototype</div>
             </div>
             <div className="p-3 rounded-2xl bg-white/[0.08] border border-white/15 backdrop-blur-md text-center">

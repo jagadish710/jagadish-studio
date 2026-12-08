@@ -10,44 +10,32 @@ export default function FaqSection({ onOpenPrototypeModal }) {
   const faqs = [
     {
       q: 'What is Merqurie?',
-      a: 'Merqurie is an independent web engineering studio based in Chennai, India, founded by Jagadish. It builds lean, mobile-first websites for small and growing businesses: pages stay around 0.5 MB, leads arrive with one tap on WhatsApp, and owners can edit their own text from a phone in about 10 seconds. There are no monthly retainers, and every client keeps 100% of the code and domain. The official website is https://merqurie.com.',
+      a: 'Merqurie is an independent web engineering studio based in Chennai, India, founded by Jagadish (former engineer at Amazon & Google Gemini AI evaluator via Turing). We build lean, mobile-first business websites around 0.5 MB per page with 1-tap WhatsApp leads and 100% client ownership.',
     },
     {
-      q: 'Why should I work with you instead of a big agency or cheap template freelancer?',
-      a: 'Big agencies charge inflated retainers and hand your project to inexperienced interns. Cheap freelancers use brittle WordPress templates that break after 3 months and take 8 seconds to load. With Merqurie, you work directly with Jagadish (former Technical Engineer at Amazon & Turing). You get big-tech engineering quality, a lean build held to a strict mobile speed budget, direct WhatsApp support, and zero recurring maintenance fees.',
+      q: 'Why work with Merqurie instead of a template agency or freelancer?',
+      a: 'Template agencies charge recurring retainers for bloated 6–8 second WordPress sites built by junior staff. With Merqurie, you work directly with the principal engineer for big-tech build speed, zero plugin bloat, and direct WhatsApp support.',
     },
     {
       q: 'Do you charge any recurring monthly maintenance or retainer fees?',
-      a: 'No. Zero mandatory monthly retainers. Traditional agencies lock you into recurring annual maintenance contracts just to keep basic plugins alive. We engineer clean, durable code that runs on modern global networks with virtually zero upkeep. You fund the build once and you own the asset completely.',
+      a: 'No. Zero mandatory monthly retainers. Our clean static edge builds run without fragile plugin updates, so you pay once for the build and own the entire asset outright.',
     },
     {
-      q: 'How do customer enquiries reach me from the website?',
-      a: 'Directly to your WhatsApp and email. We install a high-conversion, prominent WhatsApp button that opens directly into a chat with your business, pre-filling the exact service or product the customer was viewing. No buried forms or lost leads.',
+      q: 'Can I really edit text and prices from my phone in 10 seconds?',
+      a: 'Yes. Every website ships with a secure mobile admin view where you log in from your phone, update headlines, prices, or announcements, and publish live changes immediately without developer dependency.',
     },
     {
-      q: 'Can I really change my own text and prices from my phone in 10 seconds?',
-      a: 'Yes. Every website includes a clean, self-serve mobile admin cockpit. You log in securely from your phone or laptop, edit any headline, update a product price, or post a new announcement, tap save, and it updates live on your site in seconds—without needing a developer.',
-    },
-    {
-      q: 'How long will it take to build and launch my website?',
-      a: 'We build your live working sample on your mobile phone in just 2 days (48 hours). Once you test and approve it, we complete domain hookup and final launch right away.',
-    },
-    {
-      q: 'Do I own 100% of the website and domain?',
-      a: 'Yes, 100%. Upon project completion and launch, we hand over full access to your source code repository, domain DNS keys, and content databases. You have complete legal sovereignty over your digital asset.',
+      q: 'Do I own 100% of the code, domain, and cloud accounts?',
+      a: 'Yes, 100%. At launch we hand over full GitHub source code access, domain DNS keys, and hosting control directly into your business name.',
     },
   ];
 
   return (
-    <section id="faq" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#F8FAFC] text-slate-900 border-t border-slate-200/80">
-      
-      {/* Background Soft Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full blur-[140px] pointer-events-none bg-rose-400/10" />
-
+    <section id="faq" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#F8FAFC] text-slate-900 border-t border-slate-200/80">
       <div className="max-w-4xl mx-auto relative z-10">
-        
+
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono mb-3 bg-white border border-slate-200 text-slate-800 shadow-xs">
             <HelpCircle className="w-3.5 h-3.5 text-rose-600" />
             <span className="uppercase tracking-wider font-semibold">FREQUENTLY ASKED QUESTIONS</span>
@@ -55,9 +43,7 @@ export default function FaqSection({ onOpenPrototypeModal }) {
 
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-950 mb-4 font-display">
             Everything You Need to{' '}
-            <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent">
-              Know.
-            </span>
+            <span className="text-rose-600">Know.</span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Direct, honest answers about pricing, ownership, timelines, and how we work together.

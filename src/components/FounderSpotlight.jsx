@@ -13,7 +13,7 @@ const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20would%20l
 
 export default function FounderSpotlight({ onOpenPrototypeModal }) {
   return (
-    <section id="leadership" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#F8FAFC] text-slate-900 border-t border-slate-200/80">
+    <section id="leadership" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[#F8FAFC] text-slate-900 border-t border-slate-200/80">
       
       {/* Background Ambient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full blur-[140px] pointer-events-none bg-rose-400/10" />
@@ -41,9 +41,9 @@ export default function FounderSpotlight({ onOpenPrototypeModal }) {
             {/* Left Column: Architect Profile & Verified Pedigree Badges */}
             <div className="lg:col-span-5 flex flex-col items-center text-center">
               
-              {/* Profile Card with Glowing Ring */}
-              <div className="relative w-52 h-64 rounded-3xl p-1 bg-gradient-to-br from-rose-500 via-amber-400 to-sky-500 shadow-xl shadow-rose-200/50 mb-4">
-                <div className="w-full h-full rounded-[22px] bg-white border border-slate-200 flex flex-col items-center justify-center p-4">
+              {/* Clean Architectural Profile Frame */}
+              <div className="relative w-52 h-64 rounded-3xl bg-slate-50 border border-slate-200 shadow-md mb-4 p-1">
+                <div className="w-full h-full rounded-[22px] bg-white border border-slate-100 flex flex-col items-center justify-center p-4">
                   <div className="w-28 h-28 rounded-2xl overflow-hidden mb-3 shadow-lg ring-2 ring-rose-500/20 border-2 border-slate-100 bg-slate-100 shrink-0">
                     <img
                       src="/images/jagadish_founder.webp"

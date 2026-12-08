@@ -39,9 +39,12 @@ export default function HomePage({ onOpenPrototypeModal, setActivePage }) {
         <BeforeAfterSection />
       </Suspense>
 
-      {/* 4. Principal Leadership & Direct-Builder Standards */}
-      <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
-        <FounderSpotlight onOpenPrototypeModal={onOpenPrototypeModal} />
+      {/* 4. Minimal Founder Proof Strip linking to dedicated About Page */}
+      <Suspense fallback={<div className="min-h-[30vh]" aria-hidden="true" />}>
+        <FounderSpotlight
+          onOpenPrototypeModal={onOpenPrototypeModal}
+          onNavigateToAbout={() => navigateTo('about')}
+        />
       </Suspense>
 
       {/* 5. Interactive Fanned Pricing Deck (Click Card for Full Details Modal) */}

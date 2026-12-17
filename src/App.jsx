@@ -129,8 +129,9 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <Footer 
-        onOpenPrototypeModal={openPlan} 
+      <Footer
+        onOpenPrototypeModal={openPlan}
+        onNavigate={selectPage}
       />
 
       {/* Native App-Like Mobile Navigation Bar */}
@@ -142,7 +143,7 @@ export default function App() {
         isDark={false}
       />
 
-      {/* Free Sample Request Prototype Modal */}
+      {/* Project Conversation Modal */}
       {prototypeModalOpen && (
         <Suspense fallback={null}>
           <PrototypeModal

@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import Logo from './Logo';
 import WhatsAppIcon from './WhatsAppIcon';
+
+const PAGE_HREFS = {
+  home: '/',
+  solutions: '/solutions',
+  work: '/work',
+  about: '/about',
+};
 
 const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20would%20like%20to%20discuss%20a%20website%20for%20my%20business.';
 
@@ -86,9 +93,16 @@ export default function Navbar({
           {navItems.map((item) => {
             const isActive = activePage === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                onClick={() => handleNavClick(item.id)}
+                href={PAGE_HREFS[item.id] || '/'}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }
+                }}
+                aria-current={isActive ? 'page' : undefined}
                 className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                   isActive
                     ? isOverDarkHero
@@ -100,7 +114,7 @@ export default function Navbar({
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
@@ -173,10 +187,16 @@ export default function Navbar({
               {navItems.map((item) => {
                 const isActive = activePage === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    type="button"
-                    onClick={() => handleNavClick(item.id)}
+                    href={PAGE_HREFS[item.id] || '/'}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        handleNavClick(item.id);
+                      }
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-mono transition-colors cursor-pointer ${
                       isActive
                         ? isOverDarkHero
@@ -189,7 +209,7 @@ export default function Navbar({
                   >
                     <span>{item.label}</span>
                     {isActive && <span className="text-[10px] uppercase tracking-widest opacity-70">Active</span>}
-                  </button>
+                  </a>
                 );
               })}
             </div>

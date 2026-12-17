@@ -9,21 +9,24 @@ import {
   Wifi, 
   Battery 
 } from 'lucide-react';
+import WhatsAppIcon from '../components/WhatsAppIcon';
 import { projects } from '../data/projects';
+
+const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20saw%20your%20live%20deployments%20and%20want%20to%20build%20a%20similar%20website.';
 
 export default function WorkPage({ onOpenPrototypeModal }) {
   return (
     <div className="pt-24 sm:pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-slate-900">
       
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
+      <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold mb-4 bg-white border border-slate-200 text-slate-800 shadow-xs">
           <Sparkles className="w-3.5 h-3.5 text-rose-600" />
           <span className="uppercase tracking-wider">VERIFIED DEPLOYMENTS</span>
         </div>
         <h1 className="text-3xl sm:text-5xl font-black font-display text-slate-950 tracking-tight mb-4 leading-tight">
           Real Proof.{' '}
-          <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent">
+          <span className="text-rose-600">
             Real Speed. Real Results.
           </span>
         </h1>
@@ -37,7 +40,7 @@ export default function WorkPage({ onOpenPrototypeModal }) {
         {projects.map((proj, idx) => (
           <article
             key={proj.name}
-            className={`rounded-3xl border ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-xl shadow-slate-200/50 backdrop-blur-xl transition-all duration-300 ease-out flex flex-col justify-between group hover:-translate-y-1.5 relative overflow-hidden active:scale-[0.99]`}
+            className={`rounded-3xl border ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-md shadow-slate-200/50 transition-all duration-300 ease-out flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden`}
           >
             <div className="relative z-10">
               
@@ -148,7 +151,7 @@ export default function WorkPage({ onOpenPrototypeModal }) {
                       {st.label}
                     </span>
                     <strong className="text-xs font-bold text-slate-950 font-display">
-                      {st.val}
+                      {st.value || st.val}
                     </strong>
                   </div>
                 ))}
@@ -160,9 +163,9 @@ export default function WorkPage({ onOpenPrototypeModal }) {
             <div className="flex items-center justify-between gap-3 pt-2 relative z-10">
               <button
                 onClick={onOpenPrototypeModal}
-                className="text-xs font-mono font-bold text-slate-900 hover:text-rose-600 flex items-center gap-1 transition-colors cursor-pointer"
+                className="text-xs font-mono font-bold text-slate-900 hover:text-rose-600 inline-flex items-center gap-1 py-1.5 min-h-[32px] transition-colors cursor-pointer"
               >
-                <span>Request Sample Like This</span>
+                <span>Build Similar Site</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
@@ -171,7 +174,7 @@ export default function WorkPage({ onOpenPrototypeModal }) {
                   href={proj.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-slate-900 text-white hover:bg-rose-600 transition-all flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 min-h-[32px] rounded-full text-xs font-mono font-semibold bg-slate-900 text-white hover:bg-rose-600 transition-all inline-flex items-center gap-1.5 shadow-sm"
                 >
                   <span>Visit Live</span>
                   <ExternalLink className="w-3.5 h-3.5 text-rose-300" />
@@ -181,6 +184,41 @@ export default function WorkPage({ onOpenPrototypeModal }) {
 
           </article>
         ))}
+      </div>
+
+      {/* Cohesive Bottom CTA */}
+      <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+        <div>
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600 block mb-1">
+            NEXT PRODUCTION BUILD
+          </span>
+          <h2 className="text-xl sm:text-2xl font-black font-display text-slate-950">
+            Want results like PMS Healthcare or UPSKS Karate?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+            Test a tailored 24-hour prototype for your business with 1-tap WhatsApp leads and zero monthly retainers.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+          >
+            <WhatsAppIcon className="w-4 h-4 fill-white" />
+            <span>Chat on WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            onClick={onOpenPrototypeModal}
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-slate-950 hover:bg-rose-600 text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span>Start Your Project</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
 
     </div>

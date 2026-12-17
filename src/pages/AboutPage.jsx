@@ -1,17 +1,12 @@
 import React from 'react';
-import { 
-  ShieldCheck, 
-  Award, 
-  Cpu, 
-  CheckCircle2, 
-  MapPin, 
-  ArrowRight, 
-  Sparkles, 
-  Zap, 
-  Smartphone, 
-  MessageSquare, 
-  Lock, 
-  Check 
+import {
+  ArrowRight,
+  Sparkles,
+  Zap,
+  Smartphone,
+  MessageSquare,
+  Lock,
+  Check
 } from 'lucide-react';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { GoogleLogo, AmazonLogo, TuringLogo } from '../components/CompanyLogos';
@@ -81,7 +76,7 @@ export default function AboutPage({ onOpenPrototypeModal }) {
         </div>
         <h1 className="text-3xl sm:text-5xl font-black font-display text-slate-950 tracking-tight mb-4 leading-tight">
           Big-Tech Rigor for{' '}
-          <span className="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-600 bg-clip-text text-transparent">
+          <span className="text-rose-600">
             Growing Businesses.
           </span>
         </h1>
@@ -91,25 +86,23 @@ export default function AboutPage({ onOpenPrototypeModal }) {
       </div>
 
       {/* Main Founder Story VIP Card */}
-      <div className="p-6 sm:p-10 lg:p-12 rounded-3xl border border-slate-200/90 bg-white shadow-2xl shadow-slate-200/60 relative overflow-hidden group">
+      <div className="p-6 sm:p-10 lg:p-12 rounded-3xl border border-slate-200/90 bg-white shadow-md shadow-slate-200/60 relative overflow-hidden">
         
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
           
           {/* Founder Profile Badge */}
           <div className="md:col-span-5 flex flex-col items-center text-center">
-            <div className="w-52 h-64 rounded-3xl p-1 bg-gradient-to-br from-rose-500 via-amber-400 to-sky-500 shadow-xl shadow-rose-200/50 mb-4">
-              <div className="w-full h-full rounded-[22px] bg-white border border-slate-200 flex flex-col items-center justify-center p-4">
-                <div className="w-28 h-28 rounded-2xl overflow-hidden mb-3 shadow-lg ring-2 ring-rose-500/20 border-2 border-slate-100 bg-slate-100 shrink-0">
-                  <img
-                    src="/images/jagadish_founder.webp"
-                    alt="Jagadish - Founder & Lead Engineer"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-                <h3 className="text-xl font-bold font-display text-slate-950">Jagadish</h3>
-                <span className="text-xs font-mono text-rose-600 font-semibold">Founder &amp; Lead Engineer</span>
-                <span className="text-[10px] font-mono text-slate-500 mt-0.5">Chennai, India</span>
+            <div className="w-52 h-64 rounded-3xl border border-slate-200 bg-slate-50 shadow-sm mb-4 p-4 flex flex-col items-center justify-center">
+              <div className="w-28 h-28 rounded-2xl overflow-hidden mb-3 shadow-sm ring-2 ring-rose-500/15 border-2 border-white bg-slate-100 shrink-0">
+                <img
+                  src="/images/jagadish_founder.webp"
+                  alt="Jagadish - Founder & Lead Engineer"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
+              <h2 className="text-xl font-bold font-display text-slate-950">Jagadish</h2>
+              <span className="text-xs font-mono text-rose-600 font-semibold">Founder &amp; Lead Engineer</span>
+              <span className="text-[10px] font-mono text-slate-500 mt-0.5">Chennai, India</span>
             </div>
 
             {/* Credibility Badges with Official Logos */}
@@ -179,10 +172,10 @@ export default function AboutPage({ onOpenPrototypeModal }) {
 
               <button
                 onClick={onOpenPrototypeModal}
-                className="flex-1 sm:flex-initial px-3 sm:px-6 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:brightness-105 text-white flex items-center justify-center gap-1 sm:gap-1.5 shadow-lg shadow-rose-500/25 transition-all active:scale-95 cursor-pointer border border-rose-400/40 text-center whitespace-nowrap"
+                className="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider bg-slate-950 hover:bg-rose-600 text-white flex items-center justify-center gap-1.5 shadow-sm transition-all active:scale-95 cursor-pointer text-center whitespace-nowrap"
               >
-                <span>Request Sample</span>
-                <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span>Start a Project</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             </div>
           </div>
@@ -190,68 +183,56 @@ export default function AboutPage({ onOpenPrototypeModal }) {
         </div>
       </div>
 
-      {/* 4 Core Standards with Ultra-Attractive Glowing Luxury Cards */}
+      {/* 4 Core Standards — Clean Editorial Cards */}
       <div className="space-y-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-mono text-rose-600 font-bold uppercase tracking-wider block mb-1">
             WHAT WE PROMISE YOU
           </span>
-          <h3 className="text-2xl sm:text-4xl font-black font-display text-slate-950 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black font-display text-slate-950 tracking-tight">
             Our Four Non-Negotiable Standards
-          </h3>
+          </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-2">
             Every line of code we write is held to these exact operational benchmarks:
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-          {standards.map((item, idx) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+          {standards.map((item) => {
             const Icon = item.icon;
             return (
-              <div
-                key={idx}
-                className={`p-6 sm:p-8 rounded-3xl border-2 ${item.border} bg-white shadow-xl shadow-slate-200/60 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden group active:scale-[0.99]`}
+              <article
+                key={item.num}
+                className="p-6 sm:p-7 rounded-3xl border border-slate-200 bg-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
               >
-                {/* Glowing Top Ambient Flare Bar */}
-                <div className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${item.gradient}`} />
-                
-                {/* Ambient Subtle Radial Glow in Card Corner */}
-                <div className={`absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl opacity-25 group-hover:opacity-50 transition-opacity pointer-events-none ${item.glow}`} />
-
-                {/* Big Artistic Watermark Number in Background */}
-                <span className="absolute right-5 bottom-3 text-7xl sm:text-8xl font-black font-display text-slate-100 select-none pointer-events-none group-hover:text-slate-200 transition-colors z-0">
-                  {item.num}
-                </span>
-
+                <span className="sr-only">Standard {item.num}</span>
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-5">
-                    <span className={`text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${item.tag} shadow-xs`}>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${item.tag}`}>
                       STANDARD // {item.num}
                     </span>
-                    <div className={`w-11 h-11 rounded-2xl ${item.iconBox} flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}>
-                      <Icon className="w-5 h-5 stroke-[2.4]" />
+                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 flex items-center justify-center group-hover:text-rose-600 transition-colors">
+                      <Icon className="w-4 h-4 stroke-[2.2]" />
                     </div>
                   </div>
 
-                  <h4 className="text-xl sm:text-2xl font-bold font-display text-slate-950 mb-2.5 group-hover:text-rose-600 transition-colors tracking-tight">
+                  <h3 className="text-xl font-bold font-display text-slate-950 mb-2 group-hover:text-rose-600 transition-colors tracking-tight">
                     {item.title}
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
                     {item.desc}
                   </p>
-                  
-                  {/* Micro-metric Pill */}
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-700 font-semibold mb-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-700 font-semibold">
                     <span>{item.metric}</span>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-emerald-700 font-semibold">
+                <div className="relative z-10 mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-emerald-700 font-semibold">
                   <Check className="w-4 h-4 stroke-[3] text-emerald-600" />
                   <span>Guaranteed on Every Single Project</span>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

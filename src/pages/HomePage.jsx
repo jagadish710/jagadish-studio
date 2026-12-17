@@ -7,6 +7,7 @@ import WhatsAppIcon from '../components/WhatsAppIcon';
 import Hero from '../components/Hero';
 import ClientMarquee from '../components/ClientMarquee';
 
+const EngineeringCrewSection = lazy(() => import('../components/EngineeringCrewSection'));
 const BeforeAfterSection = lazy(() => import('../components/BeforeAfterSection'));
 const FounderSpotlight = lazy(() => import('../components/FounderSpotlight'));
 const PricingPackages = lazy(() => import('../components/PricingPackages'));
@@ -34,7 +35,12 @@ export default function HomePage({ onOpenPrototypeModal, setActivePage }) {
       {/* 2. Verified Live Production Client Strip */}
       <ClientMarquee />
 
-      {/* 3. Interactive Fanned 3-Card Engineering Comparison */}
+      {/* 3. Compact 4-Specialist Character Grid */}
+      <Suspense fallback={<div className="min-h-[38vh]" aria-hidden="true" />}>
+        <EngineeringCrewSection />
+      </Suspense>
+
+      {/* 4. Interactive Fanned 3-Card Engineering Comparison */}
       <Suspense fallback={<div className="min-h-[50vh]" aria-hidden="true" />}>
         <BeforeAfterSection />
       </Suspense>

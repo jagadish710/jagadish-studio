@@ -64,7 +64,8 @@ export default function FounderSpotlight({ onNavigateToAbout }) {
                 if (onNavigateToAbout) {
                   onNavigateToAbout();
                 } else {
-                  window.location.hash = 'about';
+                  window.history.pushState({ page: 'about' }, '', '/about');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
                 }
               }}
               className="w-full sm:w-auto px-5 py-3 min-h-[42px] rounded-2xl bg-slate-950 hover:bg-rose-600 text-white text-xs font-mono font-bold inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer whitespace-nowrap"

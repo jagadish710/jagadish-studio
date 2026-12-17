@@ -1,11 +1,19 @@
 import React from 'react';
-import { ArrowUpRight, Heart, Phone, Mail, MapPin, Sparkles } from 'lucide-react';
+import { ArrowUpRight, MapPin } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
 import Logo from './Logo';
 
 const whatsapp = 'https://wa.me/917358618789?text=Hi%20Jagadish!%20I%20would%20like%20to%20discuss%20a%20website%20for%20my%20business.';
 
-export default function Footer({ onOpenPrototypeModal }) {
+export default function Footer({ onOpenPrototypeModal, onNavigate }) {
+  const handleInternalLink = (e, pageId) => {
+    if (!onNavigate) return;
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+      e.preventDefault();
+      onNavigate(pageId);
+    }
+  };
+
   return (
     <footer className="bg-slate-950 border-t border-slate-800/90 text-slate-400 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 pb-24 md:pb-16">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -32,12 +40,39 @@ export default function Footer({ onOpenPrototypeModal }) {
           </div>
         </div>
 
-        {/* Middle: Live Proof & Quick Links */}
+        {/* Middle: Live Proof & Crawlable Studio Links */}
         <div className="md:col-span-4 space-y-3">
           <p className="text-xs font-mono font-bold tracking-widest uppercase text-white">
-            Live Verified Proof
+            Explore &amp; Live Proof
           </p>
-          <ul className="space-y-2 text-sm">
+          <ul className="space-y-1.5 text-sm">
+            <li>
+              <a
+                href="/solutions"
+                onClick={(e) => handleInternalLink(e, 'solutions')}
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-300 hover:text-white transition-colors"
+              >
+                <span>Solutions &amp; Packages</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/work"
+                onClick={(e) => handleInternalLink(e, 'work')}
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-300 hover:text-white transition-colors"
+              >
+                <span>Live Production Case Studies</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="/about"
+                onClick={(e) => handleInternalLink(e, 'about')}
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-300 hover:text-white transition-colors"
+              >
+                <span>About Jagadish &amp; Standards</span>
+              </a>
+            </li>
             <li>
               <a
                 href="https://upskskarate.com"
@@ -56,14 +91,9 @@ export default function Footer({ onOpenPrototypeModal }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-400 hover:text-white transition-colors"
               >
-                <span>PMS Solution (Hospital Medical Equipment)</span>
+                <span>PMS Solution Healthcare</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
               </a>
-            </li>
-            <li>
-              <span className="text-xs text-slate-400 font-mono">
-                100% Client Code Ownership • Zero Retainer Fees
-              </span>
             </li>
           </ul>
         </div>

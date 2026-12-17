@@ -40,8 +40,21 @@ export default function WorkPage({ onOpenPrototypeModal }) {
         {projects.map((proj, idx) => (
           <article
             key={proj.name}
-            className={`rounded-3xl border ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-md shadow-slate-200/50 transition-all duration-300 ease-out flex flex-col justify-between group hover:-translate-y-1 relative overflow-hidden`}
+            className={`rounded-3xl border-2 ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-xl shadow-slate-200/50 transition-all duration-300 ease-out flex flex-col justify-between group hover:-translate-y-1.5 relative overflow-hidden`}
           >
+            {/* Subtle Dot Texture & Ambient Glow Matching Project Palette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-60"
+              style={{
+                backgroundImage: `radial-gradient(${proj.theme.dotColor} 1.2px, transparent 1.2px)`,
+                backgroundSize: '20px 20px',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl bg-gradient-to-br ${proj.theme.glow}`}
+            />
             <div className="relative z-10">
               
               {/* Layered Workstation Frame */}
@@ -186,21 +199,29 @@ export default function WorkPage({ onOpenPrototypeModal }) {
         ))}
       </div>
 
-      {/* Cohesive Bottom CTA */}
-      <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
-        <div>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600 block mb-1">
+      {/* Rich Dark Studio Bottom CTA */}
+      <div className="mt-14 p-6 sm:p-9 rounded-3xl bg-gradient-to-br from-[#06261D] via-[#0F172A] to-slate-950 border border-emerald-500/30 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="relative z-10">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-300 block mb-1">
             NEXT PRODUCTION BUILD
           </span>
-          <h2 className="text-xl sm:text-2xl font-black font-display text-slate-950">
+          <h2 className="text-xl sm:text-2xl font-black font-display text-white">
             Want results like PMS Healthcare or UPSKS Karate?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">
             Test a tailored 24-hour prototype for your business with 1-tap WhatsApp leads and zero monthly retainers.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
           <a
             href={whatsapp}
             target="_blank"
@@ -213,7 +234,7 @@ export default function WorkPage({ onOpenPrototypeModal }) {
           <button
             type="button"
             onClick={onOpenPrototypeModal}
-            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-slate-950 hover:bg-rose-600 text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-white hover:bg-rose-500 hover:text-white text-slate-950 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Start Your Project</span>
             <ArrowRight className="w-3.5 h-3.5" />

@@ -43,6 +43,8 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
         dotColor: 'rgba(225, 29, 72, 0.12)',
         tagBg: 'bg-rose-50 text-rose-800 border-rose-200',
         speedTag: 'bg-rose-50 text-rose-800 border-rose-200',
+        topBar: 'from-rose-500 via-pink-500 to-amber-500',
+        iconBox: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-500/20',
       },
       points: [
         'Built to a strict speed budget — fast on any mobile phone',
@@ -74,6 +76,8 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
         dotColor: 'rgba(16, 185, 129, 0.12)',
         tagBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
         speedTag: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        topBar: 'from-emerald-500 via-teal-500 to-cyan-500',
+        iconBox: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20',
       },
       points: [
         'Clean product catalog with clear photos, specs, and prices',
@@ -105,6 +109,8 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
         dotColor: 'rgba(99, 102, 241, 0.12)',
         tagBg: 'bg-indigo-50 text-indigo-800 border-indigo-200',
         speedTag: 'bg-indigo-50 text-indigo-800 border-indigo-200',
+        topBar: 'from-indigo-500 via-purple-500 to-sky-500',
+        iconBox: 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-md shadow-indigo-500/20',
       },
       points: [
         'Customer quote enquiries delivered straight to your WhatsApp & email',
@@ -151,14 +157,29 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
           return (
             <article
               key={offer.title}
-              className={`rounded-3xl border ${offer.theme.cardBg} ${offer.theme.border} p-6 sm:p-9 shadow-md shadow-slate-200/50 transition-all duration-300 ease-out grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden group hover:-translate-y-1`}
+              className={`rounded-3xl border-2 ${offer.theme.cardBg} ${offer.theme.border} p-6 sm:p-9 shadow-xl shadow-slate-200/50 transition-all duration-300 ease-out grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden group hover:-translate-y-1`}
             >
+              {/* Top Color Accent Strip + Subtle Dot Pattern & Ambient Corner Glow */}
+              <div aria-hidden="true" className={`pointer-events-none absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${offer.theme.topBar}`} />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-60"
+                style={{
+                  backgroundImage: `radial-gradient(${offer.theme.dotColor} 1.2px, transparent 1.2px)`,
+                  backgroundSize: '20px 20px',
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl bg-gradient-to-br ${offer.theme.glow}`}
+              />
+
               {/* Left Column: Solution Narrative & Value */}
               <div className="lg:col-span-7 space-y-5 text-left relative z-10">
                 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 text-rose-600" />
+                  <div className={`w-9 h-9 rounded-xl ${offer.theme.iconBox} flex items-center justify-center shrink-0`}>
+                    <Icon className="w-4 h-4" />
                   </div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-600">
                     SOLUTION {offer.solutionNum}
@@ -340,21 +361,29 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
         })}
       </div>
 
-      {/* Cohesive Bottom CTA */}
-      <div className="mt-14 p-6 sm:p-8 rounded-3xl bg-white border border-slate-200 shadow-xs flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
-        <div>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600 block mb-1">
+      {/* Rich Dark Studio Bottom CTA */}
+      <div className="mt-14 p-6 sm:p-9 rounded-3xl bg-gradient-to-br from-[#230914] via-[#12162A] to-slate-950 border border-rose-500/30 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="relative z-10">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300 block mb-1">
             PERSONAL WRITTEN PROPOSAL
           </span>
-          <h2 className="text-xl sm:text-2xl font-black font-display text-slate-950">
+          <h2 className="text-xl sm:text-2xl font-black font-display text-white">
             Not sure which package fits your business?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1">
+          <p className="text-xs sm:text-sm text-slate-300 mt-1">
             Tell us your industry and goals. We will recommend the simplest scope with a clear fixed investment.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
           <a
             href={whatsapp}
             target="_blank"
@@ -367,7 +396,7 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
           <button
             type="button"
             onClick={onOpenPrototypeModal}
-            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-slate-950 hover:bg-rose-600 text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-white hover:bg-rose-500 hover:text-white text-slate-950 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Start Your Project</span>
             <ArrowRight className="w-3.5 h-3.5" />

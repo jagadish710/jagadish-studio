@@ -92,17 +92,19 @@ export default function AboutPage({ onOpenPrototypeModal }) {
           
           {/* Founder Profile Badge */}
           <div className="md:col-span-5 flex flex-col items-center text-center">
-            <div className="w-52 h-64 rounded-3xl border border-slate-200 bg-slate-50 shadow-sm mb-4 p-4 flex flex-col items-center justify-center">
-              <div className="w-28 h-28 rounded-2xl overflow-hidden mb-3 shadow-sm ring-2 ring-rose-500/15 border-2 border-white bg-slate-100 shrink-0">
-                <img
-                  src="/images/jagadish_founder.webp"
-                  alt="Jagadish - Founder & Lead Engineer"
-                  className="w-full h-full object-cover object-top"
-                />
+            <div className="w-52 h-64 rounded-3xl p-1 bg-gradient-to-br from-rose-500 via-amber-400 to-sky-500 shadow-lg shadow-rose-200/50 mb-4">
+              <div className="w-full h-full rounded-[22px] bg-white border border-slate-100 flex flex-col items-center justify-center p-4">
+                <div className="w-28 h-28 rounded-2xl overflow-hidden mb-3 shadow-md ring-2 ring-rose-500/20 border-2 border-slate-100 bg-slate-100 shrink-0">
+                  <img
+                    src="/images/jagadish_founder.webp"
+                    alt="Jagadish - Founder & Lead Engineer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <h2 className="text-xl font-bold font-display text-slate-950">Jagadish</h2>
+                <span className="text-xs font-mono text-rose-600 font-semibold">Founder &amp; Lead Engineer</span>
+                <span className="text-[10px] font-mono text-slate-500 mt-0.5">Chennai, India</span>
               </div>
-              <h2 className="text-xl font-bold font-display text-slate-950">Jagadish</h2>
-              <span className="text-xs font-mono text-rose-600 font-semibold">Founder &amp; Lead Engineer</span>
-              <span className="text-[10px] font-mono text-slate-500 mt-0.5">Chennai, India</span>
             </div>
 
             {/* Credibility Badges with Official Logos */}
@@ -183,7 +185,7 @@ export default function AboutPage({ onOpenPrototypeModal }) {
         </div>
       </div>
 
-      {/* 4 Core Standards — Clean Editorial Cards */}
+      {/* 4 Core Standards with Rich Accent Bars, Ambient Glows & Dot Patterns */}
       <div className="space-y-8">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs font-mono text-rose-600 font-bold uppercase tracking-wider block mb-1">
@@ -197,44 +199,112 @@ export default function AboutPage({ onOpenPrototypeModal }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
           {standards.map((item) => {
             const Icon = item.icon;
             return (
               <article
                 key={item.num}
-                className="p-6 sm:p-7 rounded-3xl border border-slate-200 bg-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group"
+                className={`p-6 sm:p-8 rounded-3xl border-2 ${item.border} bg-white shadow-xl shadow-slate-200/55 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden group`}
               >
-                <span className="sr-only">Standard {item.num}</span>
+                {/* Top Gradient Accent Bar */}
+                <div aria-hidden="true" className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${item.gradient}`} />
+
+                {/* Subtle Dot Grid Texture + Ambient Corner Glow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-35"
+                  style={{
+                    backgroundImage: 'radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px)',
+                    backgroundSize: '18px 18px',
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full blur-3xl opacity-35 group-hover:opacity-60 transition-opacity ${item.glow}`}
+                />
+
+                {/* Watermark Number */}
+                <span
+                  aria-hidden="true"
+                  className="absolute right-5 bottom-3 text-7xl sm:text-8xl font-black font-display text-slate-100 select-none pointer-events-none group-hover:text-slate-200/80 transition-colors z-0"
+                >
+                  {item.num}
+                </span>
+
                 <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className={`text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border ${item.tag}`}>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className={`text-[11px] font-mono font-bold px-3 py-1 rounded-full border ${item.tag} shadow-2xs`}>
                       STANDARD // {item.num}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 flex items-center justify-center group-hover:text-rose-600 transition-colors">
-                      <Icon className="w-4 h-4 stroke-[2.2]" />
+                    <div className={`w-11 h-11 rounded-2xl ${item.iconBox} flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300`}>
+                      <Icon className="w-5 h-5 stroke-[2.4]" />
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-bold font-display text-slate-950 mb-2 group-hover:text-rose-600 transition-colors tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-bold font-display text-slate-950 mb-2.5 group-hover:text-rose-600 transition-colors tracking-tight">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
                     {item.desc}
                   </p>
 
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-700 font-semibold">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-700 font-semibold mb-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>{item.metric}</span>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-emerald-700 font-semibold">
+                <div className="relative z-10 mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-mono text-emerald-700 font-semibold">
                   <Check className="w-4 h-4 stroke-[3] text-emerald-600" />
                   <span>Guaranteed on Every Single Project</span>
                 </div>
               </article>
             );
           })}
+        </div>
+      </div>
+
+      {/* Rich Dark Studio Bottom CTA */}
+      <div className="p-6 sm:p-9 rounded-3xl bg-gradient-to-br from-[#230914] via-[#131426] to-slate-950 border border-rose-500/30 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.28) 1px, transparent 1px)',
+            backgroundSize: '18px 18px',
+          }}
+        />
+        <div className="relative z-10 space-y-1.5">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-300 block">
+            DIRECT FOUNDER ENGINEERING
+          </span>
+          <h2 className="text-xl sm:text-2xl font-black font-display text-white">
+            Want big-tech performance built for your business?
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
+            Work directly with Jagadish from kickoff to launch — zero junior handoffs, zero retainers.
+          </p>
+        </div>
+
+        <div className="relative z-10 flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto shrink-0">
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-[#16A34A] hover:bg-[#15803D] text-white inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+          >
+            <WhatsAppIcon className="w-4 h-4 fill-white" />
+            <span>Chat on WhatsApp</span>
+          </a>
+          <button
+            type="button"
+            onClick={onOpenPrototypeModal}
+            className="w-full sm:w-auto px-5 py-3 min-h-[40px] rounded-2xl font-bold text-xs font-mono bg-white hover:bg-rose-500 hover:text-white text-slate-950 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span>Start Your Project</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
 

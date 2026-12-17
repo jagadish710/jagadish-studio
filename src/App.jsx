@@ -73,7 +73,40 @@ export default function App() {
       setActivePage(resolvePageFromLocation());
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+
+    // Warm route chunks and compressed showcase/founder WebP assets during idle time
+    const prefetchSecondaryRoutesAndImages = () => {
+      if (navigator.connection?.saveData) return;
+      import('./pages/SolutionsPage');
+      import('./pages/WorkPage');
+      import('./pages/AboutPage');
+      [
+        '/images/pms_real.webp',
+        '/images/pms_mobile_real.webp',
+        '/images/upsks_real.webp',
+        '/images/upsks_mobile_real.webp',
+        '/images/jagadish_founder.webp',
+        '/images/storefront_catalog.webp',
+        '/images/cockpit_cms.webp',
+      ].forEach((src) => {
+        const img = new Image();
+        img.src = src;
+      });
+    };
+
+    const idleId =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(prefetchSecondaryRoutesAndImages, { timeout: 2200 })
+        : setTimeout(prefetchSecondaryRoutesAndImages, 1200);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      } else {
+        clearTimeout(idleId);
+      }
+    };
   }, []);
 
   useEffect(() => {

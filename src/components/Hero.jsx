@@ -80,7 +80,7 @@ export default function Hero({ onOpenPrototypeModal }) {
       speed: 'Speed-Budgeted Build',
       desc: 'Live sports academy platform connecting students across India to international Japanese martial arts heritage, belt rosters, and direct parent WhatsApp communication.',
       image: '/images/upsks_real.webp',
-      mobileImage: '/images/upsks_mobile_real.jpg',
+      mobileImage: '/images/upsks_mobile_real.webp',
       badge: 'Live Production: upskskarate.com',
       client: 'Martial Arts & Student Platform • India',
       url: 'https://upskskarate.com',
@@ -191,7 +191,7 @@ export default function Hero({ onOpenPrototypeModal }) {
             <button
               type="button"
               onClick={() => setShowMascotPopup(true)}
-              className="relative overflow-hidden w-full sm:w-auto px-5 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-slate-950 border-2 border-amber-100 shadow-[0_5px_0_#b45309,0_14px_30px_rgba(245,158,11,0.42)] hover:-translate-y-0.5 hover:brightness-105 active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center justify-center gap-2 text-xs sm:text-sm font-display font-black whitespace-nowrap cursor-pointer group"
+              className="relative overflow-hidden w-full sm:w-auto px-5 py-3.5 sm:py-4 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 text-slate-950 border-2 border-amber-100 shadow-[0_5px_0_#b45309,0_14px_30px_rgba(245,158,11,0.42)] hover:brightness-105 hover:shadow-[0_6px_0_#b45309,0_16px_34px_rgba(245,158,11,0.5)] active:translate-y-[3px] active:shadow-[0_2px_0_#b45309] transition-all flex items-center justify-center gap-2 text-xs sm:text-sm font-display font-black whitespace-nowrap cursor-pointer group"
             >
               <span
                 aria-hidden="true"

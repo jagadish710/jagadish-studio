@@ -43,7 +43,7 @@ export default function CinematicVideoSection({ onOpenPrototypeModal }) {
       domain: 'upskskarate.com',
       sector: 'Sports & Martial Arts Academy • India',
       image: '/images/upsks_real.webp',
-      mobileImage: '/images/upsks_mobile_real.jpg',
+      mobileImage: '/images/upsks_mobile_real.webp',
       speed: '0.22s Edge Load',
       tagline: '1,000+ students and parents view belt rosters and message chief instructor in 1 tap.',
       whatsappMsg: 'Hello Sensei! I want to enroll my daughter for evening karate batches.',

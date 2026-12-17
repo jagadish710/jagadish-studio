@@ -211,10 +211,12 @@ export default function PricingPackages({ onOpenPrototypeModal }) {
             const isLeft = idx === (focusedIdx + 2) % 3;
 
             const positionClasses = isFront
-              ? `left-1/2 -translate-x-1/2 translate-y-0 rotate-0 scale-100 z-20 ${plan.frontSurface} hover:-translate-y-1.5`
+              ? 'left-1/2 -translate-x-1/2 translate-y-0 rotate-0 scale-100 z-20'
               : isLeft
-                ? `left-1/2 -translate-x-[76%] md:-translate-x-[148%] translate-y-4 -rotate-6 md:-rotate-3 scale-[0.88] md:scale-[0.94] z-10 ${plan.backSurface} opacity-95 hover:opacity-100 hover:-translate-y-1 hover:z-30`
-                : `left-1/2 -translate-x-[24%] md:translate-x-[48%] translate-y-4 rotate-6 md:rotate-3 scale-[0.88] md:scale-[0.94] z-10 ${plan.backSurface} opacity-95 hover:opacity-100 hover:-translate-y-1 hover:z-30`;
+                ? 'left-1/2 -translate-x-[76%] md:-translate-x-[148%] translate-y-4 -rotate-6 md:-rotate-3 scale-[0.88] md:scale-[0.94] z-10 opacity-95 hover:opacity-100 hover:z-30'
+                : 'left-1/2 -translate-x-[24%] md:translate-x-[48%] translate-y-4 rotate-6 md:rotate-3 scale-[0.88] md:scale-[0.94] z-10 opacity-95 hover:opacity-100 hover:z-30';
+
+            const visualSurface = isFront ? plan.frontSurface : plan.backSurface;
 
             return (
               <button
@@ -229,8 +231,12 @@ export default function PricingPackages({ onOpenPrototypeModal }) {
                   openDetails(plan, e.currentTarget);
                 }}
                 aria-label={`${plan.name} — Click to focus and view full inclusions`}
-                className={`absolute top-4 w-[270px] sm:w-[310px] h-[355px] sm:h-[365px] rounded-3xl p-5 sm:p-6 flex flex-col justify-between text-left transition-all duration-300 ease-out cursor-pointer group overflow-hidden ${positionClasses}`}
+                className={`absolute top-4 w-[270px] sm:w-[310px] h-[355px] sm:h-[365px] p-0 bg-transparent border-0 text-left transition-all duration-300 ease-out cursor-pointer group ${positionClasses}`}
               >
+                {/* Stationary outer hitbox prevents cursor edge-jitter while inner card lifts cleanly */}
+                <div
+                  className={`relative w-full h-full rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-transform duration-300 ease-out overflow-hidden group-hover:-translate-y-2 ${visualSurface}`}
+                >
                 {/* Decorative Background Glow & Dot Grid when Card is Centered & Highlighted */}
                 {isFront && (
                   <>
@@ -341,6 +347,7 @@ export default function PricingPackages({ onOpenPrototypeModal }) {
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
+                </div>
                 </div>
               </button>
             );

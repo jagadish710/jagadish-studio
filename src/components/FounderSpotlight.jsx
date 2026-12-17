@@ -16,6 +16,10 @@ export default function FounderSpotlight({ onNavigateToAbout }) {
               <img
                 src="/images/jagadish_founder.webp"
                 alt="Jagadish - Founder and Principal Systems Engineer"
+                width="448"
+                height="556"
+                fetchPriority="high"
+                decoding="sync"
                 className="w-full h-full object-cover object-top"
               />
             </div>

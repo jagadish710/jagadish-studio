@@ -100,7 +100,7 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
       tagline: 'Ideal for sports academies, medical suppliers, and growing companies.',
       desc: 'Custom web apps, member portals, and student registries (proven live on pmssolution.co.in and upskskarate.com). Built with precision to run smoothly on any device.',
       desktopImage: '/images/upsks_real.webp',
-      mobileImage: '/images/upsks_mobile_real.jpg',
+      mobileImage: '/images/upsks_mobile_real.webp',
       badge: 'Custom Cloud Architecture',
       theme: {
         cardBg: 'bg-white',
@@ -157,7 +157,7 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
           return (
             <article
               key={offer.title}
-              className={`rounded-3xl border-2 ${offer.theme.cardBg} ${offer.theme.border} p-6 sm:p-9 shadow-xl shadow-slate-200/50 transition-all duration-300 ease-out grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden group hover:-translate-y-1`}
+              className={`rounded-3xl border-2 ${offer.theme.cardBg} ${offer.theme.border} p-6 sm:p-9 shadow-xl shadow-slate-200/50 hover:shadow-2xl transition-all duration-300 ease-out grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden group`}
             >
               {/* Top Color Accent Strip + Subtle Dot Pattern & Ambient Corner Glow */}
               <div aria-hidden="true" className={`pointer-events-none absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${offer.theme.topBar}`} />
@@ -299,6 +299,10 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
                       <img
                         src={offer.mobileImage}
                         alt={`${offer.title} Mobile Screen`}
+                        width="460"
+                        height="1024"
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
+                        decoding="sync"
                         className="w-full h-full object-cover object-top"
                       />
                       
@@ -344,6 +348,10 @@ export default function SolutionsPage({ onOpenPrototypeModal }) {
                       <img
                         src={offer.desktopImage}
                         alt={`${offer.title} Desktop Screen`}
+                        width="1080"
+                        height="675"
+                        fetchPriority={idx === 0 ? 'high' : 'auto'}
+                        decoding="sync"
                         className="w-full h-full object-cover object-top"
                       />
                     </div>

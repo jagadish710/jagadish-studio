@@ -783,7 +783,7 @@ export default function EngineeringCrewSection() {
                 key={card.id}
                 type="button"
                 onClick={() => triggerAttack(card.id)}
-                className={`relative group text-left rounded-3xl border p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 overflow-hidden cursor-pointer hover:-translate-y-1 active:scale-[0.985] ${card.cardSurface} ${
+                className={`relative group text-left rounded-3xl border p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 overflow-hidden cursor-pointer hover:brightness-[1.06] active:scale-[0.985] ${card.cardSurface} ${
                   isAttacking ? 'crew-card-impact' : ''
                 }`}
               >

@@ -98,6 +98,10 @@ export default function AboutPage({ onOpenPrototypeModal }) {
                   <img
                     src="/images/jagadish_founder.webp"
                     alt="Jagadish - Founder & Lead Engineer"
+                    width="448"
+                    height="556"
+                    fetchPriority="high"
+                    decoding="sync"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
@@ -205,7 +209,7 @@ export default function AboutPage({ onOpenPrototypeModal }) {
             return (
               <article
                 key={item.num}
-                className={`p-6 sm:p-8 rounded-3xl border-2 ${item.border} bg-white shadow-xl shadow-slate-200/55 hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden group`}
+                className={`p-6 sm:p-8 rounded-3xl border-2 ${item.border} bg-white shadow-xl shadow-slate-200/55 hover:shadow-2xl transition-all duration-300 ease-out flex flex-col justify-between relative overflow-hidden group`}
               >
                 {/* Top Gradient Accent Bar */}
                 <div aria-hidden="true" className={`absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r ${item.gradient}`} />

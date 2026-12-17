@@ -50,9 +50,32 @@
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="%VITE_GOOGLE_SITE_VERIFICATION%" />
 
-    <!-- Critical Image Preloads: Hero opening background first paint -->
-    <link rel="preload" as="image" href="/images/hero-studio-mobile.webp" media="(max-width: 767px)" type="image/webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/images/hero-studio-bg.webp" media="(min-width: 768px)" type="image/webp" fetchpriority="high" />
+    <!-- Critical Image Preloads: tailored strictly per active route so inner pages never wait on unused Hero backdrops -->
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        var isMobile = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+        var list = [];
+        if (path === '/') {
+          list.push(isMobile ? '/images/hero-studio-mobile.webp' : '/images/hero-studio-bg.webp');
+        } else if (path === '/work') {
+          list.push('/images/pms_real.webp', '/images/upsks_real.webp', '/images/pms_mobile_real.webp', '/images/upsks_mobile_real.webp');
+        } else if (path === '/solutions') {
+          list.push('/images/pms_mobile_real.webp', '/images/storefront_catalog.webp', '/images/upsks_mobile_real.webp');
+        } else if (path === '/about') {
+          list.push('/images/jagadish_founder.webp');
+        }
+        list.forEach(function (href) {
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'image';
+          l.href = href;
+          l.type = 'image/webp';
+          l.setAttribute('fetchpriority', 'high');
+          document.head.appendChild(l);
+        });
+      })();
+    </script>
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp Rich Previews -->
     <meta property="og:type" content="website" />

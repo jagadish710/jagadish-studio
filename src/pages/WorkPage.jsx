@@ -40,7 +40,7 @@ export default function WorkPage({ onOpenPrototypeModal }) {
         {projects.map((proj, idx) => (
           <article
             key={proj.name}
-            className={`rounded-3xl border-2 ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-xl shadow-slate-200/50 transition-all duration-300 ease-out flex flex-col justify-between group hover:-translate-y-1.5 relative overflow-hidden`}
+            className={`rounded-3xl border-2 ${proj.theme.cardBg} ${proj.theme.border} p-6 sm:p-7 shadow-xl shadow-slate-200/50 hover:shadow-2xl transition-all duration-300 ease-out flex flex-col justify-between group relative overflow-hidden`}
           >
             {/* Subtle Dot Texture & Ambient Glow Matching Project Palette */}
             <div
@@ -84,9 +84,11 @@ export default function WorkPage({ onOpenPrototypeModal }) {
                     <img
                       src={proj.image}
                       alt={proj.name}
+                      width="1080"
+                      height="675"
                       loading="eager"
-                      fetchPriority={idx < 2 ? "high" : "auto"}
-                      decoding="async"
+                      fetchPriority={idx < 2 ? 'high' : 'auto'}
+                      decoding="sync"
                       className="relative z-10 w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-104"
                     />
 
@@ -114,6 +116,11 @@ export default function WorkPage({ onOpenPrototypeModal }) {
                         <img
                           src={proj.mobileImage || proj.image}
                           alt={`${proj.name} Mobile View`}
+                          width="460"
+                          height="1024"
+                          loading="eager"
+                          fetchPriority={idx < 2 ? 'high' : 'auto'}
+                          decoding="sync"
                           className="w-full h-full object-cover object-top"
                         />
                         <div className="absolute top-0 inset-x-0 pt-1 px-2 flex items-center justify-between text-[7px] font-mono text-white/90 bg-gradient-to-b from-black/70 to-transparent z-20">

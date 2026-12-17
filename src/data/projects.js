@@ -50,7 +50,7 @@ export const projects = [
     description:
       'High-speed digital platform connecting students across India to Japanese karate heritage, belt grading registries, tournament schedules, and instant parent WhatsApp admissions.',
     image: '/images/upsks_real.webp',
-    mobileImage: '/images/upsks_mobile_real.jpg',
+    mobileImage: '/images/upsks_mobile_real.webp',
     badge: 'Live Production',
     url: 'https://upskskarate.com',
     domain: 'upskskarate.com',

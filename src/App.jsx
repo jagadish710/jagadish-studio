@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import HomePage from './pages/HomePage';
+import { trackLeadEvent } from './lib/supabase';
 
 const SolutionsPage = lazy(() => import('./pages/SolutionsPage'));
 const WorkPage = lazy(() => import('./pages/WorkPage'));
@@ -74,6 +75,20 @@ export default function App() {
     };
     window.addEventListener('popstate', handlePopState);
 
+    // Capture all WhatsApp CTA taps across every page/component automatically
+    const handleGlobalWhatsAppClick = (e) => {
+      const anchor = e.target?.closest?.('a[href*="wa.me"]');
+      if (!anchor) return;
+      const section = anchor.closest('section, header, footer, nav, [role="dialog"]');
+      const source = section?.id || section?.getAttribute('aria-label') || section?.tagName?.toLowerCase() || 'link';
+      trackLeadEvent({
+        eventType: 'whatsapp_click',
+        source,
+        label: (anchor.textContent || 'WhatsApp').trim().slice(0, 120),
+      });
+    };
+    document.addEventListener('click', handleGlobalWhatsAppClick, true);
+
     // Warm route chunks and compressed showcase/founder WebP assets during idle time
     const prefetchSecondaryRoutesAndImages = () => {
       if (navigator.connection?.saveData) return;
@@ -101,6 +116,7 @@ export default function App() {
 
     return () => {
       window.removeEventListener('popstate', handlePopState);
+      document.removeEventListener('click', handleGlobalWhatsAppClick, true);
       if (typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(idleId);
       } else {
@@ -119,9 +135,24 @@ export default function App() {
 
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+    trackLeadEvent({
+      eventType: 'page_view',
+      source: 'router',
+      label: activePage,
+      pagePath: PAGE_PATHS[activePage] || '/',
+    });
   }, [activePage]);
 
-  const openPlan = () => setPrototypeModalOpen(true);
+  const openPlan = () => {
+    trackLeadEvent({
+      eventType: 'open_enquiry_modal',
+      source: activePage,
+      label: 'Start a Project',
+      pagePath: PAGE_PATHS[activePage] || '/',
+    });
+    setPrototypeModalOpen(true);
+  };
 
   const selectPage = (page) => {
     const nextPage = PAGE_PATHS[page] ? page : 'home';

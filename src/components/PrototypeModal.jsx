@@ -69,7 +69,8 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
       businessName: cleanBusinessName,
       industry: projectType,
       phone: cleanPhone,
-      targetUrl: 'merqurie.com',
+      targetUrl: typeof window !== 'undefined' ? window.location.pathname || '/' : 'merqurie.com',
+      source: 'prototype_modal',
     });
 
     setSubmitted(true);
@@ -78,9 +79,8 @@ export default function PrototypeModal({ isOpen, onClose, isDark }) {
       `Hi Merqurie Team! I would like to discuss a project:\n- Organization: ${cleanBusinessName}\n- Division/Type: ${projectType}\n- Contact: ${cleanPhone}`
     );
 
-    setTimeout(() => {
-      window.open(`https://wa.me/917358618789?text=${msg}`, '_blank', 'noopener,noreferrer');
-    }, 1000);
+    // Open synchronously in the user's click/submit gesture so mobile & desktop browsers do not block the popup
+    window.open(`https://wa.me/917358618789?text=${msg}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

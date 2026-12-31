@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, ShieldCheck, Smile, CreditCard } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
+import { saveInquiry, trackLeadEvent } from '../lib/supabase';
 
 export default function InteractiveQuoteBuilder() {
   const [selectedPlan, setSelectedPlan] = useState({
@@ -51,6 +52,23 @@ export default function InteractiveQuoteBuilder() {
       `Selected package: ${selectedPlan.name}${addonText}.\n` +
       `Please share the investment and timeline for this scope in a written proposal.`
     );
+
+    trackLeadEvent({
+      eventType: 'scope_builder_whatsapp',
+      source: 'InteractiveQuoteBuilder',
+      label: `${selectedPlan.name}${addonText}`,
+      metadata: { businessName: cleanBiz },
+    });
+
+    if (businessName.trim()) {
+      saveInquiry({
+        businessName: businessName.trim(),
+        industry: `${selectedPlan.name}${addonText}`.slice(0, 100),
+        phone: 'WhatsApp Scope',
+        targetUrl: '/',
+        source: 'quote_builder',
+      });
+    }
 
     window.open(`https://wa.me/917358618789?text=${text}`, '_blank', 'noopener,noreferrer');
   };

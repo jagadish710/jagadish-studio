@@ -35,7 +35,8 @@ export default function PrototypePage({ onOpenPrototypeModal, isDark }) {
       businessName: cleanBusinessName,
       industry: projectType,
       phone: cleanPhone,
-      targetUrl: 'merqurie.com',
+      targetUrl: typeof window !== 'undefined' ? window.location.pathname || '/prototype' : 'merqurie.com',
+      source: 'prototype_page',
     });
 
     setSubmitted(true);
@@ -44,9 +45,7 @@ export default function PrototypePage({ onOpenPrototypeModal, isDark }) {
       `Hi Merqurie Team! I would like to initiate an architectural consultation:\n- Organization: ${cleanBusinessName}\n- Division/Scope: ${projectType}\n- Phone: ${cleanPhone}`
     );
 
-    setTimeout(() => {
-      window.open(`https://wa.me/917358618789?text=${msg}`, '_blank', 'noopener,noreferrer');
-    }, 1000);
+    window.open(`https://wa.me/917358618789?text=${msg}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

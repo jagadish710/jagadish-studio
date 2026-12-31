@@ -99,25 +99,85 @@ export default function CallSheetView({
     }
   };
 
-  const counts = useMemo(() => {
+  const facetCounts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const matchSearch = (r) =>
+      !q ||
+      r.name?.toLowerCase().includes(q) ||
+      r.phone?.toLowerCase().includes(q) ||
+      r.city?.toLowerCase().includes(q) ||
+      r.niche?.toLowerCase().includes(q) ||
+      r.current_url?.toLowerCase().includes(q) ||
+      r.reject_reason?.toLowerCase().includes(q) ||
+      r.remarks?.toLowerCase().includes(q);
+    const matchTier = (r) => tierTab === 'all' || r.qualification === tierTab;
+    const matchWebsite = (r) =>
+      websiteFilter === 'all'
+        ? true
+        : websiteFilter === 'BROKEN_OR_HTTP'
+        ? ['BROKEN_SITE', 'INSECURE_HTTP'].includes(r.website_status)
+        : r.website_status === websiteFilter;
+    const matchStage = (r) => stageFilter === 'all' || r.call_status === stageFilter;
+    const matchCity = (r) => cityFilter === 'all' || r.city === cityFilter;
+
+    // 1. Tier totals across searched leads
     let qualified = 0;
     let redesign = 0;
     let unqualified = 0;
-    const cities = new Set();
+    let all = 0;
+
+    // 2. Faceted Website Diagnosis counts (tier + stage + city + search)
+    const website = {
+      all: 0,
+      NO_WEBSITE: 0,
+      SOCIAL_OR_DIRECTORY: 0,
+      DIY_WEBSITE: 0,
+      BROKEN_OR_HTTP: 0,
+      ACTIVE_WEBSITE: 0,
+    };
+
+    // 3. Faceted Stage counts (tier + website + city + search)
+    const stage = { all: 0, pending: 0, contacted: 0, qualified: 0, idle: 0, won: 0, dropped: 0 };
+
+    // 4. Faceted City counts (tier + website + stage + search)
+    const cityMap = {};
+    let cityTotal = 0;
+
     callSheet.forEach((r) => {
+      if (!matchSearch(r)) return;
+      all += 1;
       if (r.qualification === 'qualified') qualified += 1;
       else if (r.qualification === 'redesign') redesign += 1;
       else unqualified += 1;
-      if (r.city) cities.add(r.city);
+
+      if (!matchTier(r)) return;
+
+      if (matchStage(r) && matchCity(r)) {
+        website.all += 1;
+        if (['BROKEN_SITE', 'INSECURE_HTTP'].includes(r.website_status)) {
+          website.BROKEN_OR_HTTP += 1;
+        } else if (Object.hasOwn(website, r.website_status)) {
+          website[r.website_status] += 1;
+        }
+      }
+
+      if (matchWebsite(r) && matchCity(r)) {
+        stage.all += 1;
+        if (Object.hasOwn(stage, r.call_status)) {
+          stage[r.call_status] += 1;
+        }
+      }
+
+      if (matchWebsite(r) && matchStage(r)) {
+        cityTotal += 1;
+        if (r.city) cityMap[r.city] = (cityMap[r.city] || 0) + 1;
+      }
     });
-    return {
-      qualified,
-      redesign,
-      unqualified,
-      all: callSheet.length,
-      cities: Array.from(cities).sort(),
-    };
-  }, [callSheet]);
+
+    const cities = Object.entries(cityMap).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    return { qualified, redesign, unqualified, all, website, stage, cities, cityTotal };
+  }, [callSheet, tierTab, websiteFilter, stageFilter, cityFilter, search]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -167,12 +227,12 @@ export default function CallSheetView({
       <div className="rounded-3xl p-4 sm:p-5 backdrop-blur-2xl bg-white/[0.07] border border-white/15 space-y-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Qualified / Redesign / Unqualified Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <div role="group" aria-label="Lead qualification tiers" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {[
-              { id: 'qualified', label: `Qualified (${counts.qualified})` },
-              { id: 'redesign', label: `DIY Redesign (${counts.redesign})` },
-              { id: 'unqualified', label: `Unqualified (${counts.unqualified})` },
-              { id: 'all', label: `All (${counts.all})` },
+              { id: 'qualified', label: `Qualified (${facetCounts.qualified})` },
+              { id: 'redesign', label: `DIY Redesign (${facetCounts.redesign})` },
+              { id: 'unqualified', label: `Unqualified (${facetCounts.unqualified})` },
+              { id: 'all', label: `All (${facetCounts.all})` },
             ].map((t) => (
               <button
                 key={t.id}
@@ -222,7 +282,7 @@ export default function CallSheetView({
 
         {/* Website Status Filter Chips + Search + City */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <div role="group" aria-label="Filter by website diagnosis" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             {[
               { id: 'all', label: 'All Sites' },
               { id: 'NO_WEBSITE', label: 'No Website' },
@@ -242,19 +302,22 @@ export default function CallSheetView({
                     : 'bg-black/25 text-slate-300 border-white/15 hover:bg-white/10'
                 }`}
               >
-                {wf.label}
+                {wf.label} ({facetCounts.website[wf.id] ?? 0})
               </button>
             ))}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="relative flex-1 sm:w-56">
+            <div className="relative flex-1 sm:w-64">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search business, URL, reason..."
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                placeholder="Search business, URL, note..."
                 className="w-full pl-9 pr-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white placeholder:text-slate-400"
               />
             </div>
@@ -265,25 +328,25 @@ export default function CallSheetView({
               onChange={(e) => setStageFilter(e.target.value)}
               className="px-2.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-mono text-white"
             >
-              <option value="all">Stage: All</option>
-              <option value="pending">Pending</option>
-              <option value="contacted">Contacted</option>
-              <option value="qualified">Qualified</option>
-              <option value="idle">Idle</option>
-              <option value="won">Converted</option>
-              <option value="dropped">Dropped</option>
+              <option value="all">Stage: All ({facetCounts.stage.all})</option>
+              <option value="pending">Pending ({facetCounts.stage.pending})</option>
+              <option value="contacted">Contacted ({facetCounts.stage.contacted})</option>
+              <option value="qualified">Qualified ({facetCounts.stage.qualified})</option>
+              <option value="idle">Idle ({facetCounts.stage.idle})</option>
+              <option value="won">Converted ({facetCounts.stage.won})</option>
+              <option value="dropped">Dropped ({facetCounts.stage.dropped})</option>
             </select>
 
-            {counts.cities.length > 0 && (
+            {facetCounts.cities.length > 0 && (
               <select
                 aria-label="Filter by city"
                 value={cityFilter}
                 onChange={(e) => setCityFilter(e.target.value)}
                 className="hidden sm:block px-2.5 py-2 rounded-xl bg-slate-900 border border-white/15 text-xs font-mono text-white"
               >
-                <option value="all">All Cities</option>
-                {counts.cities.map((c) => (
-                  <option key={c} value={c}>{c}</option>
+                <option value="all">All Cities ({facetCounts.cityTotal})</option>
+                {facetCounts.cities.map(([c, count]) => (
+                  <option key={c} value={c}>{c} ({count})</option>
                 ))}
               </select>
             )}
@@ -385,6 +448,16 @@ export default function CallSheetView({
                                 {mindObj.emoji} {mindObj.label}
                               </span>
                             )}
+                            {item.whatsapp_status === 'queued' && (
+                              <button
+                                type="button"
+                                onClick={() => onQueueBot(item)}
+                                title="Click to cancel WhatsApp queue"
+                                className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 hover:bg-rose-500/30 text-emerald-200 hover:text-rose-200 border border-emerald-400/40 hover:border-rose-400/50 cursor-pointer"
+                              >
+                                Queued ×
+                              </button>
+                            )}
                             {item.call_count > 0 && (
                               <span className="text-[10px] font-mono text-slate-400">{item.call_count}x called</span>
                             )}
@@ -427,7 +500,8 @@ export default function CallSheetView({
                             <button
                               type="button"
                               onClick={() => onQueueBot(item)}
-                              title="Queue for Gemini WhatsApp Bot"
+                              title={item.whatsapp_status === 'queued' ? 'Cancel WhatsApp Queue' : 'Queue WhatsApp Bot'}
+                              aria-label={item.whatsapp_status === 'queued' ? `Cancel WhatsApp queue for ${item.name}` : `Queue WhatsApp bot for ${item.name}`}
                               className={`p-2 rounded-lg border cursor-pointer ${
                                 item.whatsapp_status === 'queued'
                                   ? 'bg-emerald-400/25 border-emerald-300 text-emerald-200'
@@ -523,6 +597,15 @@ export default function CallSheetView({
                     {mindObj && mindObj.id !== 'neutral' && (
                       <span className="px-2 py-0.5 rounded-full bg-white/10">{mindObj.emoji} {mindObj.label}</span>
                     )}
+                    {item.whatsapp_status === 'queued' && (
+                      <button
+                        type="button"
+                        onClick={() => onQueueBot(item)}
+                        className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 cursor-pointer"
+                      >
+                        WA Queued ×
+                      </button>
+                    )}
                   </div>
 
                   {(item.reject_reason || item.remarks) && (
@@ -555,7 +638,8 @@ export default function CallSheetView({
                       <button
                         type="button"
                         onClick={() => onQueueBot(item)}
-                        aria-label="Queue WhatsApp Bot"
+                        aria-label={item.whatsapp_status === 'queued' ? 'Cancel WhatsApp queue' : 'Queue WhatsApp Bot'}
+                        title={item.whatsapp_status === 'queued' ? 'Cancel WhatsApp Queue' : 'Queue WhatsApp Bot'}
                         className={`w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer ${
                           item.whatsapp_status === 'queued'
                             ? 'bg-emerald-400/25 border-emerald-300 text-emerald-200'
@@ -594,7 +678,7 @@ export default function CallSheetView({
             <div className="flex items-center justify-between gap-2">
               <h1 id="scraper-modal-title" className="text-lg font-black font-display inline-flex items-center gap-2">
                 <Radar className="w-5 h-5 text-amber-300" />
-                <span>Get Fresh Leads (Serper Maps)</span>
+                <span>Get Fresh Leads</span>
               </h1>
               <button
                 type="button"
@@ -607,12 +691,12 @@ export default function CallSheetView({
             </div>
 
             <p className="text-xs text-slate-300 leading-relaxed">
-              Scrapes Google Maps via Serper, probes websites live, deduplicates existing CIDs, and splits into <strong>Qualified</strong>, <strong>DIY Redesign</strong>, and <strong>Unqualified</strong>.
+              Fetch fresh Google Maps businesses, check their live websites, and sort them by opportunity.
             </p>
 
             <div>
               <label htmlFor="scrape-query" className="block text-[11px] font-mono text-slate-300 mb-1">
-                Custom Search (leave blank to auto-rotate TN targets.json)
+                Custom Search (optional — blank rotates next city niche)
               </label>
               <input
                 id="scrape-query"

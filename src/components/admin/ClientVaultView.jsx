@@ -151,12 +151,17 @@ export default function ClientVaultView({ clients = [], onSaveClient, onDeleteCl
       {/* Header Bar */}
       <div className="rounded-3xl p-4 sm:p-5 backdrop-blur-2xl bg-white/[0.07] border border-white/15 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base sm:text-lg font-black font-display flex items-center gap-2">
-            <KeyRound className="w-5 h-5 text-amber-300" />
-            <span>Delivered Client Accounts Vault</span>
-          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-base sm:text-lg font-black font-display flex items-center gap-2">
+              <KeyRound className="w-5 h-5 text-amber-300" />
+              <span>Delivered Client Accounts Vault</span>
+            </h2>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+              Emails Only · No Passwords
+            </span>
+          </div>
           <p className="text-xs text-slate-300 mt-0.5">
-            Track Vercel, Supabase, GitHub, Domain &amp; Google emails handed over per client so recovery takes 2 seconds (passwords stay out of DB).
+            Client login emails, domains, repos, and project IDs per delivered site.
           </p>
         </div>
 

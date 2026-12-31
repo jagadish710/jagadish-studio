@@ -9,13 +9,24 @@ import {
   RefreshCw,
   Search,
   Send,
+  Settings2,
   Sparkles,
+  Trash2,
   Wifi,
   WifiOff,
+  X,
 } from 'lucide-react';
 import WhatsAppIcon from '../WhatsAppIcon';
 
-const BAILEYS_BASE = 'http://localhost:5000';
+const WEBSITE_NICE = {
+  NO_WEBSITE: 'No Website',
+  SOCIAL_OR_DIRECTORY: 'Social Page Only',
+  DIY_WEBSITE: 'DIY Website',
+  BROKEN_SITE: 'Site Down',
+  INSECURE_HTTP: 'No SSL (HTTP)',
+  ACTIVE_WEBSITE: 'Has Website',
+  OTHER: 'Prospect',
+};
 
 function cleanDigits(phone) {
   let d = String(phone || '').replace(/[^\d]/g, '');
@@ -24,43 +35,70 @@ function cleanDigits(phone) {
   return d;
 }
 
-function defaultFollowupCopy(item) {
-  const name = item.business_name || item.name || 'Sir / Madam';
-  const scope = item.industry || item.niche || 'business website & digital system';
-  if (item.whatsapp_queued_message?.trim()) return item.whatsapp_queued_message;
+function buildPresetCopy(preset, item) {
+  if (!item) return '';
+  const name = item.title || item.business_name || item.name || 'Sir / Madam';
+  const scope = item.scope || item.industry || item.niche || 'business website';
+  const cityBit = item.city ? ` in ${item.city}` : '';
+
+  if (preset === 'sample') {
+    return `Hi ${name}! Jagadish from Merqurie (merqurie.com). I can design a free 24-hour homepage preview for your ${scope}${cityBit} first — zero upfront commitment. Want me to send the link here?`;
+  }
+  if (preset === 'site_fix') {
+    if (item.website_status === 'NO_WEBSITE') {
+      return `Hi ${name}! I saw your Google Maps listing${cityBit} and noticed you don't have a dedicated website yet. We build fast ~0.5 MB sites at Merqurie (merqurie.com) with 1-tap WhatsApp leads. Should I mock up a free preview?`;
+    }
+    return `Hi ${name}! Quick heads-up from Merqurie (merqurie.com) — your site link${cityBit} looks broken or unsecure on mobile right now. Happy to share a fast 24h replacement sample (10% off code: MERQ10). Want to see 2 live builds?`;
+  }
+  if (preset === 'offer') {
+    return `Hi ${name}! Quick follow-up from Merqurie (merqurie.com) — we're offering 10% off (code: MERQ10) this week on custom websites & software with zero monthly retainer. Shall I send a quick quote?`;
+  }
+  // default / initial
+  if (item.whatsapp_queued_message?.trim() && preset === 'saved') {
+    return item.whatsapp_queued_message;
+  }
   if (item.website_status === 'NO_WEBSITE') {
-    return `Hi ${name}! I saw your Google Maps listing${item.city ? ` in ${item.city}` : ''} and noticed you don't have a dedicated website yet. We build fast ~0.5 MB websites & software at Merqurie (merqurie.com) with 10% launch off (MERQ10) + a free 24h sample homepage preview. Should I prepare one for you?`;
+    return `Hi ${name}! Saw your listing${cityBit} on Google Maps. We build fast websites with 1-tap WhatsApp enquiries at Merqurie (merqurie.com) — 10% off this week (MERQ10) + free 24h sample first. Want to see one?`;
   }
   if (item.website_status === 'BROKEN_SITE' || item.website_status === 'INSECURE_HTTP') {
-    return `Hi ${name}! Quick heads-up from Merqurie (merqurie.com) — we checked your listing${item.city ? ` in ${item.city}` : ''} and noticed your current site link looks down or unsecure on mobile. Happy to build a fast 24h replacement sample (10% off MERQ10 this week). Want to see 2 live examples?`;
+    return `Hi ${name}! Checked your site link${cityBit} — it looks down or not opening cleanly on mobile. I run Merqurie (merqurie.com) and can send a fast 24h sample replacement (10% off MERQ10). Want to look at 2 live examples?`;
   }
-  return `Hi ${name}! Jagadish here from Merqurie (merqurie.com) following up on your ${scope}. We can build a free 24h sample preview first, plus 10% Launch Offer (MERQ10) this week. Shall I share two live links?`;
+  return `Hi ${name}! Jagadish here from Merqurie (merqurie.com) following up on your ${scope}. Happy to prepare a free 24h sample preview first + 10% Launch Offer (MERQ10). Shall I share two live links?`;
 }
 
-/**
- * Eye-friendly official WhatsApp Dark theme studio embedded right inside /admin.
- * Combines Cloud CRM Follow-Up Queue + Live local Baileys Bridge (http://localhost:5000).
- */
 export default function WhatsAppStudio({
   inquiries = [],
   callSheet = [],
+  waBotUrl = 'http://localhost:5000',
+  onSaveWaBotUrl,
   onUpdateWhatsAppRow,
+  onClearAllQueued,
 }) {
   const [filter, setFilter] = useState('all'); // 'all' | 'queued' | 'sent' | 'hot'
   const [search, setSearch] = useState('');
   const [selectedKey, setSelectedKey] = useState(null);
   const [draftText, setDraftText] = useState('');
-  const [baileysState, setBaileysState] = useState({
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [botUrlInput, setBotUrlInput] = useState(waBotUrl);
+  const [botState, setBotState] = useState({
     reachable: false,
     status: 'offline',
     phone: null,
     qr: null,
     syncText: '',
-    aiMode: 'ai',
   });
   const [baileysMessages, setBaileysMessages] = useState([]);
   const [busyAction, setBusyAction] = useState('');
   const [actionNotice, setActionNotice] = useState('');
+
+  useEffect(() => {
+    setBotUrlInput(waBotUrl);
+  }, [waBotUrl]);
+
+  const botBase = useMemo(
+    () => (waBotUrl || 'http://localhost:5000').trim().replace(/\/+$/, ''),
+    [waBotUrl],
+  );
 
   // Unified conversation contacts across Inbound Enquiries + Cold Call Sheet
   const contacts = useMemo(() => {
@@ -88,7 +126,7 @@ export default function WhatsAppStudio({
     });
     callSheet.forEach((r) => {
       if (r.qualification === 'unqualified' && r.whatsapp_status === 'none' && r.call_status === 'pending') {
-        return; // Keep sidebar focused on active leads / qualified prospects unless queued/contacted
+        return;
       }
       items.push({
         _key: `call_sheet:${r.id}`,
@@ -118,6 +156,27 @@ export default function WhatsAppStudio({
     });
   }, [inquiries, callSheet]);
 
+  const tabCounts = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let all = 0;
+    let queued = 0;
+    let sent = 0;
+    let hot = 0;
+    contacts.forEach((c) => {
+      const ok =
+        !q ||
+        c.title?.toLowerCase().includes(q) ||
+        c.phone?.toLowerCase().includes(q) ||
+        c.city?.toLowerCase().includes(q);
+      if (!ok) return;
+      all += 1;
+      if (c.whatsapp_status === 'queued') queued += 1;
+      if (c.whatsapp_status === 'sent') sent += 1;
+      if (c.mindset === 'hot' || c.stage === 'qualified') hot += 1;
+    });
+    return { all, queued, sent, hot };
+  }, [contacts, search]);
+
   const filteredContacts = useMemo(() => {
     const q = search.trim().toLowerCase();
     return contacts.filter((c) => {
@@ -143,40 +202,37 @@ export default function WhatsAppStudio({
 
   useEffect(() => {
     if (activeContact) {
-      setDraftText(defaultFollowupCopy(activeContact));
+      setDraftText(buildPresetCopy('saved', activeContact));
     }
   }, [activeContact?._key]);
 
-  const pollBaileys = useCallback(async () => {
+  const pollBot = useCallback(async () => {
     try {
-      const [stRes, msgRes, setRes] = await Promise.all([
-        fetch(`${BAILEYS_BASE}/api/status`, { mode: 'cors' }),
-        fetch(`${BAILEYS_BASE}/api/messages`, { mode: 'cors' }),
-        fetch(`${BAILEYS_BASE}/api/settings`, { mode: 'cors' }),
+      const [stRes, msgRes] = await Promise.all([
+        fetch(`${botBase}/api/status`, { mode: 'cors' }),
+        fetch(`${botBase}/api/messages`, { mode: 'cors' }),
       ]);
       if (!stRes.ok) throw new Error('offline');
       const st = await stRes.json();
       const msgs = msgRes.ok ? await msgRes.json() : [];
-      const settings = setRes.ok ? await setRes.json() : {};
-      setBaileysState({
+      setBotState({
         reachable: true,
         status: st.status || 'disconnected',
         phone: st.phone || null,
         qr: st.qr || null,
         syncText: st.supabaseSync?.statusText || '',
-        aiMode: settings.mode || 'ai',
       });
       setBaileysMessages(Array.isArray(msgs) ? msgs : []);
     } catch {
-      setBaileysState((prev) => ({ ...prev, reachable: false, status: 'offline' }));
+      setBotState((prev) => ({ ...prev, reachable: false, status: 'offline' }));
     }
-  }, []);
+  }, [botBase]);
 
   useEffect(() => {
-    pollBaileys();
-    const id = setInterval(pollBaileys, 6000);
+    pollBot();
+    const id = setInterval(pollBot, 6000);
     return () => clearInterval(id);
-  }, [pollBaileys]);
+  }, [pollBot]);
 
   const threadMessages = useMemo(() => {
     if (!activeContact?.digits) return [];
@@ -186,6 +242,11 @@ export default function WhatsAppStudio({
       .reverse();
   }, [baileysMessages, activeContact?.digits]);
 
+  const flashNotice = (msg) => {
+    setActionNotice(msg);
+    setTimeout(() => setActionNotice(''), 3200);
+  };
+
   const handleQueueCloudBot = async () => {
     if (!activeContact) return;
     setBusyAction('queue');
@@ -194,18 +255,64 @@ export default function WhatsAppStudio({
         whatsapp_status: 'queued',
         whatsapp_queued_message: draftText.trim(),
       });
-      setActionNotice('Queued in Cloud — Baileys bot will auto-send next sync.');
+      flashNotice(
+        activeContact.whatsapp_status === 'queued'
+          ? 'Updated queued message.'
+          : 'Added to bot follow-up queue.',
+      );
     } finally {
       setBusyAction('');
-      setTimeout(() => setActionNotice(''), 3000);
+    }
+  };
+
+  const handleCancelQueue = async (contact = activeContact) => {
+    if (!contact) return;
+    setBusyAction('cancel');
+    try {
+      await onUpdateWhatsAppRow(contact._table, contact.id, {
+        whatsapp_status: 'none',
+      });
+      flashNotice(`Removed ${contact.title} from queue.`);
+    } finally {
+      setBusyAction('');
+    }
+  };
+
+  const handleClearQueueAll = async () => {
+    if (!onClearAllQueued || tabCounts.queued === 0) return;
+    setBusyAction('clear_all');
+    try {
+      await onClearAllQueued();
+      flashNotice('Cleared all queued follow-ups.');
+    } finally {
+      setBusyAction('');
+    }
+  };
+
+  const handleMarkSent = async () => {
+    if (!activeContact) return;
+    setBusyAction('mark_sent');
+    try {
+      const stagePatch = ['new', 'pending'].includes(activeContact.stage)
+        ? { [activeContact._table === 'call_sheet' ? 'call_status' : 'status']: 'contacted' }
+        : {};
+      await onUpdateWhatsAppRow(activeContact._table, activeContact.id, {
+        whatsapp_status: 'sent',
+        whatsapp_sent_at: new Date().toISOString(),
+        whatsapp_queued_message: draftText.trim(),
+        ...stagePatch,
+      });
+      flashNotice('Marked as Sent.');
+    } finally {
+      setBusyAction('');
     }
   };
 
   const handleSendDirectBaileys = async () => {
-    if (!activeContact || !draftText.trim() || !baileysState.reachable) return;
+    if (!activeContact || !draftText.trim() || !botState.reachable) return;
     setBusyAction('send');
     try {
-      const res = await fetch(`${BAILEYS_BASE}/api/messages/send-direct`, {
+      const res = await fetch(`${botBase}/api/messages/send-direct`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ phone: activeContact.digits, text: draftText.trim() }),
@@ -218,21 +325,20 @@ export default function WhatsAppStudio({
         whatsapp_sent_at: new Date().toISOString(),
         whatsapp_queued_message: draftText.trim(),
       });
-      setActionNotice('Sent directly via connected WhatsApp Baileys session!');
-      pollBaileys();
+      flashNotice('Sent directly via WhatsApp Bot.');
+      pollBot();
     } catch (err) {
-      setActionNotice(`Baileys send note: ${err.message}`);
+      flashNotice(`Send error: ${err.message}`);
     } finally {
       setBusyAction('');
-      setTimeout(() => setActionNotice(''), 3500);
     }
   };
 
   const handleGeminiDraft = async () => {
-    if (!activeContact || !baileysState.reachable) return;
+    if (!activeContact || !botState.reachable) return;
     setBusyAction('ai');
     try {
-      const res = await fetch(`${BAILEYS_BASE}/api/ai/draft-followup`, {
+      const res = await fetch(`${botBase}/api/ai/draft-followup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -253,16 +359,24 @@ export default function WhatsAppStudio({
   };
 
   const handleSyncNow = async () => {
-    if (!baileysState.reachable) return;
+    if (!botState.reachable) return;
     setBusyAction('sync');
     try {
-      const res = await fetch(`${BAILEYS_BASE}/api/supabase/sync-now`, { method: 'POST' });
+      const res = await fetch(`${botBase}/api/supabase/sync-now`, { method: 'POST' });
       const data = await res.json();
-      setActionNotice(data.note || `Synced ${data.synced || 0} message(s)`);
-      pollBaileys();
+      flashNotice(data.note || `Synced ${data.synced || 0} message(s)`);
+      pollBot();
     } finally {
       setBusyAction('');
-      setTimeout(() => setActionNotice(''), 3500);
+    }
+  };
+
+  const saveBotEndpoint = async (e) => {
+    e.preventDefault();
+    if (onSaveWaBotUrl) {
+      await onSaveWaBotUrl(botUrlInput);
+      flashNotice('Saved bot URL.');
+      setSettingsOpen(false);
     }
   };
 
@@ -272,41 +386,43 @@ export default function WhatsAppStudio({
 
   return (
     <div className="rounded-3xl overflow-hidden border border-[#222E35] bg-[#0B141A] text-[#E9EDEF] shadow-2xl">
-      {/* Official WhatsApp Dark Top Bridge Bar */}
+      {/* Top Bar */}
       <div className="bg-[#202C33] px-4 py-3 border-b border-[#2A3942] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-[#00A884]/20 border border-[#00A884]/45 flex items-center justify-center">
-            <WhatsAppIcon className="w-5 h-5 fill-[#00A884]" />
+          <div className="w-9 h-9 rounded-full bg-[#00A884]/20 border border-[#00A884]/45 flex items-center justify-center shrink-0">
+            <WhatsAppIcon className="w-4 h-4 fill-[#00A884]" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="font-display font-bold text-sm sm:text-base text-[#E9EDEF]">
-                WhatsApp Native Studio
-              </h2>
-              {baileysState.reachable ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#005C4B] text-[#E9EDEF] border border-[#00A884]/50">
-                  <Wifi className="w-3 h-3 text-[#25D366]" />
-                  <span>
-                    {baileysState.status === 'connected'
-                      ? `Baileys Live (+${baileysState.phone})`
-                      : baileysState.status}
-                  </span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#182229] text-[#8696A0] border border-[#2A3942]">
-                  <WifiOff className="w-3 h-3" />
-                  <span>Cloud Mode (Baileys PC Offline)</span>
-                </span>
-              )}
-            </div>
-            <p className="text-[11px] text-[#8696A0] hidden sm:block">
-              Eye-friendly #0B141A workspace · Queue follow-ups from mobile or send straight via Baileys + Gemini AI
-            </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-display font-bold text-sm sm:text-base text-[#E9EDEF]">
+              WhatsApp Native Studio
+            </h2>
+            {botState.reachable ? (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#005C4B] text-[#E9EDEF] border border-[#00A884]/50">
+                <Wifi className="w-3 h-3 text-[#25D366]" />
+                <span>{botState.status === 'connected' ? `Bot Live (+${botState.phone})` : botState.status}</span>
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[#182229] text-[#8696A0] border border-[#2A3942]">
+                <WifiOff className="w-3 h-3" />
+                <span>Bot Offline</span>
+              </span>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {baileysState.reachable && (
+        <div role="toolbar" aria-label="WhatsApp actions" className="flex flex-wrap items-center gap-2">
+          {tabCounts.queued > 0 && (
+            <button
+              type="button"
+              onClick={handleClearQueueAll}
+              disabled={busyAction === 'clear_all'}
+              className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear Queue ({tabCounts.queued})</span>
+            </button>
+          )}
+          {botState.reachable && (
             <button
               type="button"
               onClick={handleSyncNow}
@@ -314,46 +430,89 @@ export default function WhatsAppStudio({
               className="px-3 py-2 rounded-xl bg-[#00A884] hover:bg-[#06CF9C] text-[#0B141A] font-mono font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${busyAction === 'sync' ? 'animate-spin' : ''}`} />
-              <span>Sync Queue</span>
+              <span>Sync Now</span>
             </button>
           )}
+          <button
+            type="button"
+            aria-expanded={settingsOpen}
+            onClick={() => setSettingsOpen((prev) => !prev)}
+            title="Bot connection settings"
+            aria-label="Bot connection settings"
+            className={`px-3 py-2 rounded-xl border text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer ${
+              settingsOpen
+                ? 'bg-[#00A884]/20 border-[#00A884] text-[#00A884]'
+                : 'bg-[#111B21] hover:bg-[#2A3942] border-[#2A3942] text-[#E9EDEF]'
+            }`}
+          >
+            <Settings2 className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Bot URL</span>
+          </button>
           <a
-            href={BAILEYS_BASE}
+            href={botBase}
             target="_blank"
             rel="noopener noreferrer"
             className="px-3 py-2 rounded-xl bg-[#111B21] hover:bg-[#2A3942] border border-[#2A3942] text-[#00A884] text-xs font-mono font-bold inline-flex items-center gap-1.5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Open Baileys (Port 5000)</span>
-            <span className="sm:hidden">Baileys</span>
+            <span className="hidden sm:inline">Open Bot</span>
           </a>
         </div>
       </div>
 
-      {/* Inline QR Scan Banner when Baileys needs WhatsApp Linked Device scan */}
-      {baileysState.reachable && baileysState.status === 'scan_qr' && baileysState.qr && (
+      {/* Collapsible Bot Connection URL Config */}
+      {settingsOpen && (
+        <form
+          onSubmit={saveBotEndpoint}
+          className="bg-[#182229] border-b border-[#2A3942] px-4 py-3 flex flex-wrap items-center gap-2.5"
+        >
+          <label htmlFor="wa-bot-url" className="text-[11px] font-mono text-[#8696A0]">
+            Bot Endpoint:
+          </label>
+          <input
+            id="wa-bot-url"
+            type="url"
+            value={botUrlInput}
+            onChange={(e) => setBotUrlInput(e.target.value)}
+            autoCorrect="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            placeholder="http://localhost:5000 or https://your-bot.up.railway.app"
+            className="flex-1 min-w-[220px] px-3 py-1.5 rounded-xl bg-[#0B141A] border border-[#2A3942] text-xs font-mono text-[#E9EDEF]"
+          />
+          <button
+            type="submit"
+            className="px-3.5 py-1.5 rounded-xl bg-[#00A884] text-[#0B141A] font-mono font-black text-xs cursor-pointer"
+          >
+            Save URL
+          </button>
+        </form>
+      )}
+
+      {/* Inline QR Scan Banner when Bot needs WhatsApp Linked Device scan */}
+      {botState.reachable && botState.status === 'scan_qr' && botState.qr && (
         <div className="bg-[#182229] border-b border-[#2A3942] p-4 flex flex-col sm:flex-row items-center justify-center gap-4 text-center sm:text-left">
           <img
-            src={baileysState.qr}
-            alt="Scan WhatsApp Baileys QR"
+            src={botState.qr}
+            alt="Scan WhatsApp Bot QR"
             className="w-28 h-28 rounded-xl bg-white p-1.5 shrink-0"
           />
           <div className="space-y-1">
             <p className="text-sm font-bold text-[#00A884] inline-flex items-center gap-1.5">
               <QrCode className="w-4 h-4" />
-              <span>Scan to Link Baileys Bot Inside Cockpit</span>
+              <span>Scan to Link WhatsApp Bot</span>
             </p>
             <p className="text-xs text-[#8696A0]">
-              WhatsApp on Phone → Linked Devices → Link a Device → Scan this live QR.
+              WhatsApp on Phone → Linked Devices → Link a Device
             </p>
           </div>
         </div>
       )}
 
       {/* Split WhatsApp Two-Pane Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[540px] max-h-[72dvh]">
-        {/* LEFT PANE: Conversations & Queued Leads (#111B21) */}
-        <div className="lg:col-span-4 bg-[#111B21] border-b lg:border-b-0 lg:border-r border-[#222E35] flex flex-col max-h-[260px] lg:max-h-[72dvh]">
+      <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] max-h-[76dvh]">
+        {/* LEFT PANE: Contacts */}
+        <div className="lg:col-span-4 bg-[#111B21] border-b lg:border-b-0 lg:border-r border-[#222E35] flex flex-col max-h-[260px] lg:max-h-[76dvh]">
           <div className="p-2.5 space-y-2 border-b border-[#222E35]">
             <div className="relative">
               <Search className="w-4 h-4 text-[#8696A0] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -361,21 +520,25 @@ export default function WhatsAppStudio({
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 placeholder="Search chat or phone..."
                 className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#202C33] text-xs text-[#E9EDEF] placeholder:text-[#8696A0] focus:outline-none focus:ring-1 focus:ring-[#00A884]"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <div role="group" aria-label="Filter contacts" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
               {[
-                { id: 'all', label: 'All' },
-                { id: 'queued', label: 'Queued' },
-                { id: 'sent', label: 'Sent' },
-                { id: 'hot', label: 'Hot / Qual' },
+                { id: 'all', label: `All (${tabCounts.all})` },
+                { id: 'queued', label: `Queued (${tabCounts.queued})` },
+                { id: 'sent', label: `Sent (${tabCounts.sent})` },
+                { id: 'hot', label: `Hot (${tabCounts.hot})` },
               ].map((pill) => (
                 <button
                   key={pill.id}
                   type="button"
+                  aria-pressed={filter === pill.id}
                   onClick={() => setFilter(pill.id)}
                   className={`px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap cursor-pointer ${
                     filter === pill.id
@@ -391,21 +554,23 @@ export default function WhatsAppStudio({
 
           <div className="flex-1 overflow-y-auto divide-y divide-[#222E35]/70">
             {filteredContacts.length === 0 ? (
-              <p className="p-6 text-center text-xs text-[#8696A0]">No contacts match this WhatsApp filter.</p>
+              <p className="p-6 text-center text-xs text-[#8696A0]">No contacts match this filter.</p>
             ) : (
               filteredContacts.slice(0, 60).map((c) => {
                 const selected = activeContact?._key === c._key;
                 return (
-                  <button
+                  <div
                     key={c._key}
-                    type="button"
-                    onClick={() => setSelectedKey(c._key)}
-                    className={`w-full text-left px-3.5 py-3 flex items-start justify-between gap-2 transition-colors cursor-pointer ${
+                    className={`flex items-center justify-between gap-1 px-3 py-2.5 transition-colors ${
                       selected ? 'bg-[#2A3942]' : 'hover:bg-[#202C33]/70'
                     }`}
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-[#005C4B] text-[#E9EDEF] font-bold text-xs flex items-center justify-center shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedKey(c._key)}
+                      className="flex-1 min-w-0 text-left flex items-center gap-2.5 cursor-pointer"
+                    >
+                      <div className="w-9 h-9 rounded-full bg-[#005C4B] text-[#E9EDEF] font-bold text-xs flex items-center justify-center shrink-0">
                         {(c.title || 'P').slice(0, 2).toUpperCase()}
                       </div>
                       <div className="min-w-0">
@@ -416,48 +581,54 @@ export default function WhatsAppStudio({
                           {c.remarks || c.scope || c.phone}
                         </div>
                       </div>
-                    </div>
+                    </button>
 
-                    <div className="flex flex-col items-end gap-1 shrink-0">
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
-                          c.whatsapp_status === 'queued'
-                            ? 'bg-[#00A884]/20 text-[#25D366]'
-                            : c.whatsapp_status === 'sent'
-                            ? 'text-[#53BDEB]'
-                            : 'text-[#8696A0]'
-                        }`}
-                      >
-                        {c.whatsapp_status === 'queued'
-                          ? 'Queued'
-                          : c.whatsapp_status === 'sent'
-                          ? '✓✓ Sent'
-                          : c._table === 'call_sheet'
-                          ? 'Call'
-                          : 'Lead'}
-                      </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      {c.whatsapp_status === 'queued' ? (
+                        <button
+                          type="button"
+                          onClick={() => handleCancelQueue(c)}
+                          title={`Cancel queue for ${c.title}`}
+                          aria-label={`Cancel queue for ${c.title}`}
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[10px] font-mono font-semibold bg-[#00A884]/20 hover:bg-rose-500/25 text-[#25D366] hover:text-rose-200 cursor-pointer"
+                        >
+                          <span>Queued</span>
+                          <X className="w-3 h-3" />
+                        </button>
+                      ) : (
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${
+                            c.whatsapp_status === 'sent' ? 'text-[#53BDEB]' : 'text-[#8696A0]'
+                          }`}
+                        >
+                          {c.whatsapp_status === 'sent'
+                            ? '✓✓ Sent'
+                            : c._table === 'call_sheet'
+                            ? 'Call'
+                            : 'Lead'}
+                        </span>
+                      )}
                     </div>
-                  </button>
+                  </div>
                 );
               })
             )}
           </div>
         </div>
 
-        {/* RIGHT PANE: WhatsApp Conversation & Follow-Up Composer (#0B141A) */}
+        {/* RIGHT PANE: Conversation & Follow-Up Composer */}
         <div
           className="lg:col-span-8 flex flex-col justify-between relative"
           style={{
             backgroundColor: '#0B141A',
-            backgroundImage:
-              'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)',
             backgroundSize: '20px 20px',
           }}
         >
           {!activeContact ? (
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#8696A0] space-y-2">
               <MessageCircle className="w-10 h-10 text-[#00A884]/50" />
-              <p className="text-sm font-medium text-[#E9EDEF]">Select a prospect to draft or send follow-up</p>
+              <p className="text-sm font-medium text-[#E9EDEF]">Select a contact to write or send a follow-up</p>
             </div>
           ) : (
             <>
@@ -472,12 +643,14 @@ export default function WhatsAppStudio({
                     <div className="text-[11px] font-mono text-[#8696A0] truncate">
                       +{activeContact.digits || activeContact.phone}
                       {activeContact.city ? ` · ${activeContact.city}` : ''}
-                      {activeContact.website_status ? ` · ${activeContact.website_status}` : ''}
+                      {activeContact.website_status
+                        ? ` · ${WEBSITE_NICE[activeContact.website_status] || activeContact.website_status}`
+                        : ''}
                     </div>
                   </div>
                 </div>
 
-                {baileysState.reachable && (
+                {botState.reachable && (
                   <button
                     type="button"
                     onClick={handleGeminiDraft}
@@ -485,28 +658,23 @@ export default function WhatsAppStudio({
                     className="px-3 py-1.5 rounded-xl bg-[#005C4B] hover:bg-[#017561] text-[#E9EDEF] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#25D366]" />
-                    <span>{busyAction === 'ai' ? 'Drafting...' : 'Gemini AI Draft'}</span>
+                    <span>{busyAction === 'ai' ? 'Drafting...' : 'AI Rewrite'}</span>
                   </button>
                 )}
               </div>
 
               {/* Chat Canvas Area */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[220px]">
-                {/* System Context Pill */}
-                <div className="mx-auto max-w-md rounded-xl bg-[#182229] border border-[#2A3942] px-3.5 py-2 text-center text-[11px] text-[#8696A0]">
-                  Stage: <strong className="text-[#E9EDEF]">{activeContact.stage}</strong> · Mindset:{' '}
-                  <strong className="text-[#00A884]">{activeContact.mindset || 'neutral'}</strong>
-                  {activeContact.remarks ? ` — "${activeContact.remarks}"` : ''}
-                </div>
+              <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[200px]">
+                {activeContact.remarks && (
+                  <div className="mx-auto max-w-md rounded-xl bg-[#182229] border border-[#2A3942] px-3.5 py-2 text-center text-[11px] text-[#8696A0]">
+                    {activeContact.remarks}
+                  </div>
+                )}
 
-                {/* Live Baileys Message History for this phone */}
                 {threadMessages.map((msg) => {
                   const inbound = msg.direction === 'inbound';
                   return (
-                    <div
-                      key={msg.id}
-                      className={`flex ${inbound ? 'justify-start' : 'justify-end'}`}
-                    >
+                    <div key={msg.id} className={`flex ${inbound ? 'justify-start' : 'justify-end'}`}>
                       <div
                         className={`max-w-[85%] sm:max-w-[75%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow ${
                           inbound
@@ -526,17 +694,16 @@ export default function WhatsAppStudio({
                   );
                 })}
 
-                {/* Queued / Draft Preview Bubble */}
                 <div className="flex justify-end">
                   <div className="max-w-[90%] sm:max-w-[80%] rounded-2xl rounded-tr-sm bg-[#005C4B]/90 border border-[#00A884]/35 px-4 py-3 text-xs sm:text-sm text-[#E9EDEF] shadow-lg">
-                    <div className="text-[10px] font-mono text-[#A7F3D0] mb-1 flex items-center justify-between gap-2">
-                      <span>NEXT FOLLOW-UP DRAFT</span>
+                    <div className="text-[10px] font-mono text-[#A7F3D0] mb-1 flex items-center justify-between gap-3">
+                      <span>MESSAGE PREVIEW</span>
                       <span>
                         {activeContact.whatsapp_status === 'queued'
-                          ? 'Queued for Bot'
+                          ? 'Queued'
                           : activeContact.whatsapp_status === 'sent'
-                          ? 'Delivered'
-                          : 'Ready'}
+                          ? 'Sent'
+                          : 'Draft'}
                       </span>
                     </div>
                     <p className="whitespace-pre-line leading-relaxed">{draftText}</p>
@@ -544,42 +711,88 @@ export default function WhatsAppStudio({
                 </div>
               </div>
 
-              {/* Bottom Composer Dock (#202C33) */}
+              {/* Bottom Composer Dock */}
               <div className="bg-[#202C33] p-3 border-t border-[#222E35] space-y-2.5">
-                {actionNotice && (
-                  <div className="text-[11px] font-mono text-[#25D366] flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5" />
-                    <span>{actionNotice}</span>
-                  </div>
-                )}
+                <p role="status" className="min-h-[16px] text-[11px] font-mono text-[#25D366]">
+                  {actionNotice}
+                </p>
+
+                {/* Quick Pitch Presets */}
+                <div role="group" aria-label="Message templates" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  {[
+                    { id: 'initial', label: 'Standard Pitch' },
+                    { id: 'site_fix', label: 'Website Fix' },
+                    { id: 'sample', label: 'Free 24h Sample' },
+                    { id: 'offer', label: '10% Off (MERQ10)' },
+                  ].map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setDraftText(buildPresetCopy(p.id, activeContact))}
+                      className="px-2.5 py-1 rounded-lg bg-[#111B21] hover:bg-[#2A3942] border border-[#2A3942] text-[11px] font-mono text-[#8696A0] hover:text-[#E9EDEF] whitespace-nowrap cursor-pointer"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
 
                 <textarea
-                  rows={2}
+                  rows={3}
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
-                  placeholder="Edit personalized follow-up message..."
+                  placeholder="Write follow-up message..."
                   className="w-full px-3.5 py-2.5 rounded-xl bg-[#2A3942] text-xs sm:text-sm text-[#E9EDEF] placeholder:text-[#8696A0] focus:outline-none focus:ring-1 focus:ring-[#00A884]"
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono text-[#8696A0]">
-                    {baileysState.reachable
-                      ? baileysState.syncText || 'Local Baileys linked'
-                      : 'Start node index.js on PC for auto-send, or tap Open WhatsApp'}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {activeContact.whatsapp_status === 'queued' ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => handleCancelQueue(activeContact)}
+                          disabled={busyAction === 'cancel'}
+                          className="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/45 text-rose-200 text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                          <span>Cancel Queue</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleQueueCloudBot}
+                          disabled={busyAction === 'queue'}
+                          className="px-3 py-2 rounded-xl bg-[#111B21] hover:bg-[#182229] border border-[#2A3942] text-[#E9EDEF] text-xs font-mono font-semibold cursor-pointer"
+                        >
+                          Update Draft
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleQueueCloudBot}
+                        disabled={busyAction === 'queue'}
+                        className="px-3.5 py-2 rounded-xl bg-[#111B21] hover:bg-[#182229] border border-[#00A884]/45 text-[#25D366] text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Bot className="w-3.5 h-3.5" />
+                        <span>Queue Bot</span>
+                      </button>
+                    )}
+
+                    {activeContact.whatsapp_status !== 'sent' && (
+                      <button
+                        type="button"
+                        onClick={handleMarkSent}
+                        disabled={busyAction === 'mark_sent'}
+                        className="px-3 py-2 rounded-xl bg-[#111B21] hover:bg-[#182229] border border-[#2A3942] text-[#53BDEB] text-xs font-mono font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Mark Sent</span>
+                      </button>
+                    )}
+                  </div>
 
                   <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleQueueCloudBot}
-                      disabled={busyAction === 'queue'}
-                      className="px-3.5 py-2 rounded-xl bg-[#111B21] hover:bg-[#182229] border border-[#00A884]/45 text-[#25D366] text-xs font-mono font-bold inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Bot className="w-3.5 h-3.5" />
-                      <span>Queue Bot</span>
-                    </button>
-
-                    {baileysState.reachable && baileysState.status === 'connected' && (
+                    {botState.reachable && botState.status === 'connected' && (
                       <button
                         type="button"
                         onClick={handleSendDirectBaileys}
@@ -587,7 +800,7 @@ export default function WhatsAppStudio({
                         className="px-4 py-2 rounded-xl bg-[#00A884] hover:bg-[#06CF9C] text-[#0B141A] text-xs font-mono font-black inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Send className="w-3.5 h-3.5" />
-                        <span>{busyAction === 'send' ? 'Sending...' : 'Send via Baileys'}</span>
+                        <span>{busyAction === 'send' ? 'Sending...' : 'Send via Bot'}</span>
                       </button>
                     )}
 

@@ -83,6 +83,7 @@ export default function AdminPage({ onBackToSite }) {
   const [clientAccounts, setClientAccounts] = useState([]);
   const [events, setEvents] = useState([]);
   const [dailyTarget, setDailyTarget] = useState(40);
+  const [waBotUrl, setWaBotUrl] = useState('http://localhost:5000');
   const [renderNowMs, setRenderNowMs] = useState(() => Date.now());
   const [loadingData, setLoadingData] = useState(false);
   const [dataError, setDataError] = useState('');
@@ -117,7 +118,7 @@ export default function AdminPage({ onBackToSite }) {
         client.from('call_sheet').select('*').order('score', { ascending: false }).order('created_at', { ascending: false }).limit(600),
         client.from('client_accounts').select('*').order('created_at', { ascending: false }).limit(200),
         client.from('lead_events').select('*').order('created_at', { ascending: false }).limit(250),
-        client.from('studio_settings').select('daily_call_target').eq('id', 'default').maybeSingle(),
+        client.from('studio_settings').select('daily_call_target, wa_bot_url').eq('id', 'default').maybeSingle(),
       ]);
       if (inqRes.error) throw inqRes.error;
       if (callRes.error) throw callRes.error;
@@ -129,6 +130,7 @@ export default function AdminPage({ onBackToSite }) {
       setEvents(evRes.data || []);
       setRenderNowMs(Date.now());
       if (setRes.data?.daily_call_target) setDailyTarget(setRes.data.daily_call_target);
+      if (setRes.data?.wa_bot_url) setWaBotUrl(setRes.data.wa_bot_url);
     } catch (err) {
       setDataError(err.message || 'Could not load Supabase records.');
     } finally {
@@ -198,6 +200,31 @@ export default function AdminPage({ onBackToSite }) {
     const client = await getSupabaseClient();
     if (!client) return;
     await client.from('studio_settings').upsert({ id: 'default', daily_call_target: clamped });
+  };
+
+  const updateWaBotUrl = async (nextUrl) => {
+    const cleaned = String(nextUrl || '').trim().replace(/\/+$/, '') || 'http://localhost:5000';
+    setWaBotUrl(cleaned);
+    const client = await getSupabaseClient();
+    if (!client) return;
+    await client.from('studio_settings').upsert({ id: 'default', wa_bot_url: cleaned });
+  };
+
+  const handleClearAllQueued = async () => {
+    const queuedInqIds = inquiries.filter((r) => r.whatsapp_status === 'queued').map((r) => r.id);
+    const queuedCallIds = callSheet.filter((r) => r.whatsapp_status === 'queued').map((r) => r.id);
+    setInquiries((prev) => prev.map((r) => (r.whatsapp_status === 'queued' ? { ...r, whatsapp_status: 'none' } : r)));
+    setCallSheet((prev) => prev.map((r) => (r.whatsapp_status === 'queued' ? { ...r, whatsapp_status: 'none' } : r)));
+    const client = await getSupabaseClient();
+    if (!client) return;
+    await Promise.all([
+      queuedInqIds.length > 0
+        ? client.from('inquiries').update({ whatsapp_status: 'none' }).in('id', queuedInqIds)
+        : Promise.resolve(),
+      queuedCallIds.length > 0
+        ? client.from('call_sheet').update({ whatsapp_status: 'none' }).in('id', queuedCallIds)
+        : Promise.resolve(),
+    ]);
   };
 
   const handleDialAndLogCall = async (item, table = 'call_sheet') => {
@@ -431,6 +458,25 @@ export default function AdminPage({ onBackToSite }) {
     };
   }, [inquiries, callSheet, events, renderNowMs]);
 
+  const inboundStageCounts = useMemo(() => {
+    const counts = { all: inquiries.length, new: 0, contacted: 0, qualified: 0, idle: 0, won: 0, dropped: 0 };
+    const q = searchTerm.trim().toLowerCase();
+    let matchedAll = 0;
+    inquiries.forEach((item) => {
+      const ok = !q || (
+        item.business_name?.toLowerCase().includes(q) ||
+        item.phone?.toLowerCase().includes(q) ||
+        item.remarks?.toLowerCase().includes(q) ||
+        item.industry?.toLowerCase().includes(q)
+      );
+      if (!ok) return;
+      matchedAll += 1;
+      if (Object.hasOwn(counts, item.status)) counts[item.status] += 1;
+    });
+    counts.all = matchedAll;
+    return counts;
+  }, [inquiries, searchTerm]);
+
   const filteredInquiries = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     return inquiries.filter((item) => {
@@ -515,7 +561,7 @@ export default function AdminPage({ onBackToSite }) {
                 <Lock className="w-6 h-6 text-amber-300" />
               </div>
               <h1 className="text-2xl font-black font-display tracking-tight">Merqurie Cockpit</h1>
-              <p className="text-xs text-slate-300">SaaS Portal, Call Sheet Scraper, WhatsApp Bot &amp; Vault</p>
+              <p className="text-xs text-slate-300">Private Studio Workspace</p>
             </div>
             {!isSupabaseConfigured && (
               <div role="alert" className="p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-xs text-rose-100">Missing Supabase env vars.</div>
@@ -656,7 +702,7 @@ export default function AdminPage({ onBackToSite }) {
               <div>
                 <h1 className="text-xl font-black font-display tracking-tight">{activeNavObj.label}</h1>
                 <p className="text-xs text-slate-300 font-mono">
-                  {stats.qualSheetCount} qualified scraped leads · {stats.counts.won} won deals · {clientAccounts.length} delivered clients
+                  {stats.qualSheetCount} ready calls · {stats.counts.won} won deals · {clientAccounts.length} client accounts
                 </p>
               </div>
               <div className="flex items-center gap-2">
@@ -840,7 +886,7 @@ export default function AdminPage({ onBackToSite }) {
                         <Bell className="w-4 h-4 text-amber-300" />
                         <span>Follow-Up Reminders</span>
                       </span>
-                      <span className="text-[10px] font-mono text-slate-300">pg_cron → Telegram</span>
+                      <span className="text-[10px] font-mono text-slate-300">Telegram Alerts</span>
                     </div>
 
                     {stats.dueReminders.length === 0 ? (
@@ -927,13 +973,31 @@ export default function AdminPage({ onBackToSite }) {
                     <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input type="search" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search website enquiries..." className="w-full pl-9 pr-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white" />
                   </div>
-                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    {['all', 'new', 'contacted', 'qualified', 'idle', 'won', 'dropped'].map((st) => (
-                      <button key={st} type="button" onClick={() => setStatusFilter(st)} className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-bold capitalize border cursor-pointer ${statusFilter === st ? 'bg-white text-slate-950 border-white' : 'bg-white/[0.06] text-slate-300 border-white/15'}`}>
-                        {st}
+                  <div role="group" aria-label="Filter inbound enquiries by status" className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    {[
+                      { id: 'all', label: 'All' },
+                      { id: 'new', label: 'New' },
+                      { id: 'contacted', label: 'Contacted' },
+                      { id: 'qualified', label: 'Qualified' },
+                      { id: 'idle', label: 'Idle' },
+                      { id: 'won', label: 'Won' },
+                      { id: 'dropped', label: 'Dropped' },
+                    ].map((st) => (
+                      <button
+                        key={st.id}
+                        type="button"
+                        aria-pressed={statusFilter === st.id}
+                        onClick={() => setStatusFilter(st.id)}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap border cursor-pointer ${
+                          statusFilter === st.id
+                            ? 'bg-white text-slate-950 border-white'
+                            : 'bg-white/[0.06] text-slate-300 border-white/15 hover:bg-white/10'
+                        }`}
+                      >
+                        {st.label} ({inboundStageCounts[st.id] ?? 0})
                       </button>
                     ))}
-                    <button type="button" onClick={exportInboundCsv} className="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 inline-flex items-center gap-1 cursor-pointer">
+                    <button type="button" onClick={exportInboundCsv} className="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 inline-flex items-center gap-1 cursor-pointer shrink-0">
                       <Download className="w-3 h-3" />
                       <span>CSV</span>
                     </button>
@@ -955,6 +1019,16 @@ export default function AdminPage({ onBackToSite }) {
                               <strong className="text-sm sm:text-base font-bold font-display">{item.business_name}</strong>
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border uppercase ${statusObj.tone}`}>{statusObj.label}</span>
                               {mindObj && mindObj.id !== 'neutral' && <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10">{mindObj.emoji} {mindObj.label}</span>}
+                              {item.whatsapp_status === 'queued' && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleQueueBot(item, 'inquiries')}
+                                  title="Click to cancel WhatsApp queue"
+                                  className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/20 hover:bg-rose-500/30 text-emerald-200 hover:text-rose-200 border border-emerald-400/40 hover:border-rose-400/50 cursor-pointer"
+                                >
+                                  WA Queued ×
+                                </button>
+                              )}
                               <span className="text-[11px] font-mono text-slate-400">{formatShortIst(item.created_at)}</span>
                             </div>
                             <p className="text-xs text-slate-300 font-mono">
@@ -970,7 +1044,15 @@ export default function AdminPage({ onBackToSite }) {
                                 <a href={`https://wa.me/${cleanDigits}`} target="_blank" rel="noopener noreferrer" className="p-2.5 rounded-xl bg-[#16A34A] text-white"><WhatsAppIcon className="w-4 h-4 fill-white" /></a>
                               </>
                             )}
-                            <button type="button" onClick={() => handleQueueBot(item, 'inquiries')} className={`p-2.5 rounded-xl border cursor-pointer ${item.whatsapp_status === 'queued' ? 'bg-emerald-400/25 border-emerald-300 text-emerald-200' : 'bg-white/10 border-white/15 text-slate-300'}`}><Bot className="w-4 h-4" /></button>
+                            <button
+                              type="button"
+                              onClick={() => handleQueueBot(item, 'inquiries')}
+                              title={item.whatsapp_status === 'queued' ? 'Cancel WhatsApp Queue' : 'Queue WhatsApp Bot'}
+                              aria-label={item.whatsapp_status === 'queued' ? `Cancel WhatsApp queue for ${item.business_name}` : `Queue WhatsApp bot for ${item.business_name}`}
+                              className={`p-2.5 rounded-xl border cursor-pointer ${item.whatsapp_status === 'queued' ? 'bg-emerald-400/25 border-emerald-300 text-emerald-200' : 'bg-white/10 border-white/15 text-slate-300'}`}
+                            >
+                              <Bot className="w-4 h-4" />
+                            </button>
                             <button type="button" onClick={() => copyPhone(item.id, item.phone)} className="p-2.5 rounded-xl bg-white/10 border border-white/15 cursor-pointer">{copiedId === item.id ? <Check className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}</button>
                             <button type="button" onClick={() => { setEditingLead({ ...item, _table: 'inquiries' }); setEditorOpen(true); }} className="p-2.5 rounded-xl bg-amber-400/20 border border-amber-300/35 text-amber-200 cursor-pointer"><SlidersHorizontal className="w-4 h-4" /></button>
                             {confirmDeleteId === item.id ? (
@@ -992,7 +1074,10 @@ export default function AdminPage({ onBackToSite }) {
               <WhatsAppStudio
                 inquiries={inquiries}
                 callSheet={callSheet}
+                waBotUrl={waBotUrl}
+                onSaveWaBotUrl={updateWaBotUrl}
                 onUpdateWhatsAppRow={handleUpdateWhatsAppRow}
+                onClearAllQueued={handleClearAllQueued}
               />
             )}
 

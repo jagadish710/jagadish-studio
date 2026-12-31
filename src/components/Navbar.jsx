@@ -6,6 +6,7 @@ import WhatsAppIcon from './WhatsAppIcon';
 const PAGE_HREFS = {
   home: '/',
   solutions: '/solutions',
+  software: '/software',
   work: '/work',
   about: '/about',
 };
@@ -39,6 +40,7 @@ export default function Navbar({
   const navItems = [
     { id: 'home', label: 'Overview' },
     { id: 'solutions', label: 'Services' },
+    { id: 'software', label: 'Software' },
     { id: 'work', label: 'Work' },
     { id: 'about', label: 'About' },
   ];
@@ -48,7 +50,8 @@ export default function Navbar({
     setActivePage(id);
   };
 
-  const isOverDarkHero = activePage === 'home' && !scrolled;
+  const isOverDarkHero =
+    (activePage === 'home' && !scrolled) || activePage === 'software' || activePage === 'admin';
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300 md:px-6 md:pt-4">

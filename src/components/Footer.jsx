@@ -57,6 +57,15 @@ export default function Footer({ onOpenPrototypeModal, onNavigate }) {
             </li>
             <li>
               <a
+                href="/software"
+                onClick={(e) => handleInternalLink(e, 'software')}
+                className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-amber-300 hover:text-amber-200 transition-colors"
+              >
+                <span>Software &amp; App Development</span>
+              </a>
+            </li>
+            <li>
+              <a
                 href="/work"
                 onClick={(e) => handleInternalLink(e, 'work')}
                 className="inline-flex items-center gap-1.5 py-1 min-h-[28px] text-slate-300 hover:text-white transition-colors"
@@ -130,9 +139,16 @@ export default function Footer({ onOpenPrototypeModal, onNavigate }) {
 
       <div className="max-w-6xl mx-auto pt-8 mt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
         <p>© {new Date().getFullYear()} Merqurie Systems. All rights reserved.</p>
-        <p className="text-[11px] text-slate-400">
-          Engineered for speed in Chennai, India. Built with React &amp; Tailwind.
-        </p>
+        <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
+          <span>Engineered for speed in Chennai, India. Built with React &amp; Tailwind.</span>
+          <a
+            href="/admin"
+            onClick={(e) => handleInternalLink(e, 'admin')}
+            className="text-slate-400 hover:text-white underline-offset-4 hover:underline transition-colors"
+          >
+            Founder Portal
+          </a>
+        </div>
       </div>
     </footer>
   );

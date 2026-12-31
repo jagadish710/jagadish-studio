@@ -35,6 +35,9 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# Keep Founder Admin Portal private from search indexing
+Disallow: /admin
+
 # Canonical Sitemap URLs
 Sitemap: https://merqurie.com/sitemap.xml
 Sitemap: https://www.merqurie.com/sitemap.xml

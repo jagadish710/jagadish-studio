@@ -6,22 +6,28 @@ import HomePage from './pages/HomePage';
 import { trackLeadEvent } from './lib/supabase';
 
 const SolutionsPage = lazy(() => import('./pages/SolutionsPage'));
+const SoftwarePage = lazy(() => import('./pages/SoftwarePage'));
 const WorkPage = lazy(() => import('./pages/WorkPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 const PrototypeModal = lazy(() => import('./components/PrototypeModal'));
 
 const PAGE_PATHS = {
   home: '/',
   solutions: '/solutions',
+  software: '/software',
   work: '/work',
   about: '/about',
+  admin: '/admin',
 };
 
 const PATH_TO_PAGE = {
   '/': 'home',
   '/solutions': 'solutions',
+  '/software': 'software',
   '/work': 'work',
   '/about': 'about',
+  '/admin': 'admin',
 };
 
 const PAGE_META = {
@@ -35,6 +41,11 @@ const PAGE_META = {
     description:
       'Explore Merqurie website packages: Starter Edge, Growth Engine, and Custom Cloud. Hand-coded performance, 10-second phone edits, WhatsApp lead routing, and 100% code ownership.',
   },
+  software: {
+    title: 'Software, Mobile Apps & AI Systems Development | Merqurie',
+    description:
+      'Custom web software, iOS and Android apps, private CRMs, client portals, payment systems, and Gemini AI workflows built by Merqurie with 100% client source code ownership.',
+  },
   work: {
     title: 'Live Production Work & Case Studies | Merqurie',
     description:
@@ -44,6 +55,10 @@ const PAGE_META = {
     title: 'About Jagadish — Ex-Amazon Engineer & Google AI Evaluator | Merqurie',
     description:
       'Meet Jagadish, founder of Merqurie. Former technical engineer at Amazon and Google Gemini AI evaluator building fast, zero-retainer websites for businesses worldwide.',
+  },
+  admin: {
+    title: 'Merqurie Cockpit — Private Founder Portal',
+    description: 'Authenticated executive portal for Merqurie.',
   },
 };
 
@@ -93,6 +108,7 @@ export default function App() {
     const prefetchSecondaryRoutesAndImages = () => {
       if (navigator.connection?.saveData) return;
       import('./pages/SolutionsPage');
+      import('./pages/SoftwarePage');
       import('./pages/WorkPage');
       import('./pages/AboutPage');
       [
@@ -136,12 +152,24 @@ export default function App() {
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
 
-    trackLeadEvent({
-      eventType: 'page_view',
-      source: 'router',
-      label: activePage,
-      pagePath: PAGE_PATHS[activePage] || '/',
-    });
+    const robotsEl = document.querySelector('meta[name="robots"]');
+    if (robotsEl) {
+      robotsEl.setAttribute(
+        'content',
+        activePage === 'admin'
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+      );
+    }
+
+    if (activePage !== 'admin') {
+      trackLeadEvent({
+        eventType: 'page_view',
+        source: 'router',
+        label: activePage,
+        pagePath: PAGE_PATHS[activePage] || '/',
+      });
+    }
   }, [activePage]);
 
   const openPlan = () => {
@@ -167,8 +195,10 @@ export default function App() {
   const pages = {
     home: <HomePage onOpenPrototypeModal={openPlan} setActivePage={selectPage} />,
     solutions: <SolutionsPage onOpenPrototypeModal={openPlan} />,
+    software: <SoftwarePage onOpenPrototypeModal={openPlan} />,
     work: <WorkPage onOpenPrototypeModal={openPlan} />,
     about: <AboutPage onOpenPrototypeModal={openPlan} />,
+    admin: <AdminPage onBackToSite={() => selectPage('home')} />,
   };
 
   return (

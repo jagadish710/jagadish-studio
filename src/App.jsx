@@ -201,19 +201,23 @@ export default function App() {
     admin: <AdminPage onBackToSite={() => selectPage('home')} />,
   };
 
+  const isAdminRoute = activePage === 'admin';
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans antialiased selection:bg-rose-500/15 selection:text-rose-900">
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
       
-      {/* Top Studio Navbar */}
-      <Navbar
-        onOpenPrototypeModal={openPlan}
-        activePage={activePage}
-        setActivePage={selectPage}
-        isDark={false}
-      />
+      {/* Top Studio Navbar (hidden in full-screen Liquid Glass /admin app shell) */}
+      {!isAdminRoute && (
+        <Navbar
+          onOpenPrototypeModal={openPlan}
+          activePage={activePage}
+          setActivePage={selectPage}
+          isDark={false}
+        />
+      )}
 
       {/* Dynamic Multi-Page Main Content View */}
       <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
@@ -222,20 +226,22 @@ export default function App() {
         </Suspense>
       </main>
 
-      {/* Footer */}
-      <Footer
-        onOpenPrototypeModal={openPlan}
-        onNavigate={selectPage}
-      />
-
-      {/* Native App-Like Mobile Navigation Bar */}
-      <MobileBottomNav
-        activePage={activePage}
-        setActivePage={selectPage}
-        onOpenChat={openPlan}
-        chatOpen={false}
-        isDark={false}
-      />
+      {/* Footer & Public Bottom Nav hidden inside /admin app shell */}
+      {!isAdminRoute && (
+        <>
+          <Footer
+            onOpenPrototypeModal={openPlan}
+            onNavigate={selectPage}
+          />
+          <MobileBottomNav
+            activePage={activePage}
+            setActivePage={selectPage}
+            onOpenChat={openPlan}
+            chatOpen={false}
+            isDark={false}
+          />
+        </>
+      )}
 
       {/* Project Conversation Modal */}
       {prototypeModalOpen && (

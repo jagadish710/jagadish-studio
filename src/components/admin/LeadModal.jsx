@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Bell, Bot, CalendarClock, FileSpreadsheet, Upload, X } from 'lucide-react';
 
 export const PIPELINE_STATUSES = [
+  { id: 'pending', label: 'Pending', tone: 'bg-slate-400/20 text-slate-200 border-white/25' },
   { id: 'new', label: 'New', tone: 'bg-amber-400/20 text-amber-200 border-amber-300/40' },
   { id: 'contacted', label: 'Contacted', tone: 'bg-sky-400/20 text-sky-200 border-sky-300/40' },
   { id: 'qualified', label: 'Qualified', tone: 'bg-indigo-400/20 text-indigo-200 border-indigo-300/40' },
@@ -37,22 +38,14 @@ function quickScheduleIso(hoursOffset, fixedHour = null) {
   return toLocalDateTimeInput(dt.toISOString());
 }
 
-/**
- * Native <dialog> modal following Modern Web Guidance:
- * - Opens via showModal() for built-in Esc, back gesture, top-layer, and focus return
- * - Uses pointerdown+pointerup bounds test for safe click-outside dismiss fallback
- */
 function useNativeModal(open, onClose) {
   const ref = useRef(null);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) {
-      dialog.showModal();
-    } else if (!open && dialog.open) {
-      dialog.close();
-    }
+    if (open && !dialog.open) dialog.showModal();
+    else if (!open && dialog.open) dialog.close();
   }, [open]);
 
   useEffect(() => {
@@ -91,13 +84,17 @@ function useNativeModal(open, onClose) {
 export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
   const dialogRef = useNativeModal(open, onClose);
   const isNew = !initialLead?.id;
+  const targetTable = initialLead?._table || (initialLead?.call_status ? 'call_sheet' : isNew ? 'call_sheet' : 'inquiries');
+  const stageChoices = PIPELINE_STATUSES.filter((s) =>
+    targetTable === 'call_sheet' ? s.id !== 'new' && s.id !== 'archived' : s.id !== 'pending',
+  );
 
   const [form, setForm] = useState({
-    business_name: '',
+    name: '',
     phone: '',
     city: '',
-    industry: 'Business Website',
-    status: 'contacted',
+    scope: 'Business Website',
+    stage: 'contacted',
     mindset: 'neutral',
     remarks: '',
     follow_up_local: '',
@@ -111,11 +108,11 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
   useEffect(() => {
     if (!open) return;
     setForm({
-      business_name: initialLead?.business_name || '',
-      phone: initialLead?.phone || '',
+      name: initialLead?.name || initialLead?.business_name || '',
+      phone: initialLead?.mobile_10d ? `+91 ${initialLead.mobile_10d}` : initialLead?.phone || '',
       city: initialLead?.city || '',
-      industry: initialLead?.industry || 'Business Website',
-      status: initialLead?.status || 'contacted',
+      scope: initialLead?.niche || initialLead?.industry || 'Business Website',
+      stage: initialLead?.call_status || initialLead?.status || 'contacted',
       mindset: initialLead?.mindset || 'neutral',
       remarks: initialLead?.remarks || initialLead?.notes || '',
       follow_up_local: toLocalDateTimeInput(initialLead?.follow_up_at),
@@ -128,7 +125,7 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.business_name.trim() || !form.phone.trim()) return;
+    if (!form.name.trim() || !form.phone.trim()) return;
     setSaving(true);
     try {
       const followUpIso = form.follow_up_local
@@ -136,11 +133,12 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
         : null;
       await onSave({
         id: initialLead?.id || null,
-        business_name: form.business_name.trim(),
+        _table: targetTable,
+        name: form.name.trim(),
         phone: form.phone.trim(),
         city: form.city.trim(),
-        industry: form.industry.trim() || 'Business Website',
-        status: form.status,
+        scope: form.scope.trim() || 'Business Website',
+        stage: form.stage,
         mindset: form.mindset,
         remarks: form.remarks.trim(),
         follow_up_at: followUpIso,
@@ -169,7 +167,7 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
       <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <h1 id="lead-modal-title" className="text-lg font-black font-display">
-            {isNew ? 'Log Cold Call / Lead' : 'Update Outcome & Reminder'}
+            {isNew ? 'Log Cold Call' : `Update ${targetTable === 'call_sheet' ? 'Call Sheet' : 'Enquiry'}`}
           </h1>
           <button
             type="button"
@@ -189,8 +187,8 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
             <input
               id="lead-biz"
               required
-              value={form.business_name}
-              onChange={(e) => setForm({ ...form, business_name: e.target.value })}
+              value={form.name}
+              onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="e.g. Sri Clinic / Arjun"
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white"
             />
@@ -211,13 +209,12 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
           </div>
           <div>
             <label htmlFor="lead-scope" className="block text-[11px] font-mono text-slate-300 mb-1">
-              Category / Scope
+              Category / Niche
             </label>
             <input
               id="lead-scope"
-              value={form.industry}
-              onChange={(e) => setForm({ ...form, industry: e.target.value })}
-              placeholder="Website / App / Software"
+              value={form.scope}
+              onChange={(e) => setForm({ ...form, scope: e.target.value })}
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white"
             />
           </div>
@@ -229,24 +226,22 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
               id="lead-city"
               value={form.city}
               onChange={(e) => setForm({ ...form, city: e.target.value })}
-              placeholder="Chennai / Coimbatore"
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white"
             />
           </div>
         </div>
 
-        {/* 1-Tap Outcome Stage Chips */}
         <div>
           <span className="block text-[11px] font-mono text-slate-300 mb-1.5">Pipeline Status</span>
           <div className="flex flex-wrap gap-1.5">
-            {PIPELINE_STATUSES.map((st) => (
+            {stageChoices.map((st) => (
               <button
                 key={st.id}
                 type="button"
-                aria-pressed={form.status === st.id}
-                onClick={() => setForm({ ...form, status: st.id })}
+                aria-pressed={form.stage === st.id}
+                onClick={() => setForm({ ...form, stage: st.id })}
                 className={`px-3 py-1.5 rounded-full text-xs font-mono font-bold border cursor-pointer transition ${
-                  form.status === st.id
+                  form.stage === st.id
                     ? 'bg-white text-slate-950 border-white shadow-sm'
                     : 'bg-white/[0.06] text-slate-300 border-white/15 hover:bg-white/15'
                 }`}
@@ -257,7 +252,6 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
           </div>
         </div>
 
-        {/* 1-Tap Client Mindset Chips */}
         <div>
           <span className="block text-[11px] font-mono text-slate-300 mb-1.5">Client Mindset</span>
           <div className="flex flex-wrap gap-1.5">
@@ -280,7 +274,6 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
           </div>
         </div>
 
-        {/* Call Remarks */}
         <div>
           <label htmlFor="lead-remarks" className="block text-[11px] font-mono text-slate-300 mb-1">
             Call Remarks &amp; Objections
@@ -295,7 +288,6 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
           />
         </div>
 
-        {/* Telegram Reminder Scheduler */}
         <div className="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono font-bold text-amber-300 inline-flex items-center gap-1.5">
@@ -333,18 +325,17 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
           </div>
         </div>
 
-        {/* Gemini WhatsApp Auto-Follow-Up Toggle & Deal Value */}
-        <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/25 space-y-2.5">
+        <div className="p-3.5 rounded-2xl bg-[#005C4B]/30 border border-[#00A884]/40 space-y-2.5">
           <label className="flex items-center justify-between gap-3 cursor-pointer">
-            <span className="text-xs font-semibold text-emerald-200 inline-flex items-center gap-2">
-              <Bot className="w-4 h-4 text-emerald-300 shrink-0" />
+            <span className="text-xs font-semibold text-[#A7F3D0] inline-flex items-center gap-2">
+              <Bot className="w-4 h-4 text-[#25D366] shrink-0" />
               <span>Queue Gemini WhatsApp Follow-Up Bot</span>
             </span>
             <input
               type="checkbox"
               checked={form.queueWhatsApp}
               onChange={(e) => setForm({ ...form, queueWhatsApp: e.target.checked })}
-              className="w-5 h-5 accent-emerald-400 cursor-pointer"
+              className="w-5 h-5 accent-[#25D366] cursor-pointer"
             />
           </label>
           {form.queueWhatsApp && (
@@ -352,14 +343,14 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
               type="text"
               value={form.whatsapp_queued_message}
               onChange={(e) => setForm({ ...form, whatsapp_queued_message: e.target.value })}
-              placeholder="Optional custom text (leave blank to let Gemini AI write it)"
-              className="w-full px-3 py-2 rounded-xl bg-black/30 border border-emerald-400/30 text-xs text-white"
+              placeholder="Optional custom note (blank = Gemini writes it)"
+              className="w-full px-3 py-2 rounded-xl bg-black/35 border border-[#00A884]/40 text-xs text-white"
             />
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-3 items-center">
-          {(form.status === 'won' || form.status === 'qualified') ? (
+          {(form.stage === 'won' || form.stage === 'qualified') ? (
             <div>
               <label htmlFor="lead-deal" className="block text-[10px] font-mono text-slate-300 mb-1">
                 Deal Value (INR)
@@ -400,7 +391,8 @@ export function LeadEditorModal({ open, initialLead, onClose, onSave }) {
 }
 
 /**
- * Bulk CSV / Google Sheets / tn-lead-gen CSV Importer for loading up to 40+ cold calls in 1 tap.
+ * Smart CSV / Sheets / tn-lead-gen CSV importer directly into public.call_sheet.
+ * Auto-detects qualified_*.csv, redesign_*.csv, unqualified_*.csv headers or plain Name, Phone rows.
  */
 export function BulkImportModal({ open, onClose, onImport }) {
   const dialogRef = useNativeModal(open, onClose);
@@ -411,7 +403,7 @@ export function BulkImportModal({ open, onClose, onImport }) {
     if (!text.trim()) return [];
     const lines = text.trim().split(/\r?\n/);
     const rows = [];
-    let colIdx = { name: 0, phone: 1, city: -1, category: -1 };
+    let headers = null;
 
     lines.forEach((line, idx) => {
       const clean = line.trim();
@@ -419,43 +411,50 @@ export function BulkImportModal({ open, onClose, onImport }) {
       const sep = clean.includes('\t') ? '\t' : clean.includes(';') ? ';' : ',';
       const parts = clean.split(sep).map((p) => p.trim().replace(/^["']|["']$/g, ''));
 
-      if (idx === 0 && parts.some((p) => /^(name|business|phone|mobile|city)/i.test(p))) {
-        parts.forEach((h, i) => {
-          const low = h.toLowerCase();
-          if (low.includes('name') || low.includes('business')) colIdx.name = i;
-          if (low.includes('phone') || low.includes('mobile') || low.includes('whatsapp')) colIdx.phone = i;
-          if (low.includes('city') || low.includes('location')) colIdx.city = i;
-          if (low.includes('category') || low.includes('niche') || low.includes('industry')) colIdx.category = i;
-        });
+      if (idx === 0 && parts.some((p) => /^(name|score|cid|source_query|phone)/i.test(p))) {
+        headers = parts.map((h) => h.toLowerCase());
         return;
       }
 
-      let name = '';
-      let phone = '';
-      let city = '';
-      let industry = 'Cold Outreach';
+      const getCol = (colName, fallbackIdx = -1) => {
+        if (headers) {
+          const i = headers.indexOf(colName);
+          if (i >= 0) return parts[i] || '';
+        }
+        return fallbackIdx >= 0 ? parts[fallbackIdx] || '' : '';
+      };
 
-      if (parts.length === 1) {
-        phone = parts[0];
-        name = `Prospect ${rows.length + 1}`;
-      } else {
-        name = parts[colIdx.name] || parts[0] || `Prospect ${rows.length + 1}`;
-        phone = parts[colIdx.phone] || parts[1] || '';
-        if (colIdx.city >= 0) city = parts[colIdx.city] || '';
-        if (colIdx.category >= 0) industry = parts[colIdx.category] || 'Cold Outreach';
-      }
+      let name = headers ? getCol('name') || getCol('business_name') : parts[0] || '';
+      let phone = headers ? getCol('phone') : parts.length === 1 ? parts[0] : parts[1] || '';
+      if (!name && parts.length === 1) name = `Prospect ${rows.length + 1}`;
+      if (!name) return;
 
-      const digits = phone.replace(/[^\d+]/g, '');
-      if (digits.replace(/[^\d]/g, '').length >= 7) {
-        rows.push({
-          business_name: name.slice(0, 120),
-          phone: digits.slice(0, 35),
-          city: city.slice(0, 100),
-          industry: industry.slice(0, 100),
-          source: 'cold_call_import',
-          status: 'new',
-        });
-      }
+      const wsRaw = getCol('website_status');
+      const reason = getCol('reject_reason');
+      const curUrl = getCol('current_url');
+      const cidVal = getCol('cid') || `${name.toLowerCase()}|${phone}`;
+      const isUnqual = Boolean(reason);
+      const ws = wsRaw || (curUrl ? 'ACTIVE_WEBSITE' : isUnqual ? 'OTHER' : 'NO_WEBSITE');
+
+      rows.push({
+        cid: cidVal.slice(0, 120),
+        name: name.slice(0, 180),
+        phone: phone.slice(0, 35),
+        mobile_10d: getCol('mobile_10d').slice(0, 20),
+        niche: (getCol('niche') || 'Cold Outreach').slice(0, 100),
+        city: getCol('city').slice(0, 100),
+        address: getCol('address').slice(0, 240),
+        source_query: getCol('source_query').slice(0, 160),
+        maps_url: getCol('maps_url').slice(0, 240),
+        qualification: isUnqual ? 'unqualified' : ws === 'DIY_WEBSITE' ? 'redesign' : 'qualified',
+        website_status: ['NO_WEBSITE', 'SOCIAL_OR_DIRECTORY', 'DIY_WEBSITE', 'BROKEN_SITE', 'INSECURE_HTTP', 'ACTIVE_WEBSITE', 'OTHER'].includes(ws) ? ws : 'OTHER',
+        website_note: (getCol('website_note') || reason).slice(0, 200),
+        reject_reason: reason.slice(0, 240),
+        current_url: curUrl.slice(0, 240),
+        rating: Number(getCol('rating')) || null,
+        reviews: parseInt(getCol('reviews'), 10) || 0,
+        score: parseInt(getCol('score'), 10) || (isUnqual ? 0 : 75),
+      });
     });
     return rows;
   };
@@ -494,7 +493,7 @@ export function BulkImportModal({ open, onClose, onImport }) {
         <div className="flex items-center justify-between gap-3">
           <h1 id="bulk-modal-title" className="text-lg font-black font-display inline-flex items-center gap-2">
             <FileSpreadsheet className="w-5 h-5 text-emerald-300" />
-            <span>Import Daily Call List</span>
+            <span>Import into Call Sheet</span>
           </h1>
           <button
             type="button"
@@ -507,12 +506,12 @@ export function BulkImportModal({ open, onClose, onImport }) {
         </div>
 
         <p className="text-xs text-slate-300 leading-relaxed">
-          Paste rows (<code>Name, Phone</code>) or upload a CSV from Google Sheets / <code>tn-lead-gen/output</code> to load your 40 daily calls in one tap.
+          Upload <code>qualified_*.csv</code> or <code>unqualified_*.csv</code> from <code>tn-lead-gen/output</code>, or paste <code>Name, Phone</code> lines. Duplicates are skipped automatically.
         </p>
 
         <label className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.07] hover:bg-white/15 border border-dashed border-white/25 text-xs font-mono cursor-pointer">
           <Upload className="w-4 h-4 text-sky-300" />
-          <span>Choose CSV File</span>
+          <span>Upload Scraper CSV File</span>
           <input type="file" accept=".csv,.txt" onChange={handleFile} className="sr-only" />
         </label>
 
@@ -520,18 +519,18 @@ export function BulkImportModal({ open, onClose, onImport }) {
           rows={6}
           value={raw}
           onChange={(e) => setRaw(e.target.value)}
-          placeholder={'Apex Dental, 9876543210\nApex Gym, +91 9123456789'}
+          placeholder={'Apex Dental, +91 9876543210\nApex Gym, +91 9123456789'}
           className="w-full p-3 rounded-xl bg-black/40 border border-white/15 text-xs font-mono text-white"
         />
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-mono text-emerald-300">{parsed.length} ready</span>
+          <span className="text-xs font-mono text-emerald-300">{parsed.length} rows ready</span>
           <button
             type="submit"
             disabled={importing || parsed.length === 0}
             className="px-5 py-3 min-h-[44px] rounded-2xl bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 text-slate-950 font-mono font-black text-xs uppercase cursor-pointer"
           >
-            {importing ? 'Loading...' : `Add ${parsed.length} Calls`}
+            {importing ? 'Importing...' : `Import ${parsed.length} Rows`}
           </button>
         </div>
       </form>
